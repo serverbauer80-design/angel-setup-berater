@@ -38,7 +38,8 @@ const RUTEN = [
    einmalig in den gespeicherten (synchronisierten) Stand nachgetragen
    (ausruestung.js). id = eindeutiger Nachtrag, nie wiederverwenden. */
 const AUSR_NACHTRAG = [
-  { id:"2026-11-30-salmonoid", ruteId:"r_savage_gear_salmonoid_sg2_mg", setupKey:"setup23" }
+  { id:"2026-11-30-salmonoid", ruteId:"r_savage_gear_salmonoid_sg2_mg", setupKey:"setup23" },
+  { id:"2026-11-30-crossfire3000", rolleId:"ro_daiwa_crossfire_lt3000c", montiere:{ setup:"setup23", rolle:"ro_daiwa_crossfire_lt3000c" } }
 ];
 
 /* ---------- 1b) ROLLEN ----------
@@ -63,7 +64,8 @@ const ROLLEN = [
   { id:"ro_crivit_stationaerrolle_gr_30", name:"Crivit Stationärrolle Gr. 30", groesse:3000, freilauf:false, text:"Crivit Stationärrolle Gr. 30 · 4 Kugellager · Übersetzung 5,5:1 · S-Stroke-System, feinjustierbare Heckbremse, bereits fachgerecht bespult", schnur:"vorbespult ab Werk (Stärke laut Rolle) – für gezielte Ansätze ggf. auf passende Geflochtene/Fluorocarbon umspulen" },
   { id:"ro_crivit_stationaerrolle_gr_50", name:"Crivit Stationärrolle Gr. 50", groesse:5000, freilauf:false, text:"Crivit Stationärrolle Gr. 50 · 4 Kugellager · Übersetzung 5,2:1 · Heckbremse, bespult", schnur:"vorbespult ab Werk" },
   { id:"ro_penn_clash_ii_1000", name:"Penn Clash II Spinning 1000", groesse:1000, freilauf:false, text:"Penn Clash II Spinning 1000 · Spinnrolle", schnur:"Stroft GTM Monofil 0,18 mm" },
-  { id:"ro_daiwa_crossfire_lt2000s", name:"Daiwa Crossfire LT2000S", groesse:2000, freilauf:false, text:"Daiwa Crossfire LT2000S · Spinnrolle", schnur:"Geflochten 0,08 mm" }
+  { id:"ro_daiwa_crossfire_lt2000s", name:"Daiwa Crossfire LT2000S", groesse:2000, freilauf:false, text:"Daiwa Crossfire LT2000S · Spinnrolle", schnur:"Geflochten 0,08 mm" },
+  { id:"ro_daiwa_crossfire_lt3000c", name:"Daiwa Crossfire LT3000-C", groesse:3000, freilauf:false, text:"Daiwa Crossfire LT3000-C · Spinnrolle · Frontbremse", schnur:"noch nicht bespult" }
 ];
 
 /* ---------- 1b1) AKTION, BIBBERSPITZE, SALZWASSER (Vorbelegung) ----------
@@ -211,10 +213,10 @@ const AKTUELL = {
     kategorie: "raubfisch",
     name: "Savage Gear Salmonoid SG2 · 3,05 m",
     ruteId: "r_savage_gear_salmonoid_sg2_mg",
-    rolleId: null,
+    rolleId: "ro_daiwa_crossfire_lt3000c",
     vorfach: "Fluorocarbon 0,26–0,30 mm · 1,0–1,5 m per FG- oder Albright-Knoten",
     extra: "Küstenblinker 12–28 g (Snaps, Møre Silda, Hansen Fight), Spöket/Sbiro mit Fliege, Wollfaden für Hornhecht",
-    einsatz: "Küstenspinnen auf Meerforelle und Hornhecht, auch Wolfsbarsch – und an großen Seen/Elbe für weite Würfe auf Hecht, Rapfen und Zander. Ideale Rolle: Größe 3000–4000, salzwasserfest, mit Geflochtener 0,10–0,12 mm. Nach jedem Salzwassereinsatz Rolle und Ringe mit Süßwasser abspülen."
+    einsatz: "Küstenspinnen auf Meerforelle und Hornhecht, auch Wolfsbarsch – und an großen Seen/Elbe für weite Würfe auf Hecht, Rapfen und Zander. Rolle: Daiwa Crossfire LT3000-C – ideal bespult mit Geflochtener 0,10–0,12 mm. Nach jedem Salzwassereinsatz Rolle und Ringe mit Süßwasser abspülen."
   },
   setup5: {
     key: "setup5",

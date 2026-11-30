@@ -375,8 +375,15 @@ const AUSR = (function(){
       s.nachtraege.push(n.id); neu = true;
       const r = CODE.ruten.find(x => x.id === n.ruteId);
       if(r && !s.ruten.some(x => x.id === r.id)) s.ruten.push(kopie(r));
+      const ro = n.rolleId && CODE.rollen.find(x => x.id === n.rolleId);
+      if(ro && !s.rollen.some(x => x.id === ro.id)) s.rollen.push(kopie(ro));
       const set = n.setupKey && CODE.setups[n.setupKey];
       if(set && !s.setups[set.key]) s.setups[set.key] = kopie(set);
+      /* Rolle nur aufsetzen, wenn das Setup noch leer ist und die Rolle nirgends sitzt */
+      const m = n.montiere, ziel = m && s.setups[m.setup];
+      if(ziel && !ziel.rolleId && !Object.values(s.setups).some(x => x.rolleId === m.rolle) && s.rollen.some(x => x.id === m.rolle)){
+        ziel.rolleId = m.rolle; delete ziel.rolleText; delete ziel.schnurText; ziel.unvollstaendig = false;
+      }
     });
     return neu;
   }
