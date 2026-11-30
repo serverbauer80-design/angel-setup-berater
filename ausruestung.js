@@ -365,6 +365,31 @@ const AUSR = (function(){
     rolleVoll(rolleId){ return stand().rollen.find(r => r.id === rolleId) || null; }
   };
 
-  if(gespeichert) wendeAn(gespeichert); else ergaenze();
+  /* Einmalige Nachträge aus data.js (AUSR_NACHTRAG) in einen gespeicherten Stand übernehmen */
+  function nachtragen(s){
+    const liste = typeof AUSR_NACHTRAG !== "undefined" ? AUSR_NACHTRAG : [];
+    let neu = false;
+    s.nachtraege = s.nachtraege || [];
+    liste.forEach(n => {
+      if(s.nachtraege.includes(n.id)) return;
+      s.nachtraege.push(n.id); neu = true;
+      const r = CODE.ruten.find(x => x.id === n.ruteId);
+      if(r && !s.ruten.some(x => x.id === r.id)) s.ruten.push(kopie(r));
+      const set = n.setupKey && CODE.setups[n.setupKey];
+      if(set && !s.setups[set.key]) s.setups[set.key] = kopie(set);
+    });
+    return neu;
+  }
+  const _vonRemote = api.vonRemote;
+  api.vonRemote = r => {
+    const e = _vonRemote(r);
+    if(e === "neu" && gespeichert){ const s = kopie(gespeichert); if(nachtragen(s)){ speichere(s, "nachtrag"); return "aelter"; } }
+    return e;
+  };
+
+  if(gespeichert){
+    const s = kopie(gespeichert);
+    if(nachtragen(s)) speichere(s, "nachtrag"); else wendeAn(gespeichert);
+  } else ergaenze();
   return api;
 })();
