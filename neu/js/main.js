@@ -36,6 +36,7 @@ import { kleinteileHTML, kleinteileKlick, kleinteileEingabe, kleinteileAenderung
 import { ausgabenAenderung } from "./ausgaben.js";
 import { teilenSeiteHTML, teilenKlick, planTeilen } from "./teilen.js";
 import { inventarHTML } from "./inventar.js";
+import { werkstattHTML, werkstattKlick, initWerkstatt } from "./werkstatt.js";
 import { initEdit, ruteBearbeiten, neueRute, rolleBearbeiten, neueRolle, montiere, schnurWechseln, schnurDatum, zurueckholen, tragkraftEintragen } from "./edit.js";
 
 const $ = s => document.querySelector(s);
@@ -162,7 +163,7 @@ function karteHTML(g){
 }
 
 function ansichtHTML(){
-  return `<div class="rw-ansicht" role="tablist" aria-label="Ansicht">${[["setups", "Setups"], ["inventar", "Ruten & Rollen"]].map(([k, l]) =>
+  return `<div class="rw-ansicht" role="tablist" aria-label="Ansicht">${[["setups", "Setups"], ["inventar", "Ruten & Rollen"], ["werkstatt", "Werkstatt"]].map(([k, l]) =>
     `<button type="button" role="tab" class="${st.ansicht === k ? "on" : ""}" aria-selected="${st.ansicht === k}" data-ansicht="${k}">${l}</button>`).join("")}</div>`;
 }
 function listeHTML(){
@@ -441,6 +442,11 @@ function render(){
     return;
   }
   neuAufbauen();
+  if(st.ansicht === "werkstatt"){
+    document.body.classList.remove("hat-detail");
+    main.innerHTML = `<div class="werk-seite">${ansichtHTML()}${werkstattHTML()}</div>`;
+    return;
+  }
   if(st.setup && !GRUPPEN.some(x => x.id === st.setup)) st.setup = null;
   /* Desktop: ohne Auswahl das erste Setup zeigen */
   if(!st.setup && desktop.matches && GRUPPEN.length) st.setup = GRUPPEN.filter(passtFilter)[0]?.id || GRUPPEN[0].id;
@@ -480,6 +486,7 @@ document.addEventListener("click", e => {
   if(fangbuchKlick(e)) return;
   if(teilenKlick(e, toast)) return;
   if(e.target.closest("[data-plan-teilen]")){ planTeilen(null, toast); return; }
+  if(st.bereich === "rutenwand" && st.ansicht === "werkstatt" && werkstattKlick(e)) return;
   if(st.bereich === "rutenwand" && kleinteileKlick(e, toast)){ renderListe(); return; }
   if(st.bereich === "heute" && e.target.closest("[data-kt-stand],[data-kt-check-fertig]") && kleinteileKlick(e, toast)){ render(); return; }
   const zb = e.target.closest("[data-zu-box]");
@@ -487,7 +494,7 @@ document.addEventListener("click", e => {
   if((st.bereich === "gewaesser" || st.bereich === "heute") && scheineKlick(e)) return;
   if(st.bereich === "gewaesser" && karteKlick(e, toast, ortId => { hst.ort = ortId; merkeHeute(); geheZu("heute"); toast("Ort für Heute übernommen"); })) return;
   const an = e.target.closest("[data-ansicht]");
-  if(an){ st.ansicht = an.dataset.ansicht; schreibeText("neu_rw_ansicht", st.ansicht); renderListe(); const l = $(".liste"); if(l) l.scrollTop = 0; window.scrollTo(0, 0); return; }
+  if(an){ st.ansicht = an.dataset.ansicht; schreibeText("neu_rw_ansicht", st.ansicht); render(); const l = $(".liste"); if(l) l.scrollTop = 0; window.scrollTo(0, 0); return; }
   const f = e.target.closest("[data-filter]");
   if(f){ st.filter = f.dataset.filter; schreibeText(KEYS.filter, st.filter); renderListe(); return; }
   if(e.target.closest("[data-unterwegs]")){ unterwegsStarten(toast); return; }
@@ -672,6 +679,7 @@ $("#sync-dialog").addEventListener("click", async e => {
 
 /* ---------- Start ---------- */
 initEdit({ toast, geheZu });
+initWerkstatt(() => { if(st.bereich === "rutenwand" && st.ansicht === "werkstatt") render(); }, toast);
 initKarte(() => render());
 initFangbuch({ toast, render: () => render() });
 initScheine({ toast });

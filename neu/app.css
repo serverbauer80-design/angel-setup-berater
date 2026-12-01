@@ -1213,3 +1213,61 @@ body.druck-fm .fm-druck .fm-titel{display:block}
 .inv-zeile i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:var(--muted)}
 .inv-zeile .inv-ok{color:var(--muted)}
 .pill.frei{background:var(--ok-soft,var(--surface2));color:var(--ok)}
+
+/* Werkstatt: Kombis zusammenstellen */
+.werk-seite{max-width:1400px;margin:0 auto}
+.rw-ansicht{grid-template-columns:repeat(3,1fr)}
+.rw-ansicht.ws-pal-tabs{grid-template-columns:1fr 1fr}
+.ws{display:grid;gap:10px}
+.ws-intro{margin:0}
+.ws-raster{display:grid;gap:14px}
+.ws-felder{display:grid;gap:12px}
+.ws-feld{display:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;gap:8px;align-content:start}
+.ws-feld.aktiv{display:grid;border-color:var(--water);box-shadow:0 0 0 1px var(--water)}
+.ws-kopf{display:flex;justify-content:space-between;align-items:center;min-height:32px}
+.ws-kopf b{font-size:17px}
+.ws-ziel{position:relative;min-height:58px;border:2px dashed var(--line);border-radius:12px;padding:8px 36px 8px 12px;display:grid;align-content:center;gap:1px;transition:background .15s,border-color .15s}
+.ws-ziel.voll{border-style:solid;background:var(--surface2)}
+.ws-ziel b{font-size:15px}
+.ws-ziel small{font-size:12.5px;color:var(--muted)}
+.ws-leer{color:var(--muted);font-weight:600}
+.ws-zieht-rute .ws-ziel[data-ws-art="rute"],.ws-zieht-rolle .ws-ziel[data-ws-art="rolle"]{border-color:var(--water);background:var(--water-soft)}
+.ws-ziel.ueber{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.ws-weg{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:16px;color:var(--muted);width:28px;height:28px;cursor:pointer}
+.ws-erg{display:grid;gap:8px;margin-top:4px}
+.ws-erg h4{font-size:14px;margin-top:4px}
+.ws-kombo{border-radius:10px;padding:8px 12px;display:grid;gap:2px;background:var(--surface2);font-size:13.5px}
+.ws-kombo.s0{background:var(--ok-soft)} .ws-kombo.s0 b{color:var(--ok)}
+.ws-kombo.s1{background:var(--warn-soft)} .ws-kombo.s1 b{color:var(--warn)}
+.ws-kombo.s2{background:var(--bad-soft)} .ws-kombo.s2 b{color:var(--bad)}
+.ws-kombo span{color:var(--muted)}
+.ws-fische{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:14px}
+.ws-fische li{display:flex;gap:8px;align-items:flex-start}
+.ws-fische .amp{margin-top:5px}
+.ws-fische small{display:block;color:var(--muted);font-size:12.5px}
+.ws-besser{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.ws-erg details summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--muted)}
+.ws-echt{color:var(--ok);font-weight:700;font-size:14px}
+.ws-uebernehmen{width:100%;justify-content:center}
+.ws-folge{color:var(--muted);font-size:12.5px;margin-top:-4px}
+.ws-palette{display:grid;gap:8px;align-content:start}
+.ws-spalten{display:grid;gap:10px}
+.ws-spalten[data-pal="ruten"] .ws-rollen,.ws-spalten[data-pal="rollen"] .ws-ruten{display:none}
+.ws-liste{display:grid;gap:6px;align-content:start}
+.ws-liste h3{display:none;font-size:13px;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ws-teil{display:grid;gap:1px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;color:inherit;cursor:grab;user-select:none;-webkit-user-select:none}
+.ws-teil:active{cursor:grabbing}
+.ws-teil b{font-size:14.5px}
+.ws-teil small{font-size:12px;color:var(--muted)}
+.ws-teil.drin{border-color:var(--water);box-shadow:inset 3px 0 0 var(--water)}
+@media (min-width:900px){
+  .ws-wahl{display:none}
+  .ws-raster{grid-template-columns:minmax(0,1fr) 420px;align-items:start}
+  .ws-felder{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .ws-feld{display:grid}
+  .ws-feld:not(.aktiv){border-color:var(--line)}
+  .ws-pal-tabs{display:none!important}
+  .ws-spalten{grid-template-columns:1fr 1fr;position:sticky;top:12px;max-height:calc(100vh - 40px);overflow:auto}
+  .ws-spalten .ws-rollen,.ws-spalten .ws-ruten{display:grid!important}
+  .ws-liste h3{display:block;position:sticky;top:0;background:var(--bg);padding:4px 0}
+}
