@@ -80,7 +80,7 @@ const st = {
   setup: null,          // gewählte Gruppen-ID (Schlüssel des ersten Setups)
   tab: "infos",
   filter: leseText(KEYS.filter, "alle"),
-  ansicht: leseText("neu_rw_ansicht", "setups"),   // "setups" | "inventar"
+  ansicht: ({ inventar: "ruten" })[leseText("neu_rw_ansicht", "setups")] || leseText("neu_rw_ansicht", "setups"),   // "setups" | "ruten" | "rollen" | "werkstatt"
   suche: ""
 };
 let SETUPS = alleSetups();
@@ -163,11 +163,11 @@ function karteHTML(g){
 }
 
 function ansichtHTML(){
-  return `<div class="rw-ansicht" role="tablist" aria-label="Ansicht">${[["setups", "Setups"], ["inventar", "Ruten & Rollen"], ["werkstatt", "Werkstatt"]].map(([k, l]) =>
+  return `<div class="rw-ansicht" role="tablist" aria-label="Ansicht">${[["setups", "Setups"], ["ruten", "Ruten"], ["rollen", "Rollen"], ["werkstatt", "Werkstatt"]].map(([k, l]) =>
     `<button type="button" role="tab" class="${st.ansicht === k ? "on" : ""}" aria-selected="${st.ansicht === k}" data-ansicht="${k}">${l}</button>`).join("")}</div>`;
 }
 function listeHTML(){
-  if(st.ansicht === "inventar") return ansichtHTML() + `<div class="neu-knoepfe inv-neu"><button type="button" class="knopf" data-neu="rute">+ Rute</button><button type="button" class="knopf" data-neu="rolle">+ Rolle</button></div>` + inventarHTML();
+  if(st.ansicht === "ruten" || st.ansicht === "rollen") return ansichtHTML() + `<button type="button" class="knopf inv-neu" data-neu="${st.ansicht === "ruten" ? "rute" : "rolle"}">+ ${st.ansicht === "ruten" ? "Rute" : "Rolle"} anlegen</button>` + inventarHTML(st.ansicht);
   const sichtbar = GRUPPEN.filter(passtFilter);
   const zahl = k => GRUPPEN.filter(g => g.kopf.kategorie === k).reduce((n, g) => n + g.glieder.length, 0);
   const achtung = GRUPPEN.filter(g => g.glieder.some(x => { const p = pv(x); return p.wartungFaellig || p.schnurFaellig || x.zustand !== "bereit"; })).length;

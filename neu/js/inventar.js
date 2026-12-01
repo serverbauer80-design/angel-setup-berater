@@ -15,7 +15,7 @@ function setupVonRute(id){ return Object.values(AKTUELL).find(s => s.ruteId === 
 function setupVonRolle(id){ return Object.values(AKTUELL).find(s => s.rolleId === id) || null; }
 function ruteName(id){ const r = RUTEN.find(x => x.id === id); return r ? r.name : ""; }
 
-export function inventarHTML(){
+export function inventarHTML(teil){
   const ruten = RUTEN.slice(), rollen = ROLLEN.slice();
   const frei = rollen.filter(r => !setupVonRolle(r.id));
   const ohne = ruten.filter(r => { const s = setupVonRute(r.id); return s && !s.rolleId && s.kategorie !== "stippe" && r.kategorie !== "stippe"; });
@@ -42,21 +42,18 @@ export function inventarHTML(){
       ${s ? `<span>auf: ${esc(ruteName(s.ruteId) || s.name)}</span>` : `<span class="pill frei">frei</span>`}<i aria-hidden="true">›</i></button>`;
   };
 
+  const kopf = kacheln => `<div class="fang-kopf inv-kopf" style="grid-template-columns:repeat(${kacheln.length},1fr)">${kacheln.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>`;
+  if(teil === "rollen") return `<div class="inv">
+    ${kopf([[rollen.length, "Rollen"], [rollen.length - frei.length, "montiert"], [frei.length, "frei"]])}
+    <section class="gruppe"><p class="gruppe-hinweis">Nach Größe. Antippen zum Bearbeiten, Schnur wechseln oder umsetzen.</p>
+      <div class="inv-liste">${rollen.sort((a, b) => (a.groesse || 0) - (b.groesse || 0) || a.name.localeCompare(b.name, "de")).map(zeileRolle).join("")}</div>
+    </section>
+  </div>`;
   return `<div class="inv">
-    <div class="fang-kopf inv-kopf">
-      <div><b>${ruten.length}</b><span>Ruten</span></div>
-      <div><b>${rollen.length}</b><span>Rollen</span></div>
-      <div><b>${frei.length}</b><span>Rollen frei</span></div>
-      <div><b>${ohne.length}</b><span>ohne Rolle</span></div>
-    </div>
-    <section class="gruppe"><h2 class="gruppe-titel">Ruten <span>${ruten.length}</span></h2>
-      <p class="gruppe-hinweis">Nach Einsatz, kurz nach lang. Antippen öffnet das Setup.</p>
+    ${kopf([[ruten.length, "Ruten"], [ruten.length - ohne.length, "mit Rolle"], [ohne.length, "ohne Rolle"]])}
+    <section class="gruppe"><p class="gruppe-hinweis">Nach Einsatz, kurz nach lang. Antippen öffnet das Setup.</p>
       ${kats.filter(k => k.ruten.length).map(k => `<h3 class="inv-kat">${esc(k.titel)} <span>${k.ruten.length}</span></h3><div class="inv-liste">${k.ruten.map(zeileRute).join("")}</div>`).join("")}
       ${rest.length ? `<h3 class="inv-kat">Sonstige <span>${rest.length}</span></h3><div class="inv-liste">${rest.map(zeileRute).join("")}</div>` : ""}
-    </section>
-    <section class="gruppe"><h2 class="gruppe-titel">Rollen <span>${rollen.length}</span></h2>
-      <p class="gruppe-hinweis">Nach Größe. Antippen zum Bearbeiten, Schnur wechseln oder umsetzen.</p>
-      <div class="inv-liste">${rollen.sort((a, b) => (a.groesse || 0) - (b.groesse || 0) || a.name.localeCompare(b.name, "de")).map(zeileRolle).join("")}</div>
     </section>
   </div>`;
 }

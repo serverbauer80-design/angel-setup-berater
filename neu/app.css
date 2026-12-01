@@ -1198,7 +1198,7 @@ body.druck-fm .fm-druck .fm-titel{display:block}
 .rw-ansicht button{min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer}
 .rw-ansicht button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .inv-neu{margin-bottom:10px}
-.inv-kopf{margin-bottom:6px;grid-template-columns:repeat(4,1fr)!important}
+.inv-kopf{margin-bottom:6px}
 .inv-kopf div{min-width:0;padding-left:8px;padding-right:6px}
 .inv-kopf span{font-size:12px}
 .inv .gruppe{margin-top:14px}
@@ -1216,7 +1216,9 @@ body.druck-fm .fm-druck .fm-titel{display:block}
 
 /* Werkstatt: Kombis zusammenstellen */
 .werk-seite{max-width:1400px;margin:0 auto}
-.rw-ansicht{grid-template-columns:repeat(3,1fr)}
+.rw-ansicht{grid-template-columns:repeat(4,1fr)}
+.rw-ansicht button{font-size:14px;padding:0 2px}
+.inv-neu{width:100%;justify-content:center}
 .rw-ansicht.ws-pal-tabs{grid-template-columns:1fr 1fr}
 .ws{display:grid;gap:10px}
 .ws-intro{margin:0}
