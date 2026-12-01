@@ -35,6 +35,7 @@ import { einkaufHTML } from "./einkauf.js";
 import { kleinteileHTML, kleinteileKlick, kleinteileEingabe, kleinteileAenderung } from "./kleinteile.js";
 import { ausgabenAenderung } from "./ausgaben.js";
 import { teilenSeiteHTML, teilenKlick, planTeilen } from "./teilen.js";
+import { inventarHTML } from "./inventar.js";
 import { initEdit, ruteBearbeiten, neueRute, rolleBearbeiten, neueRolle, montiere, schnurWechseln, schnurDatum, zurueckholen, tragkraftEintragen } from "./edit.js";
 
 const $ = s => document.querySelector(s);
@@ -78,6 +79,7 @@ const st = {
   setup: null,          // gewählte Gruppen-ID (Schlüssel des ersten Setups)
   tab: "infos",
   filter: leseText(KEYS.filter, "alle"),
+  ansicht: leseText("neu_rw_ansicht", "setups"),   // "setups" | "inventar"
   suche: ""
 };
 let SETUPS = alleSetups();
@@ -159,14 +161,19 @@ function karteHTML(g){
   </a>`;
 }
 
+function ansichtHTML(){
+  return `<div class="rw-ansicht" role="tablist" aria-label="Ansicht">${[["setups", "Setups"], ["inventar", "Ruten & Rollen"]].map(([k, l]) =>
+    `<button type="button" role="tab" class="${st.ansicht === k ? "on" : ""}" aria-selected="${st.ansicht === k}" data-ansicht="${k}">${l}</button>`).join("")}</div>`;
+}
 function listeHTML(){
+  if(st.ansicht === "inventar") return ansichtHTML() + `<div class="neu-knoepfe inv-neu"><button type="button" class="knopf" data-neu="rute">+ Rute</button><button type="button" class="knopf" data-neu="rolle">+ Rolle</button></div>` + inventarHTML();
   const sichtbar = GRUPPEN.filter(passtFilter);
   const zahl = k => GRUPPEN.filter(g => g.kopf.kategorie === k).reduce((n, g) => n + g.glieder.length, 0);
   const achtung = GRUPPEN.filter(g => g.glieder.some(x => { const p = pv(x); return p.wartungFaellig || p.schnurFaellig || x.zustand !== "bereit"; })).length;
   const chips = [["alle", "Alle", SETUPS.length], ...KATEGORIEN.filter(k => zahl(k.key)).map(k => [k.key, k.titel, zahl(k.key)])];
   if(achtung) chips.push(["achtung", "Achtung", achtung]);
 
-  let html = `<div class="werkzeug">
+  let html = ansichtHTML() + `<div class="werkzeug">
     <label class="such"><span class="vh">Setups durchsuchen</span>
       <input id="suche" type="search" placeholder="Rute, Rolle, Schnur …" value="${esc(st.suche)}" autocomplete="off" enterkeyhint="search"></label>
     <div class="chips" role="group" aria-label="Nach Einsatz filtern">${chips.map(([k, l, n]) =>
@@ -479,6 +486,8 @@ document.addEventListener("click", e => {
   if(zb){ e.preventDefault(); st.filter = "alle"; st.suche = ""; geheZu("rutenwand"); setTimeout(() => { const k = document.getElementById("kleinteile"); if(k) k.scrollIntoView(); }, 400); return; }
   if((st.bereich === "gewaesser" || st.bereich === "heute") && scheineKlick(e)) return;
   if(st.bereich === "gewaesser" && karteKlick(e, toast, ortId => { hst.ort = ortId; merkeHeute(); geheZu("heute"); toast("Ort für Heute übernommen"); })) return;
+  const an = e.target.closest("[data-ansicht]");
+  if(an){ st.ansicht = an.dataset.ansicht; schreibeText("neu_rw_ansicht", st.ansicht); renderListe(); const l = $(".liste"); if(l) l.scrollTop = 0; window.scrollTo(0, 0); return; }
   const f = e.target.closest("[data-filter]");
   if(f){ st.filter = f.dataset.filter; schreibeText(KEYS.filter, st.filter); renderListe(); return; }
   if(e.target.closest("[data-unterwegs]")){ unterwegsStarten(toast); return; }
