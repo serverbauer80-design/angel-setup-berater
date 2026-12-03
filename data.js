@@ -817,6 +817,18 @@ const FISCHE = [
           {k:"Haken", v:"Gamakatsu Gr. 6 · Berkley PowerBait (auftreibend), sodass der Köder knapp über Grund schwebt"}
         ],
         tipp:"Ideal als passive Zweitangel neben einer aktiv geführten Rute (z. B. die Presso mit Spoons): Rute in den Rutenhalter, Pose beobachten – zieht sie unter oder treibt weg, ist das der Biss. Wichtig: Viele Forellenseen erlauben eine Zweitrute nur gegen Aufpreis oder gar nicht – auf der Tageskarte/Anlagenordnung vorher prüfen."
+      },
+      {
+        methode:"Glas-Montage (Zählmethode)", status:"machbar", setup:"setup12",
+        gewaesser:["forellensee","see"],
+        montage:[
+          {k:"Hauptschnur", v:"Stroft GTM Monofil 0,14 mm"},
+          {k:"Glasgewicht", v:"3–4 g, läuft frei auf der Hauptschnur (z. B. FTM Short Glas, SPRO Trout Master Slim)"},
+          {k:"Perle + Wirbel", v:"Gummiperle als Knotenschutz, Wirbel Gr. 12–14"},
+          {k:"Vorfach", v:"Fluorocarbon 0,14–0,16 mm · 1,5–2 m"},
+          {k:"Haken", v:"Gr. 8–10 · 2 Bienenmaden, Mehlwurm, Camola oder Bienenmade + Teigperle"}
+        ],
+        tipp:"Zählmethode: einmal bis zum Grund zählen (Schnur wird schlaff), dann Schicht für Schicht absuchen – bis 3, 6, 9 … zählen und sehr langsam mit Pausen einholen. Im Winter zuerst tief (70–90 % der Grundzeit). Die Zahl beim Biss merken und alle Ruten auf diese Tiefe stellen. Glas auf Absplitterungen prüfen – scharfe Kanten scheuern die Schnur."
       }
     ]
   },

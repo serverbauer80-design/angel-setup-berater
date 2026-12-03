@@ -3,7 +3,7 @@
    Zeichnet den Aufbau von der Rutenspitze (oben) bis zum Köder (unten).
    Jedes Teil ist ein kleines Symbol auf der Schnur, rechts beschriftet.
    Farben kommen aus den CSS-Variablen der App (hell/dunkel automatisch).
-   Typen: rute schnur vorfach knoten stopper perle pose sbiro tremarella
+   Typen: rute schnur vorfach knoten stopper perle pose sbiro tremarella glas
           laufblei birnenblei wirbel snap schrot schlauch schlaufe haken
           drilling koeder wurm teig koederfisch jig spoon wobbler blinker
           seitenhaken dropshotblei method korb haar paternoster krallenblei pilker
@@ -58,6 +58,8 @@ const TEILE = {
     svg: `<rect class="sb-sbiro" x="${CX - 7}" y="${y + 6}" width="14" height="52" rx="7"/><line class="sb-wasser" x1="${CX}" y1="${y + 14}" x2="${CX}" y2="${y + 50}"/>` }),
   tremarella: (y) => ({ h: 46, rechts: CX + 9, mitte: y + 23,
     svg: `<path class="sb-blei" d="M${CX} ${y + 4} C${CX + 9} ${y + 12} ${CX - 9} ${y + 20} ${CX + 6} ${y + 28} C${CX + 10} ${y + 34} ${CX - 4} ${y + 40} ${CX} ${y + 42} C${CX - 8} ${y + 36} ${CX + 3} ${y + 30} ${CX - 6} ${y + 24} C${CX - 10} ${y + 16} ${CX + 2} ${y + 10} ${CX} ${y + 4}Z"/>` }),
+  glas: (y) => ({ h: 40, rechts: CX + 8, mitte: y + 20,
+    svg: `<path class="sb-glas" d="M${CX} ${y + 3} L${CX + 6} ${y + 12} L${CX + 6} ${y + 28} L${CX} ${y + 37} L${CX - 6} ${y + 28} L${CX - 6} ${y + 12}Z"/><line class="sb-wasser" x1="${CX}" y1="${y + 6}" x2="${CX}" y2="${y + 34}"/>` }),
   laufblei: (y, z) => { const g = z === "gross" ? 1.3 : 1; const h = Math.round(32 * g);
     return { h, rechts: CX + 9 * g, mitte: y + h / 2, svg: `<ellipse class="sb-blei" cx="${CX}" cy="${y + h / 2}" rx="${8 * g}" ry="${12 * g}"/><line class="sb-wasser" x1="${CX}" y1="${y + 4}" x2="${CX}" y2="${y + h - 4}"/>` }; },
   birnenblei: (y) => ({ h: 40, rechts: CX + 12, mitte: y + 24,

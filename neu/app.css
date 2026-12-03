@@ -492,6 +492,7 @@ button.frei-rolle:hover{border-color:var(--muted)}
 .schaubild .sb-akzent{fill:var(--float)}
 .schaubild .sb-posen{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
 .schaubild .sb-sbiro{fill:var(--water-soft);stroke:var(--water);stroke-width:1.4}
+.schaubild .sb-glas{fill:var(--water-soft);fill-opacity:.55;stroke:var(--water);stroke-width:1.4}
 .schaubild .sb-wasser{stroke:var(--water);stroke-width:1;stroke-dasharray:2 2}
 .schaubild .sb-blei{fill:var(--muted)}
 .schaubild .sb-metall{fill:var(--muted);fill-opacity:.7}

@@ -304,6 +304,61 @@ export const ANGELARTEN = [
     ]
   },
   {
+    id: "glas", gruppe: "forelle", name: "Glas-Montage",
+    kurz: "Ein leichtes Glasgewicht sinkt langsam – mit der Zählmethode suchst du Schicht für Schicht die Tiefe, in der die Forellen stehen.",
+    fische: "Forelle am Forellensee",
+    beschreibung: [
+      "Statt Blei, Pose oder Sbirolino sitzt nur ein kleines Glasgewicht (meist 2–6 g) frei laufend auf der Hauptschnur, dahinter ein langes, feines Vorfach mit einem Haken. Glas ist viel leichter als Blei und hat bei gleichem Gewicht mehr Volumen – es sinkt deshalb langsamer und gleichmäßiger.",
+      "Damit wird das Absinken berechenbar: Du zählst, wie lange das Glas sinkt, und weißt so ungefähr, in welcher Tiefe dein Köder läuft. Ideal, um bei wechselnden Bedingungen – gerade im Winter – schnell herauszufinden, in welcher Schicht die Forellen stehen."
+    ],
+    ablauf: [
+      "Erster Wurf: Glas bis zum Grund sinken lassen und zählen, bis die Schnur schlaff wird – das ist deine Grundzeit (z. B. 12 Sekunden).",
+      "Danach Schicht für Schicht: bis 3, 6, 9 … zählen, dann sehr langsam einholen (etwa eine Kurbelumdrehung alle 2–3 Sekunden), mit Pausen und gelegentlichem leichten Zittern der Spitze.",
+      "Biss: feines Zupfen oder die Schnur wird plötzlich locker (Forelle schwimmt mit dem Köder hoch) – weich anschlagen.",
+      "Zahl beim Biss merken und genau diese Tiefe wieder anwerfen – auch die anderen Ruten darauf einstellen."
+    ],
+    tipps: [
+      "Im Winter zuerst tief beginnen (70–90 % der Grundzeit), im Sommer und bei Wärme eher oben.",
+      "3 g für flachere Schichten und ruhiges Wasser, 4 g für Tiefe und Wurfweite – beide Größen dabeihaben.",
+      "Langes Vorfach (2 m) lässt den Köder natürlicher nachtaumeln, kürzeres (1–1,2 m) gibt direkteren Kontakt.",
+      "Eine kleine Teigperle hinter der Bienenmade gibt Auftrieb – der Köder läuft dann leicht über der Bahn des Glases.",
+      "Glas kann an Steinen absplittern: Kanten prüfen und Ersatz mitnehmen, sonst scheuert die Schnur durch."
+    ],
+    fehler: ["Zu schnell einholen – das Glas steigt dann nach oben und du fischst über den Fischen.", "Nicht zählen – ohne Zählen weißt du nicht, in welcher Tiefe der Biss kam.", "Zu straffe Rute oder Geflecht – leichte Gläser lassen sich damit schlecht werfen, und bei Frost vereist Geflecht."],
+    geraet: { rute: "3,30–4,20 m, Wurfgewicht ca. 1–6 g, weich (Tremarella-/Forellenrute)", rolle: "Größe 1000–2500", schnur: "Mono 0,14–0,16 mm" },
+    ansaetze: [["forelle", 4]],
+    montagen: [
+      {
+        name: "Glas-Montage (laufend)", wofuer: "Forellensee, Tiefe suchen",
+        teile: [
+          { n: "Monofile Hauptschnur", d: "0,14–0,16 mm", s: "mono|gtm" },
+          { n: "Glasgewicht", d: "3–4 g", s: "glas" },
+          { n: "Gummiperle", d: "3–4 mm", s: "perle" },
+          { n: "Kleiner Wirbel", d: "Größe 12–14", s: "wirbel" },
+          { n: "Fluorocarbon-Vorfach", d: "0,14–0,16 mm, 1,5–2 m", s: "fluoro" },
+          { n: "Haken", d: "Größe 8–10", s: "\\bhaken\\b" },
+          { n: "Köder", d: "Bienenmade, Mehlwurm, Camola, Teigperle", s: "larve|\\bmade\\b|camola|teig" }
+        ],
+        bild: [
+          ["rute", "Rutenspitze"],
+          ["schnur", "Mono 0,14 mm", "mono"],
+          ["glas", "Glasgewicht 3–4 g (läuft frei)"],
+          ["perle", "Gummiperle"],
+          ["wirbel", "Wirbel Gr. 12"],
+          ["vorfach", "Fluorocarbon 0,14 mm · 1,5–2 m", "fc"],
+          ["haken", "Haken Gr. 8–10"],
+          ["koeder", "Bienenmade / Teigperle"]
+        ],
+        schritte: [
+          "Glasgewicht auf die Hauptschnur fädeln, dann die Gummiperle (schützt den Knoten vor dem Glas).",
+          "Wirbel mit Clinch-Knoten anbinden.",
+          "Fluorocarbon-Vorfach (1,5–2 m) mit dem Haken in den Wirbel knoten – nur ein Haken.",
+          "Bienenmaden so aufziehen, dass die Hakenspitze gerade eben frei liegt; bei Bedarf eine kleine Teigperle als Auftrieb dazu."
+        ]
+      }
+    ]
+  },
+  {
     id: "sbirolino", gruppe: "forelle", name: "Sbirolino",
     kurz: "Ein Schwimmkörper als Wurfgewicht bringt leichte Köder weit hinaus und langsam zurück.",
     fische: "Forelle (Forellensee), auch Meerforelle",

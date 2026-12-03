@@ -71,6 +71,9 @@ const BERATER = (function(){
     ["forelle", 2, "Sbirolino / Pose", { koeder:{ alle:[10,25] },
       schnur:{ mono:[2.5,7] }, laenge:[3.3,4.2], aktion:["parabolisch","mittel"], kat:["forelle"], spezial:/sbiro/i,
       hinweis:"Mono dehnt sich und verzeiht – beim langsamen Einholen des Sbirolinos ideal." }],
+    ["forelle", 4, "Glas-Montage", { koeder:{ alle:[3,4] },
+      schnur:{ mono:[1.5,4], fc:[1.5,4] }, laenge:[3.3,4.2], aktion:["parabolisch","mittel"], freilauf:"nein", kat:["forelle"],
+      hinweis:"Lange, weiche Rute und feine Mono: Das leichte Glas sinkt langsam, Bisse kommen fein – Bremse weich, sanft anschlagen." }],
     ["forelle", 3, "Passive Zweitangel", { koeder:{ alle:[6,15] },
       schnur:{ mono:[2.5,7] }, laenge:[3.0,4.2], aktion:["parabolisch","mittel"], freilauf:"gut", kat:["forelle"] , passiv:true }],
 
