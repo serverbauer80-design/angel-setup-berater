@@ -379,6 +379,13 @@ const AUSR = (function(){
       if(ro && !s.rollen.some(x => x.id === ro.id)) s.rollen.push(kopie(ro));
       const set = n.setupKey && CODE.setups[n.setupKey];
       if(set && !s.setups[set.key]) s.setups[set.key] = kopie(set);
+      /* Umsetzen: nur wenn die Rolle noch dort sitzt, wo sie laut Code war (oder frei ist), und das Ziel leer ist */
+      const u = n.umsetzen, uz = u && s.setups[u.nach], uv = u && s.setups[u.von];
+      const sitzt = u && Object.values(s.setups).find(x => x.rolleId === u.rolle);
+      if(uz && !uz.rolleId && (!sitzt || sitzt.key === u.von) && s.rollen.some(x => x.id === u.rolle && x.status !== "verkauft")){
+        if(uv && uv.rolleId === u.rolle){ uv.rolleId = null; delete uv.rolleText; delete uv.schnurText; }
+        uz.rolleId = u.rolle; delete uz.rolleText; delete uz.schnurText; uz.unvollstaendig = false;
+      }
       /* Rolle nur aufsetzen, wenn das Setup noch leer ist und die Rolle nirgends sitzt */
       const m = n.montiere, ziel = m && s.setups[m.setup];
       if(ziel && !ziel.rolleId && !Object.values(s.setups).some(x => x.rolleId === m.rolle) && s.rollen.some(x => x.id === m.rolle)){

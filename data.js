@@ -41,6 +41,8 @@ const RUTEN = [
 const AUSR_NACHTRAG = [
   { id:"2026-11-30-salmonoid", ruteId:"r_savage_gear_salmonoid_sg2_mg", setupKey:"setup23" },
   { id:"2026-12-03-berkley330", ruteId:"r_berkley_flex_trout_spinning_330", setupKey:"setup24" },
+  /* Ninja LT 4000-C (Mono 0,22) von der Feederrute auf die Berkley 330 – nur wenn sie noch auf der Feeder sitzt */
+  { id:"2026-12-03-ninja4000-berkley330", umsetzen:{ rolle:"ro_daiwa_ninja_lt_4000_c", von:"setup5", nach:"setup24" } },
   { id:"2026-11-30-crossfire3000", rolleId:"ro_daiwa_crossfire_lt3000c", montiere:{ setup:"setup23", rolle:"ro_daiwa_crossfire_lt3000c" } }
 ];
 
@@ -119,6 +121,11 @@ const KOMBO_BEWUSST = [
     ruten:  ["r_berkley_flex", "r_berkley_flex_2"],
     rollen: ["ro_daiwa_black_widow_br_lt_2500", "ro_daiwa_black_widow_br_lt_2500_2"],
     text:   "Grundangeln am Forellenteich mit Freilauf, Rute im Halter – so wird sie geangelt."
+  },
+  {
+    ruten:  ["r_berkley_flex_trout_spinning_330"],
+    rollen: ["ro_daiwa_ninja_lt_4000_c"],
+    text:   "Daiwa „C“ = Compact: 3000er-Körper mit 4000er-Spule – passt gewichtsmäßig zur 3,30-m-Rute, die große Spule bringt Wurfweite mit Mono 0,22."
   }
 ];
 
@@ -226,17 +233,17 @@ const AKTUELL = {
     kategorie: "forelle",
     name: "Berkley Flex Trout Spinning · 3,30 m",
     ruteId: "r_berkley_flex_trout_spinning_330",
-    rolleId: null,
+    rolleId: "ro_daiwa_ninja_lt_4000_c",
     vorfach: "Fluorocarbon 0,16–0,20 mm · 1,5–2,5 m (Sbirolino/Grund) bzw. 0,5–1 m (Pose)",
     extra: "Sbirolinos 5–20 g, Bodentaster 5–15 g, Laufpose, Teig/Bienenmaden, Gamakatsu Gr. 6–8",
-    einsatz: "Die kürzere Forellen-Allround-Rute für enge Ufer und Bäume im Rücken: Sbirolino, Pose und leichte Grundmontagen mit Bodentaster – feine Spitze für zarte Bisse. Passende Rolle: Größe 2500–3000 mit Mono 0,18–0,22 mm."
+    einsatz: "Die kürzere Forellen-Allround-Rute für enge Ufer und Bäume im Rücken: Sbirolino, Pose und leichte Grundmontagen mit Bodentaster – feine Spitze für zarte Bisse. Rolle: Daiwa Ninja LT 4000-C mit Stroft GTM Mono 0,22 mm (von der Feederrute umgesetzt)."
   },
   setup5: {
     key: "setup5",
     kategorie: "feeder",
     name: "Daiwa Ninja X Feeder · 3,90 m",
     ruteId: "r_daiwa_ninja_x_feeder",
-    rolleId: "ro_daiwa_ninja_lt_4000_c",
+    rolleId: null,
     vorfach: "Daiwa J-Fluoro Carbon 0,178 mm oder 0,200 mm (Rotauge/Brasse fein) · 0,218 mm (Standard) – nicht dicker als die Hauptschnur 0,22 mm",
     tippKompakt: "Die Ninja LT 4000-C trägt Stroft GTM Monofil 0,22 mm. Mono ist am Feeder ideal: die Dehnung puffert Bisse und Drill ab, Ausschlitzer werden seltener. Bei Würfen mit schweren Körben auf Distanz eine Schlagschnur (Mono 0,28–0,30 mm, ca. 2× Rutenlänge) vorschalten.",
     extra: "Futterkorb / Method-Feeder, Haken Gr. 10–14, Schrotblei, Made/Mais/Pellet",
