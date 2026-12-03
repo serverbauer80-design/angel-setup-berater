@@ -31,7 +31,8 @@ const RUTEN = [
   { id:"r_rod_rodman_axxa_stipp_combo", name:"Rod Rodman AXXA Stipp Combo", kategorie:"stippe", laenge:2.8, text:"Rod Rodman AXXA Stipp Combo · 2,80 m Teleskoprute mit fertiger Posenmontage ab Werk" },
   { id:"r_balzer_diabolo_golden_circle", name:"Balzer Diabolo Golden Circle Zander", kategorie:"raubfisch", wg:[17,55], laenge:2.35, text:"Balzer Diabolo Golden Circle Zander · 2,35 m · WG 17–55 g" },
   { id:"r_balzer_shirasu_im8_spoon_ul", name:"Balzer Shirasu IM-8 Spoon UL", kategorie:"forelle", wg:[1.5,5], laenge:2.15, text:"Balzer Shirasu IM-8 Spoon UL · 2,15 m · WG 1,5–5 g" },
-  { id:"r_savage_gear_salmonoid_sg2_mg", name:"Savage Gear Salmonoid SG2 Medium Game", kategorie:"raubfisch", wg:[9,35], laenge:3.05, text:"Savage Gear Salmonoid SG2 Medium Game · 3,05 m · WG 9–35 g · 2-teilig · ca. 201 g · Transportlänge 157 cm" }
+  { id:"r_savage_gear_salmonoid_sg2_mg", name:"Savage Gear Salmonoid SG2 Medium Game", kategorie:"raubfisch", wg:[9,35], laenge:3.05, text:"Savage Gear Salmonoid SG2 Medium Game · 3,05 m · WG 9–35 g · 2-teilig · ca. 201 g · Transportlänge 157 cm" },
+  { id:"r_berkley_flex_trout_spinning_330", name:"Berkley Flex Trout Spinning 330", kategorie:"forelle", wg:[5,25], laenge:3.3, text:"Berkley Flex Trout Spinning 330 · 3,30 m · WG 5–25 g · 3-teilig · 174 g · Transportlänge 115 cm" }
 ];
 
 /* Ruten/Setups, die nach dem ersten Speichern in der App dazukamen: werden
@@ -39,6 +40,7 @@ const RUTEN = [
    (ausruestung.js). id = eindeutiger Nachtrag, nie wiederverwenden. */
 const AUSR_NACHTRAG = [
   { id:"2026-11-30-salmonoid", ruteId:"r_savage_gear_salmonoid_sg2_mg", setupKey:"setup23" },
+  { id:"2026-12-03-berkley330", ruteId:"r_berkley_flex_trout_spinning_330", setupKey:"setup24" },
   { id:"2026-11-30-crossfire3000", rolleId:"ro_daiwa_crossfire_lt3000c", montiere:{ setup:"setup23", rolle:"ro_daiwa_crossfire_lt3000c" } }
 ];
 
@@ -98,6 +100,7 @@ const GERAET_VORGABE = {
     r_crivit_multi_x_feeder_300_5:    { aktion:"mittel",      quelle:"geschätzt",  feederspitze:false },
     r_balzer_diabolo_golden_circle:   { aktion:"schnell",     quelle:"du",         notiz:"Spitzenaktion: straffer Blank, sensible Spitze, hartes Rückgrat für den Anhieb im Zandermaul" },
     r_savage_gear_salmonoid_sg2_mg:   { aktion:"mittel",      quelle:"Händler",    notiz:"Moderate-Fast bzw. „forgiving medium action“: 24/30T-Carbon, für Meerforelle an der Küste und leichte bis mittlere Räuber" },
+    r_berkley_flex_trout_spinning_330: { aktion:"parabolisch", quelle:"Händler",  notiz:"„Moderate parabolisch“ (Askari, Ruten-Klasse M): feine Spitze, puffert Kopfstöße – für Sbirolino, Pose und leichte Grundmontagen am Forellensee" },
     r_balzer_shirasu_im8_spoon_ul:    { aktion:"mittel",      quelle:"du",         notiz:"semiparabolisch bis Moderate-Fast: feine Tubular-Spitze, arbeitet im Drill bis ins Mittelteil, straffer als die Presso – stark bei Spoons 2,5–5 g, kleinen Gummis und Mini-Wobblern" }
   },
   /* Salzwasserfest nur, wo eine Quelle es nennt – sonst unbekannt */
@@ -217,6 +220,16 @@ const AKTUELL = {
     vorfach: "Fluorocarbon 0,26–0,30 mm · 1,0–1,5 m per FG- oder Albright-Knoten",
     extra: "Küstenblinker 12–28 g (Snaps, Møre Silda, Hansen Fight), Spöket/Sbiro mit Fliege, Wollfaden für Hornhecht",
     einsatz: "Küstenspinnen auf Meerforelle und Hornhecht, auch Wolfsbarsch – und an großen Seen/Elbe für weite Würfe auf Hecht, Rapfen und Zander. Rolle: Daiwa Crossfire LT3000-C – ideal bespult mit Geflochtener 0,10–0,12 mm. Nach jedem Salzwassereinsatz Rolle und Ringe mit Süßwasser abspülen."
+  },
+  setup24: {
+    key: "setup24",
+    kategorie: "forelle",
+    name: "Berkley Flex Trout Spinning · 3,30 m",
+    ruteId: "r_berkley_flex_trout_spinning_330",
+    rolleId: null,
+    vorfach: "Fluorocarbon 0,16–0,20 mm · 1,5–2,5 m (Sbirolino/Grund) bzw. 0,5–1 m (Pose)",
+    extra: "Sbirolinos 5–20 g, Bodentaster 5–15 g, Laufpose, Teig/Bienenmaden, Gamakatsu Gr. 6–8",
+    einsatz: "Die kürzere Forellen-Allround-Rute für enge Ufer und Bäume im Rücken: Sbirolino, Pose und leichte Grundmontagen mit Bodentaster – feine Spitze für zarte Bisse. Passende Rolle: Größe 2500–3000 mit Mono 0,18–0,22 mm."
   },
   setup5: {
     key: "setup5",
