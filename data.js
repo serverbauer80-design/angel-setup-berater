@@ -32,7 +32,8 @@ const RUTEN = [
   { id:"r_balzer_diabolo_golden_circle", name:"Balzer Diabolo Golden Circle Zander", kategorie:"raubfisch", wg:[17,55], laenge:2.35, text:"Balzer Diabolo Golden Circle Zander · 2,35 m · WG 17–55 g" },
   { id:"r_balzer_shirasu_im8_spoon_ul", name:"Balzer Shirasu IM-8 Spoon UL", kategorie:"forelle", wg:[1.5,5], laenge:2.15, text:"Balzer Shirasu IM-8 Spoon UL · 2,15 m · WG 1,5–5 g" },
   { id:"r_savage_gear_salmonoid_sg2_mg", name:"Savage Gear Salmonoid SG2 Medium Game", kategorie:"raubfisch", wg:[9,35], laenge:3.05, text:"Savage Gear Salmonoid SG2 Medium Game · 3,05 m · WG 9–35 g · 2-teilig · ca. 201 g · Transportlänge 157 cm" },
-  { id:"r_berkley_flex_trout_spinning_330", name:"Berkley Flex Trout Spinning 330", kategorie:"forelle", wg:[5,25], laenge:3.3, text:"Berkley Flex Trout Spinning 330 · 3,30 m · WG 5–25 g · 3-teilig · 174 g · Transportlänge 115 cm" }
+  { id:"r_berkley_flex_trout_spinning_330", name:"Berkley Flex Trout Spinning 330", kategorie:"forelle", wg:[5,25], laenge:3.3, text:"Berkley Flex Trout Spinning 330 · 3,30 m · WG 5–25 g · 3-teilig · 174 g · Transportlänge 115 cm" },
+  { id:"r_shimano_yasei_pike_250", name:"Shimano Yasei Pike Spinning", kategorie:"raubfisch", wg:[40,120], laenge:2.5, text:"Shimano Yasei Pike Spinning · 2,50 m · WG 40–120 g · 2-teilig · ca. 168 g" }
 ];
 
 /* Ruten/Setups, die nach dem ersten Speichern in der App dazukamen: werden
@@ -43,7 +44,8 @@ const AUSR_NACHTRAG = [
   { id:"2026-12-03-berkley330", ruteId:"r_berkley_flex_trout_spinning_330", setupKey:"setup24" },
   /* Ninja LT 4000-C (Mono 0,22) von der Feederrute auf die Berkley 330 – nur wenn sie noch auf der Feeder sitzt */
   { id:"2026-12-03-ninja4000-berkley330", umsetzen:{ rolle:"ro_daiwa_ninja_lt_4000_c", von:"setup5", nach:"setup24" } },
-  { id:"2026-11-30-crossfire3000", rolleId:"ro_daiwa_crossfire_lt3000c", montiere:{ setup:"setup23", rolle:"ro_daiwa_crossfire_lt3000c" } }
+  { id:"2026-11-30-crossfire3000", rolleId:"ro_daiwa_crossfire_lt3000c", montiere:{ setup:"setup23", rolle:"ro_daiwa_crossfire_lt3000c" } },
+  { id:"2026-12-30-yasei-pike", ruteId:"r_shimano_yasei_pike_250", rolleId:"ro_shimano_ultegra_4000", setupKey:"setup25" }
 ];
 
 /* ---------- 1b) ROLLEN ----------
@@ -69,7 +71,8 @@ const ROLLEN = [
   { id:"ro_crivit_stationaerrolle_gr_50", name:"Crivit Stationärrolle Gr. 50", groesse:5000, freilauf:false, text:"Crivit Stationärrolle Gr. 50 · 4 Kugellager · Übersetzung 5,2:1 · Heckbremse, bespult", schnur:"vorbespult ab Werk" },
   { id:"ro_penn_clash_ii_1000", name:"Penn Clash II Spinning 1000", groesse:1000, freilauf:false, text:"Penn Clash II Spinning 1000 · Spinnrolle", schnur:"Stroft GTM Monofil 0,18 mm" },
   { id:"ro_daiwa_crossfire_lt2000s", name:"Daiwa Crossfire LT2000S", groesse:2000, freilauf:false, text:"Daiwa Crossfire LT2000S · Spinnrolle", schnur:"Geflochten 0,08 mm" },
-  { id:"ro_daiwa_crossfire_lt3000c", name:"Daiwa Crossfire LT3000-C", groesse:3000, freilauf:false, text:"Daiwa Crossfire LT3000-C · Spinnrolle · Frontbremse", schnur:"noch nicht bespult" }
+  { id:"ro_daiwa_crossfire_lt3000c", name:"Daiwa Crossfire LT3000-C", groesse:3000, freilauf:false, text:"Daiwa Crossfire LT3000-C · Spinnrolle · Frontbremse", schnur:"noch nicht bespult" },
+  { id:"ro_shimano_ultegra_4000", name:"Shimano Ultegra 4000", groesse:4000, freilauf:false, text:"Shimano Ultegra 4000 · Spinnrolle · Frontbremse", schnur:"Climax X8 Neverfade orange 0,20 mm (geflochten) · 150 m · 17,5 kg" }
 ];
 
 /* ---------- 1b1) AKTION, BIBBERSPITZE, SALZWASSER (Vorbelegung) ----------
@@ -103,6 +106,7 @@ const GERAET_VORGABE = {
     r_balzer_diabolo_golden_circle:   { aktion:"schnell",     quelle:"du",         notiz:"Spitzenaktion: straffer Blank, sensible Spitze, hartes Rückgrat für den Anhieb im Zandermaul" },
     r_savage_gear_salmonoid_sg2_mg:   { aktion:"mittel",      quelle:"Händler",    notiz:"Moderate-Fast bzw. „forgiving medium action“: 24/30T-Carbon, für Meerforelle an der Küste und leichte bis mittlere Räuber" },
     r_berkley_flex_trout_spinning_330: { aktion:"parabolisch", quelle:"Händler",  notiz:"„Moderate parabolisch“ (Askari, Ruten-Klasse M): feine Spitze, puffert Kopfstöße – für Sbirolino, Pose und leichte Grundmontagen am Forellensee" },
+    r_shimano_yasei_pike_250:         { aktion:"mittel",      quelle:"Händler",    notiz:"„Moderate“ laut Händlern (Yasei AX Pike 2,50 m, 40–120 g); andere führen sie als „Fast“ – bitte am Blank prüfen" },
     r_balzer_shirasu_im8_spoon_ul:    { aktion:"mittel",      quelle:"du",         notiz:"semiparabolisch bis Moderate-Fast: feine Tubular-Spitze, arbeitet im Drill bis ins Mittelteil, straffer als die Presso – stark bei Spoons 2,5–5 g, kleinen Gummis und Mini-Wobblern" }
   },
   /* Salzwasserfest nur, wo eine Quelle es nennt – sonst unbekannt */
@@ -227,6 +231,17 @@ const AKTUELL = {
     vorfach: "Fluorocarbon 0,26–0,30 mm · 1,0–1,5 m per FG- oder Albright-Knoten",
     extra: "Küstenblinker 12–28 g (Snaps, Møre Silda, Hansen Fight), Spöket/Sbiro mit Fliege, Wollfaden für Hornhecht",
     einsatz: "Küstenspinnen auf Meerforelle und Hornhecht, auch Wolfsbarsch – und an großen Seen/Elbe für weite Würfe auf Hecht, Rapfen und Zander. Rolle: Daiwa Crossfire LT3000-C – ideal bespult mit Geflochtener 0,10–0,12 mm. Nach jedem Salzwassereinsatz Rolle und Ringe mit Süßwasser abspülen."
+  },
+  setup25: {
+    key: "setup25",
+    kategorie: "raubfisch",
+    name: "Shimano Yasei Pike Spinning · 2,50 m",
+    ruteId: "r_shimano_yasei_pike_250",
+    rolleId: "ro_shimano_ultegra_4000",
+    vorfach: "Stahl 7×7 oder Titan · 15–20 kg · 40–60 cm (Pflicht bei Hecht)",
+    extra: "Gummifische 15–23 cm, Jigköpfe/Shad-Systeme, große Spinnerbaits, Jerkbaits und Swimbaits bis ca. 110 g, starke Snaps ab 20 kg",
+    einsatz: "Schwere Hechtkombi zum Spinnfischen mit großen Ködern an Elbe, Weser, Eider und Nord-Ostsee-Kanal. Setzt oberhalb der Prorex S (15–50 g) an: Köder unter 40 g fischst du besser mit der Prorex. Rolle: Shimano Ultegra 4000 mit Climax X8 Neverfade 0,20 mm (17,5 kg).",
+    tippKompakt: "Beim Köder zählt das Gesamtgewicht: Jigkopf plus Gummifisch. Ein 20-cm-Gummi wiegt allein schon oft 50–70 g. Bei großen Ködern mit weichem Schwung werfen statt durchzureißen – ein Ruck aus dem Stand belastet Schnur und Finger."
   },
   setup24: {
     key: "setup24",
@@ -727,6 +742,17 @@ const FISCHE = [
           {k:"Haken", v:"Drilling/Einzel Gr. 1/0 · Köderfisch 10–15 cm"}
         ],
         tipp:"Auftrieb so wählen, dass der Köderfisch die Pose nicht selbst versenkt. Beim Biss kurz Zeit geben, dann anschlagen."
+      },
+      {
+        methode:"Schweres Spinnfischen – Großköder", status:"machbar", setup:"setup25",
+        gewaesser:["eider","nok","elbe","see"],
+        montage:[
+          {k:"Hauptschnur", v:"Climax X8 Neverfade 0,20 mm"},
+          {k:"Stahlvorfach", v:"Stahl 7×7 oder Titan 15–20 kg · 40–60 cm (zwingend – scharfe Zähne!)"},
+          {k:"Snap", v:"starker Snap ab 20 kg"},
+          {k:"Köder", v:"Gummifisch 15–23 cm, Spinnerbait, Jerkbait oder Swimbait · gesamt 50–110 g"}
+        ],
+        tipp:"Große Köder langsam führen und Pausen einbauen, gerade im kalten Wasser. Lange Gummifische mit Zusatzdrilling (Stinger) fischen, weil Hechte oft quer oder von hinten packen."
       }
     ]
   },

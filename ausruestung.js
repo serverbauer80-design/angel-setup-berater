@@ -51,7 +51,10 @@ const AUSR = (function(){
     const lm = t.match(/(\d{2,4})\s*m(?!m)\b/);
     let bez = dm ? t.split(dm)[0] : t.split(/ [–·(]/)[0];
     bez = bez.replace(/\s+$/, "").replace(/[–·,]$/, "").trim();
-    return { bezeichnung: bez, art: schnurArt(t), dm, laenge: lm ? +lm[1] : null, seit: null };
+    const info = { bezeichnung: bez, art: schnurArt(t), dm, laenge: lm ? +lm[1] : null, seit: null };
+    const kg = t.match(/(\d+(?:,\d+)?)\s*kg\b/);          // Tragkraft laut Hersteller, falls im Text genannt
+    if(kg) info.tragkraft = parseFloat(kg[1].replace(",", "."));
+    return info;
   }
   const ART_TEXT = { geflecht: "geflochten", mono: "monofil", fc: "Fluorocarbon" };
   function schnurText(i){

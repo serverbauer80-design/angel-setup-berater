@@ -124,7 +124,7 @@ export const ANGELARTEN = [
       "Immer an derselben Stelle stehen bleiben."
     ],
     geraet: { rute: "2,10–2,70 m, Wurfgewicht passend zum Köder (Barsch 5–20 g, Hecht 20–60 g)", rolle: "Größe 2000–4000", schnur: "Geflecht 0,08–0,16 mm" },
-    ansaetze: [["hecht", 0], ["barsch", 2], ["rapfen", 0], ["doebel", 0]],
+    ansaetze: [["hecht", 0], ["hecht", 2], ["barsch", 2], ["rapfen", 0], ["doebel", 0]],
     montagen: [
       {
         name: "Wobbler- / Blinkermontage", wofuer: "Barsch, Rapfen, Döbel (ohne Hecht im Gewässer)",
