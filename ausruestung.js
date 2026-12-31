@@ -400,6 +400,8 @@ const AUSR = (function(){
         if(!ruNeu || !ruAlt) return;
         if(ruAlt.text === ru.alt) ruAlt.text = ruNeu.text;
         /* gespeicherte Aktion verwerfen -> es gilt wieder GERAET_VORGABE */
+        /* falsche Artikelnummer verwerfen -> es gilt GERAET_VORGABE */
+        if(ru.artNrAlt && ruAlt.artNr === ru.artNrAlt) delete ruAlt.artNr;
         if(ru.aktionVorgabe){ delete ruAlt.aktion; delete ruAlt.aktionQuelle; delete ruAlt.aktionNotiz; }
         if(ru.nameAlt && ruAlt.name === ru.nameAlt){
           ruAlt.name = ruNeu.name;

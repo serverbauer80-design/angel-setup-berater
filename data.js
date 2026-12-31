@@ -15,11 +15,11 @@ const RUTEN = [
   { id:"r_berkley_flex_trout_spinning_", name:"Berkley Flex Trout Spinning 240", kategorie:"forelle", wg:[2,12], laenge:2.4, text:"Berkley Flex Trout Spinning 240 · 2,40 m · WG 2–12 g · 2-teilig · 112 g · Transportlänge 125 cm · moderat-parabolische Aktion" },
   { id:"r_spro_tactical_lake_sbiro", name:"SPRO Tactical Lake Sbiro", kategorie:"forelle", wg:[3,25], laenge:3.9, text:"SPRO Tactical Lake Sbiro · 3,90 m · WG 3–25 g · 3-teilig · 216 g · Transportlänge 135 cm · 13 Ringe" },
   { id:"r_savage_gear_revenge_sg2_ligh", name:"Savage Gear Revenge SG2 Light Game", kategorie:"raubfisch", wg:[5,18], laenge:2.21, text:"Savage Gear Revenge SG2 Light Game · 2,21 m · WG 5–18 g · 2-teilig · 121 g · Transportlänge 115 cm · 9 Ringe" },
-  { id:"r_daiwa_ninja_x_feeder", name:"Daiwa Ninja X Feeder", kategorie:"feeder", wg:[40,120], laenge:3.9, text:"Daiwa Ninja X Feeder · 3,90 m · WG bis 120 g · 3-teilig · 255 g · Transportlänge 136 cm · 14 Ringe · 3 Wechselspitzen (1/2/3 oz)" },
+  { id:"r_daiwa_ninja_x_feeder", name:"Daiwa Ninja X Feeder", kategorie:"feeder", wg:[40,120], laenge:3.9, text:"Daiwa Ninja X Feeder (NJF390MH-BD) · 3,90 m · WG bis 120 g · 3-teilig · 290 g · Transportlänge 136 cm · 14 Ringe · 3 Wechselspitzen" },
   { id:"r_berkley_flex", name:"Berkley Flex", kategorie:"forelle", wg:[10,30], laenge:3.9, text:"Berkley Flex · 3,90 m · WG 10–30 g · 3-teilig · 235 g · Transportlänge 135 cm · 12 Ringe" },
   { id:"r_berkley_flex_2", name:"Berkley Flex", kategorie:"forelle", wg:[10,30], laenge:3.9, text:"Berkley Flex · 3,90 m · WG 10–30 g · 3-teilig · 235 g · Transportlänge 135 cm · 12 Ringe" },
   { id:"r_westin_w3_powershad_2nd_m", name:"Westin W3 Powershad 2nd M", kategorie:"raubfisch", wg:[7,25], laenge:2.7, text:"Westin W3 Powershad 2nd M · 2,70 m · WG 7–25 g · 2-teilig · 149 g · Transportlänge 141 cm" },
-  { id:"r_daiwa_black_widow_xt_carp", name:"Daiwa Black Widow XT Carp", kategorie:"ansitz", wg:[60,150], laenge:3.6, text:"Daiwa Black Widow XT Carp · 3,60 m · 3 lb #50 · 2-teilig · ca. 390 g · Transportlänge 188 cm" },
+  { id:"r_daiwa_black_widow_xt_carp", name:"Daiwa Black Widow XT Carp", kategorie:"ansitz", wg:[60,150], laenge:3.6, text:"Daiwa Black Widow XT Carp (BWC2300(50)-BX) · 3,60 m · 3 lb #50 · 2-teilig · 305 g · Transportlänge 188 cm · 6 Ringe" },
   { id:"r_daiwa_black_widow_xt_bait", name:"Daiwa Black Widow XT Bait", kategorie:"ansitz", wg:[20,60], laenge:3.6, text:"Daiwa Black Widow XT Bait · 3,60 m · WG 20–60 g · 3-teilig · 350 g · Transportlänge 127 cm · 8 Ringe" },
   { id:"r_ftm_black_aryas_2", name:"FTM Black Aryas 2", kategorie:"forelle", wg:[1,4], laenge:3.9, text:"FTM Black Aryas 2 · 3,90 m · WG 1–4 g · 7-teilig · 146 g · Transportlänge 106 cm" },
   { id:"r_ftm_black_aryas_2_2", name:"FTM Black Aryas 2", kategorie:"forelle", wg:[1,4], laenge:3.9, text:"FTM Black Aryas 2 · 3,90 m · WG 1–4 g · 7-teilig · 146 g · Transportlänge 106 cm" },
@@ -92,7 +92,11 @@ const AUSR_NACHTRAG = [
     { rolle:"ro_spro_trout_master_tt3", alt:"SPRO Trout Master TT3 · Übersetzung 5:1 · 6 Kugellager · 301 g" }
   ] },
   /* Karton nicht mehr da, Angaben aus dem Netz */
-  { id:"2026-12-31-cardinal-1000", rolleTexte:[ { rolle:"ro_abu_garcia_cardinal_x_1000", alt:"Abu Garcia Cardinal X 1000 · Spinnrolle · Übersetzung 5,2:1 · Aluminium · Ambidextrous" } ] }
+  { id:"2026-12-31-cardinal-1000", rolleTexte:[ { rolle:"ro_abu_garcia_cardinal_x_1000", alt:"Abu Garcia Cardinal X 1000 · Spinnrolle · Übersetzung 5,2:1 · Aluminium · Ambidextrous" } ] },
+  /* Etikett am Futteral: Vorgaengermodell, nicht 11608-390 */
+  { id:"2026-12-31-ninja-feeder", ruteText:{ rute:"r_daiwa_ninja_x_feeder", alt:"Daiwa Ninja X Feeder · 3,90 m · WG bis 120 g · 3-teilig · 255 g · Transportlänge 136 cm · 14 Ringe · 3 Wechselspitzen (1/2/3 oz)", artNrAlt:"11608-390" } },
+  /* Gewicht und Ringe laut Daiwa */
+  { id:"2026-12-31-xt-carp", ruteText:{ rute:"r_daiwa_black_widow_xt_carp", alt:"Daiwa Black Widow XT Carp · 3,60 m · 3 lb #50 · 2-teilig · ca. 390 g · Transportlänge 188 cm" } }
 ];
 
 /* ---------- 1b) ROLLEN ----------
@@ -134,33 +138,33 @@ const GERAET_VORGABE = {
   /* Recherche 20.11.2026. quelle: "Hersteller" | "Händler" | "du" | "geschätzt" */
   ruten: {
     r_daiwa_prorex_s_spin:            { modell:"PXS902MFS-CD", artNr:"11282-271", aktion:"schnell",     quelle:"Händler",    notiz:"extra fast / fast (kaufland.de, Art. 11282-271)" },
-    r_daiwa_presso_imprimi_st:        { artNr:"11719-215", aktion:"mittel",      quelle:"Hersteller", notiz:"Daiwa: Aktion „medium fast“, Art. 11719-215, Solid Tip" },
-    r_westin_w2_light_softlure_ul:    { aktion:"parabolisch", quelle:"Hersteller", notiz:"Westin: Rod Action SLOW, 73 g, für Gummiköder (Softlure)" },
-    r_berkley_flex_trout_spinning_:   { aktion:"parabolisch", quelle:"Hersteller", notiz:"moderat-parabolisch" },
-    r_spro_tactical_lake_sbiro:       { aktion:"mittel",      quelle:"du",         notiz:"progressiv/semi-fast: weiche Spitze, kraftvolles Rückgrat für weite Sbiro-Würfe" },
-    r_savage_gear_revenge_sg2_ligh:   { aktion:"schnell",     quelle:"Händler",    notiz:"„fast, yet forgiving action“" },
-    r_daiwa_ninja_x_feeder:           { artNr:"11608-390", aktion:"schnell",     quelle:"Hersteller", feederspitze:true, notiz:"Daiwa: Aktion „fast“, Art. 11608-390, 3 Wechselspitzen 1/2/3 oz" },
-    r_berkley_flex:                   { aktion:"mittel",      quelle:"Händler",    notiz:"Berkley Flex Trout 3,90 m 10–30 g: Action Moderate (piscor.com)" },
-    r_berkley_flex_2:                 { aktion:"mittel",      quelle:"Händler",    notiz:"Berkley Flex Trout 3,90 m 10–30 g: Action Moderate (piscor.com)" },
-    r_westin_w3_powershad_2nd_m:      { aktion:"mittel",      quelle:"Hersteller", notiz:"Westin: Rod Action MEDIUM, 149 g" },
-    r_daiwa_black_widow_xt_carp:      { aktion:"mittel",      quelle:"Händler",    notiz:"progressiv" },
-    r_daiwa_black_widow_xt_bait:      { artNr:"11554-360", aktion:"mittel",      quelle:"Hersteller", notiz:"Daiwa: progressive Aktion, Art. 11554-360, 350 g" },
-    r_ftm_black_aryas_2:              { aktion:"mittel",      quelle:"du",         notiz:"Tremarella-Aktion: ultrafeine Spitze, Druck baut sich progressiv im Unterteil auf" },
-    r_ftm_black_aryas_2_2:            { aktion:"mittel",      quelle:"du",         notiz:"Tremarella-Aktion: ultrafeine Spitze, Druck baut sich progressiv im Unterteil auf" },
-    r_ftm_black_aryas_2_3:            { aktion:"mittel",      quelle:"du",         notiz:"Tremarella-Aktion: ultrafeine Spitze, Druck baut sich progressiv im Unterteil auf" },
+    r_daiwa_presso_imprimi_st:        { modell:"IPRIMI712ULFS-S-AD", artNr:"11719-215", aktion:"mittel",      quelle:"Hersteller", notiz:"Daiwa: Aktion „medium fast“, Art. 11719-215, Solid Tip" },
+    r_westin_w2_light_softlure_ul:    { artNr:"W224-0612-UL", ean:"5707549494899", aktion:"parabolisch", quelle:"Hersteller", notiz:"Westin: Rod Action SLOW, 73 g, für Gummiköder (Softlure)" },
+    r_berkley_flex_trout_spinning_:   { artNr:"1549136", ean:"028632965924", aktion:"parabolisch", quelle:"Hersteller", notiz:"moderat-parabolisch" },
+    r_spro_tactical_lake_sbiro:       { artNr:"2827 390", ean:"8716851347509", aktion:"mittel",      quelle:"du",         notiz:"progressiv/semi-fast: weiche Spitze, kraftvolles Rückgrat für weite Sbiro-Würfe" },
+    r_savage_gear_revenge_sg2_ligh:   { artNr:"1620645", ean:"5706301017338", aktion:"schnell",     quelle:"Händler",    notiz:"„fast, yet forgiving action“" },
+    r_daiwa_ninja_x_feeder:           { modell:"NJF390MH-BD", artNr:"11605-395", ean:"4059845126648", aktion:"schnell",     quelle:"Hersteller", feederspitze:true, notiz:"Vorgänger (Art. 11605-395) des aktuellen Ninja X Feeder 11608-390, dort Aktion „fast“; 3 Wechselspitzen" },
+    r_berkley_flex:                   { artNr:"1549141", ean:"028632965979", aktion:"mittel",      quelle:"Händler",    notiz:"Berkley Flex Trout 3,90 m 10–30 g: Action Moderate (piscor.com)" },
+    r_berkley_flex_2:                 { artNr:"1549141", ean:"028632965979", aktion:"mittel",      quelle:"Händler",    notiz:"Berkley Flex Trout 3,90 m 10–30 g: Action Moderate (piscor.com)" },
+    r_westin_w3_powershad_2nd_m:      { artNr:"W345-0902-M", ean:"5707549466797", aktion:"mittel",      quelle:"Hersteller", notiz:"Westin: Rod Action MEDIUM, 149 g" },
+    r_daiwa_black_widow_xt_carp:      { modell:"BWC2300(50)-BX", artNr:"11583-362", ean:"4066466076443", aktion:"mittel", quelle:"Hersteller", notiz:"Daiwa: progressive Aktion, Art. 11583-362, 305 g" },
+    r_daiwa_black_widow_xt_bait:      { artNr:"11554-360", ean:"4066466004484", aktion:"mittel",      quelle:"Hersteller", notiz:"Daiwa: progressive Aktion, Art. 11554-360, 350 g" },
+    r_ftm_black_aryas_2:              { artNr:"3001032", ean:"4250203324359", aktion:"mittel",      quelle:"du",         notiz:"Tremarella-Aktion: ultrafeine Spitze, Druck baut sich progressiv im Unterteil auf" },
+    r_ftm_black_aryas_2_2:            { artNr:"3001032", ean:"4250203324359", aktion:"mittel",      quelle:"du",         notiz:"Tremarella-Aktion: ultrafeine Spitze, Druck baut sich progressiv im Unterteil auf" },
+    r_ftm_black_aryas_2_3:            { artNr:"3001032", ean:"4250203324359", aktion:"mittel",      quelle:"du",         notiz:"Tremarella-Aktion: ultrafeine Spitze, Druck baut sich progressiv im Unterteil auf" },
     r_crivit_spinnangel_set_210_5:    { aktion:"mittel",      quelle:"geschätzt" },
     r_crivit_multi_x_feeder_300_5:    { aktion:"mittel",      quelle:"geschätzt",  feederspitze:false },
-    r_balzer_diabolo_golden_circle:   { aktion:"schnell",     quelle:"du",         notiz:"Spitzenaktion: straffer Blank, sensible Spitze, hartes Rückgrat für den Anhieb im Zandermaul" },
-    r_savage_gear_salmonoid_sg2_mg:   { aktion:"mittel",      quelle:"Händler",    notiz:"Moderate-Fast bzw. „forgiving medium action“: 24/30T-Carbon, für Meerforelle an der Küste und leichte bis mittlere Räuber" },
-    r_berkley_flex_trout_spinning_330: { aktion:"parabolisch", quelle:"Händler",  notiz:"„Moderate parabolisch“ (Askari, Ruten-Klasse M): feine Spitze, puffert Kopfstöße – für Sbirolino, Pose und leichte Grundmontagen am Forellensee" },
+    r_balzer_diabolo_golden_circle:   { artNr:"1 11200 235", ean:"4005652867366", aktion:"schnell",     quelle:"du",         notiz:"Spitzenaktion: straffer Blank, sensible Spitze, hartes Rückgrat für den Anhieb im Zandermaul" },
+    r_savage_gear_salmonoid_sg2_mg:   { artNr:"1620690", ean:"5706301017789", aktion:"mittel",      quelle:"Händler",    notiz:"Moderate-Fast bzw. „forgiving medium action“: 24/30T-Carbon, für Meerforelle an der Küste und leichte bis mittlere Räuber" },
+    r_berkley_flex_trout_spinning_330: { artNr:"1549139", aktion:"parabolisch", quelle:"Händler",  notiz:"„Moderate parabolisch“ (Askari, Ruten-Klasse M): feine Spitze, puffert Kopfstöße – für Sbirolino, Pose und leichte Grundmontagen am Forellensee" },
     r_shimano_yasei_pike_250:         { modell:"YASAXPI25XH", aktion:"mittel",      quelle:"Hersteller", notiz:"Shimano: Aktion „Moderate“ (YASAXPI25XH, Spinning)" },
-    r_balzer_shirasu_im8_spoon_ul:    { aktion:"mittel",      quelle:"du",         notiz:"semiparabolisch bis Moderate-Fast: feine Tubular-Spitze, arbeitet im Drill bis ins Mittelteil, straffer als die Presso – stark bei Spoons 2,5–5 g, kleinen Gummis und Mini-Wobblern" }
+    r_balzer_shirasu_im8_spoon_ul:    { artNr:"11239215", ean:"4005652848310", aktion:"mittel",      quelle:"du",         notiz:"semiparabolisch bis Moderate-Fast: feine Tubular-Spitze, arbeitet im Drill bis ins Mittelteil, straffer als die Presso – stark bei Spoons 2,5–5 g, kleinen Gummis und Mini-Wobblern" }
   },
   /* modell / artNr / ean: genaue Kennung fuer Nachkauf und Ersatzteile, haengt fest
      am Geraet (nicht am Setup). Eigene Eingaben in der App gehen vor. */
   /* Salzwasserfest nur, wo eine Quelle es nennt – sonst unbekannt */
   rollen: {
-    ro_shimano_ultegra_4000: { modell:"ULT4000D" },
+    ro_shimano_ultegra_4000: { modell:"ULT4000D", artNr:"5SF92CH40", ean:"022255295512 / 4969363048028" },
     ro_daiwa_crossfire_lt3000c: { modell:"26CFLT3000-C", ean:"043178193297" },
     ro_daiwa_iprimi_lt_1000_s_p: { artNr:"6P05809U0 / 10180-100", ean:"043178187104" },
     ro_daiwa_23_ninja_lt2500: { artNr:"6P0580910", ean:"043178174449" },
