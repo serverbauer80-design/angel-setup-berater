@@ -216,6 +216,39 @@ export const KNOTEN = [
   }
 ];
 
+/* ---------- Bilder je Schritt ----------
+   Wo es sie gibt, ersetzen sie auf der Knotenseite die einfachen Zeichnungen.
+   Datei: neu/bilder/knoten/<id>-<Nr>.webp (auch in sw.js eintragen) */
+const BILDER = {
+  palomar: { schnur: [["blau", "deine Schnur"]], schritte: [
+    "Schnur auf 15 cm doppelt legen und die Schlaufe durch die Öse stecken.",
+    "Mit der doppelten Schnur einen lockeren einfachen Knoten binden. Der Haken hängt frei darin, die Schlaufe schaut heraus.",
+    "Die Schlaufe über den ganzen Haken ziehen, bis über die Öse.",
+    "Anfeuchten, an beiden Strängen gleichzeitig zuziehen, Ende auf 3 mm kürzen."] },
+  clinch: { schnur: [["blau", "deine Schnur"]], schritte: [
+    "Schnurende etwa 15 cm durch die Öse stecken.",
+    "Das Ende 5-mal um die Hauptschnur wickeln, bei dünner Schnur 6- bis 7-mal.",
+    "Das Ende zurückführen und durch die kleine Schlaufe direkt an der Öse stecken.",
+    "Das Ende zusätzlich durch die große Schlaufe stecken, die dabei entstanden ist.",
+    "Anfeuchten und langsam an der Hauptschnur zuziehen.",
+    "Fertig: Das Ende schaut an der Öse heraus. Auf 2–3 mm kürzen."] },
+  doppeluni: { schnur: [["blau", "Geflecht"], ["orange", "Fluorocarbon"]], schritte: [
+    "Beide Schnüre etwa 20 cm überlappend nebeneinanderlegen.",
+    "Mit dem Ende des Geflechts eine Schlaufe über beide Schnüre legen.",
+    "Das Ende 8-mal durch die Schlaufe um beide Schnüre wickeln, bei sehr dünnem Geflecht 10-mal.",
+    "Anfeuchten und zuziehen. Mit dem Fluorocarbon auf der anderen Seite genauso, aber nur 5-mal.",
+    "Beide Knoten anfeuchten und an den Hauptschnüren ziehen, bis sie aneinanderstoßen.",
+    "Fertig: kräftig probeziehen, dann beide Enden auf 2–3 mm kürzen."] },
+  schlaufe: { schnur: [["blau", "deine Schnur"]], schritte: [
+    "10 cm vor dem Ende einen lockeren einfachen Knoten machen.",
+    "Das Ende durch die Öse und zurück durch den lockeren Knoten stecken, auf derselben Seite hinein, auf der es herauskam.",
+    "Das Ende 4- bis 5-mal um die Hauptschnur wickeln.",
+    "Das Ende noch einmal durch den lockeren Knoten stecken, wieder auf der Seite, auf der es herauskam.",
+    "Anfeuchten und langsam zuziehen.",
+    "Fertig: Die Schlaufe bleibt 5–8 mm offen. Ende auf 2–3 mm kürzen."] }
+};
+const bildHTML = (id, nr, text) => `<img class="kn-foto" src="./bilder/knoten/${id}-${nr}.webp" alt="${esc(text)}" decoding="async">`;
+
 const BY = Object.fromEntries(KNOTEN.map(k => [k.id, k]));
 export const knotenVon = id => BY[id] || null;
 
@@ -241,7 +274,7 @@ export function knotenLinks(html){
 export function knotenUebersichtHTML(){
   return `<div class="w-gruppe" id="knoten"><h3>Knoten <span>Schritt für Schritt gezeichnet</span></h3>
     <div class="w-karten">${KNOTEN.map(k => `<a class="w-karte kn-karte" href="#wissen/knoten-${k.id}">
-      ${svg(k.schritte[k.schritte.length - 1][1](), k.name)}
+      ${BILDER[k.id] ? bildHTML(k.id, BILDER[k.id].schritte.length, k.name) : svg(k.schritte[k.schritte.length - 1][1](), k.name)}
       <b>${esc(k.name)}</b><span>${esc(k.kurz)}</span><small>${esc(k.schnur)}</small></a>`).join("")}</div></div>`;
 }
 
@@ -249,14 +282,15 @@ export function knotenDetailHTML(id, montagenMit){
   const k = BY[id];
   if(!k) return `<section class="wissen"><a class="zurueck sichtbar" href="#wissen">‹ Wissen</a><p class="leer">Diesen Knoten gibt es nicht.</p></section>`;
   const wo = montagenMit ? montagenMit(k) : [];
+  const b = BILDER[id];
   return `<section class="wissen kn">
     <a class="zurueck sichtbar" href="#wissen/knoten">‹ Alle Knoten</a>
     <p class="eyebrow">Knoten</p>
     <h2>${esc(k.name)}</h2>
     <p class="lead-klein">${esc(k.kurz)}</p>
     <dl class="kn-fakten"><div><dt>Schnur</dt><dd>${esc(k.schnur)}</dd></div><div><dt>Tragkraft</dt><dd>${esc(k.kraft)} der Schnur</dd></div></dl>
-    <p class="kn-legende"><span class="kn-l-a"></span>Hauptschnur <span class="kn-l-b"></span>Ende, das du bewegst <span class="kn-l-c"></span>zweite Schnur <span class="kn-l-p"></span>Zugrichtung</p>
-    <ol class="kn-schritte">${k.schritte.map(([t, f], i) => `<li>${svg(f(), `Schritt ${i + 1}: ${t}`)}<p><b class="kn-nr">${i + 1}</b>${esc(t)}</p></li>`).join("")}</ol>
+    ${b ? `<p class="kn-legende">${b.schnur.map(([f, t]) => `<span class="kn-l-${f}"></span>${esc(t)}`).join(" ")} <span class="kn-l-p"></span>Bewegung</p>` : `<p class="kn-legende"><span class="kn-l-a"></span>Hauptschnur <span class="kn-l-b"></span>Ende, das du bewegst <span class="kn-l-c"></span>zweite Schnur <span class="kn-l-p"></span>Zugrichtung</p>`}
+    <ol class="kn-schritte">${(b ? b.schritte.map(t => [t]) : k.schritte).map(([t, f], i) => `<li>${b ? bildHTML(id, i + 1, `Schritt ${i + 1}: ${t}`) : svg(f(), `Schritt ${i + 1}: ${t}`)}<p><b class="kn-nr">${i + 1}</b>${esc(t)}</p></li>`).join("")}</ol>
     <div class="w-box tipp"><h3>Profi-Tipps</h3><ul>${k.tipps.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
     ${wo.length ? `<div class="w-box"><h3>Brauchst du für</h3><ul class="kn-wo">${wo.map(x => `<li><a href="#wissen/${x.art.id}">${esc(x.montage.name)}</a> <small>${esc(x.art.name)}</small></li>`).join("")}</ul></div>` : ""}
     <p class="hinweis-klein">Faustregel für jeden Knoten: anfeuchten, langsam zuziehen, Probezug machen. Ein Knoten, der beim Probezug reißt, hätte auch den Fisch gekostet.</p>
