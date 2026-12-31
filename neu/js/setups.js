@@ -182,6 +182,12 @@ export function rolleMontiertAuf(rolleId){
   return s ? s : null;
 }
 
-/* Wurfgewicht auf gemeinsamer logarithmischer Skala 0,5–150 g (in %) */
-const LO = Math.log10(0.5), SPAN = Math.log10(150) - LO;
-export function wgPos(v){ return Math.max(0, Math.min(100, (Math.log10(v) - LO) / SPAN * 100)); }
+/* Wurfgewicht auf gleichmäßiger Skala ab 0 g: Balkenlänge = echte Spanne in Gramm.
+   Je Gruppe (Raubfisch, Forelle …) eine eigene Skala bis zur schwersten Rute,
+   sonst wären die Balken der leichten Forellenruten kaum zu sehen. */
+const WG_STUFEN = [5, 10, 20, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400, 500];
+export function wgSkala(setups, kategorie){
+  const max = Math.max(0, ...setups.filter(s => s.kategorie === kategorie && s.wg).map(s => +s.wg[1] || 0));
+  return WG_STUFEN.find(x => x >= max) || max;
+}
+export function wgPos(v, max){ return Math.max(0, Math.min(100, v / max * 100)); }

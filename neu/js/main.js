@@ -11,7 +11,7 @@
 import { KEYS, pflege, setzePflege, beiAenderung, ladeFaenge, startSync, sync, anmelden, abmelden, lese, schreibe, leseText, schreibeText, pushDebounced } from "./store.js";
 import {
   KATEGORIEN, katByKey, alleSetups, gruppiere, pflegeVon, freieRollen, ansaetzeFuer, faengeFuer,
-  bewerteKombo, rolleMontiertAuf, wgPos, komma, ersterTeil, heuteISO, datumDE, tageSeit,
+  bewerteKombo, rolleMontiertAuf, wgPos, wgSkala, komma, ersterTeil, heuteISO, datumDE, tageSeit,
   ART_LABEL, ZUSTAND_LABEL, WARTUNG_TAGE, SCHNUR_TAGE
 } from "./setups.js";
 import { beraterHTML, fischeHTML, fischeAnzahl, bst, merkeBerater } from "./berater-ui.js";
@@ -135,8 +135,8 @@ function passtFilter(g){
 
 function wgHTML(s){
   if(!s.wg) return `<div class="wg ohne"><span>${s.kategorie === "stippe" ? "Stippe · Schnur fest an der Spitze" : "kein Wurfgewicht hinterlegt"}</span></div>`;
-  const a = wgPos(s.wg[0]), b = wgPos(s.wg[1]);
-  return `<div class="wg"><div class="wgbar" aria-hidden="true"><span style="left:${a.toFixed(1)}%;width:${Math.max(2, b - a).toFixed(1)}%"></span></div><span class="wglbl">${komma(s.wg[0])}–${komma(s.wg[1])} g</span></div>`;
+  const max = wgSkala(SETUPS, s.kategorie), a = wgPos(s.wg[0], max), b = wgPos(s.wg[1], max);
+  return `<div class="wg" title="Balken: 0 bis ${max} g"><div class="wgbar" aria-hidden="true"><span style="left:${a.toFixed(1)}%;width:${Math.max(2, b - a).toFixed(1)}%"></span></div><span class="wglbl">${komma(s.wg[0])}–${komma(s.wg[1])} g</span></div>`;
 }
 
 function pillsHTML(g){
@@ -189,7 +189,7 @@ function listeHTML(){
       const gs = sichtbar.filter(g => g.kopf.kategorie === k.key);
       if(!gs.length) return;
       html += `<section class="gruppe"><h2 class="gruppe-titel">${esc(k.titel)} <span>${gs.reduce((n, g) => n + g.glieder.length, 0)}</span></h2>
-        <p class="gruppe-hinweis">${esc(k.hinweis)}</p><div class="karten">${gs.map(karteHTML).join("")}</div></section>`;
+        <p class="gruppe-hinweis">${esc(k.hinweis)}${gs.some(g => g.kopf.wg) ? ` · Balken 0–${wgSkala(SETUPS, k.key)} g` : ""}</p><div class="karten">${gs.map(karteHTML).join("")}</div></section>`;
     });
   } else {
     html += `<div class="karten">${sichtbar.map(karteHTML).join("")}</div>`;
@@ -212,7 +212,7 @@ function listeHTML(){
       ${arch.rollen.map(r => `<div class="archiv-teil"><div><b>${esc(r.name)}</b><span>Rolle${tag(r.verkauftAm)}</span></div><button type="button" class="knopf leise" data-zurueck="rolle" data-id="${r.id}">Zurückholen</button></div>`).join("")}
     </details>`;
   }
-  html += `<p class="skala-hinweis">Der Wurfgewichtsbalken nutzt für alle Ruten dieselbe Skala von 0,5 bis 150 g. So siehst du Lücken und Überschneidungen.</p>`;
+  html += `<p class="skala-hinweis">Der Balken zeigt das Wurfgewicht in echten Gramm: doppelt so lang heißt doppelt so große Spanne. Jede Gruppe hat ihre eigene Skala ab 0 g – vergleichen kannst du deshalb Ruten derselben Gruppe.</p>`;
   return html;
 }
 
