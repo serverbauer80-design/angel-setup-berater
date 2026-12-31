@@ -382,9 +382,11 @@ const AUSR = (function(){
       if(ro && !s.rollen.some(x => x.id === ro.id)) s.rollen.push(kopie(ro));
       const set = n.setupKey && CODE.setups[n.setupKey];
       if(set && !s.setups[set.key]) s.setups[set.key] = kopie(set);
-      /* Rollentext aus dem Code übernehmen, solange er in der App nicht geändert wurde */
+      /* Rollen-/Rutentext aus dem Code übernehmen, solange er in der App nicht geändert wurde */
       const rt = n.rolleText, rtNeu = rt && CODE.rollen.find(x => x.id === rt.rolle), rtAlt = rt && s.rollen.find(x => x.id === rt.rolle);
       if(rtNeu && rtAlt && rtAlt.text === rt.alt) rtAlt.text = rtNeu.text;
+      const ru = n.ruteText, ruNeu = ru && CODE.ruten.find(x => x.id === ru.rute), ruAlt = ru && s.ruten.find(x => x.id === ru.rute);
+      if(ruNeu && ruAlt && ruAlt.text === ru.alt) ruAlt.text = ruNeu.text;
       /* Umsetzen: nur wenn die Rolle noch dort sitzt, wo sie laut Code war (oder frei ist), und das Ziel leer ist */
       const u = n.umsetzen, uz = u && s.setups[u.nach], uv = u && s.setups[u.von];
       const sitzt = u && Object.values(s.setups).find(x => x.rolleId === u.rolle);

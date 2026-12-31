@@ -33,7 +33,7 @@ const RUTEN = [
   { id:"r_balzer_shirasu_im8_spoon_ul", name:"Balzer Shirasu IM-8 Spoon UL", kategorie:"forelle", wg:[1.5,5], laenge:2.15, text:"Balzer Shirasu IM-8 Spoon UL · 2,15 m · WG 1,5–5 g" },
   { id:"r_savage_gear_salmonoid_sg2_mg", name:"Savage Gear Salmonoid SG2 Medium Game", kategorie:"raubfisch", wg:[9,35], laenge:3.05, text:"Savage Gear Salmonoid SG2 Medium Game · 3,05 m · WG 9–35 g · 2-teilig · ca. 201 g · Transportlänge 157 cm" },
   { id:"r_berkley_flex_trout_spinning_330", name:"Berkley Flex Trout Spinning 330", kategorie:"forelle", wg:[5,25], laenge:3.3, text:"Berkley Flex Trout Spinning 330 · 3,30 m · WG 5–25 g · 3-teilig · 174 g · Transportlänge 115 cm" },
-  { id:"r_shimano_yasei_pike_250", name:"Shimano Yasei Pike Spinning", kategorie:"raubfisch", wg:[40,120], laenge:2.5, text:"Shimano Yasei Pike Spinning · 2,50 m · WG 40–120 g · 2-teilig · ca. 168 g" }
+  { id:"r_shimano_yasei_pike_250", name:"Shimano Yasei Pike Spinning", kategorie:"raubfisch", wg:[40,120], laenge:2.5, text:"Shimano Yasei Pike Spinning (YASAXPI25XH) · 2,50 m · WG 40–120 g · 2-teilig · 172 g · Transportlänge 128,6 cm · Fuji Alconite K-Ringe" }
 ];
 
 /* Ruten/Setups, die nach dem ersten Speichern in der App dazukamen: werden
@@ -47,7 +47,8 @@ const AUSR_NACHTRAG = [
   { id:"2026-11-30-crossfire3000", rolleId:"ro_daiwa_crossfire_lt3000c", montiere:{ setup:"setup23", rolle:"ro_daiwa_crossfire_lt3000c" } },
   { id:"2026-12-30-yasei-pike", ruteId:"r_shimano_yasei_pike_250", rolleId:"ro_shimano_ultegra_4000", setupKey:"setup25" },
   /* Daten vom Karton – ersetzt nur den unveränderten alten Text */
-  { id:"2026-12-31-ultegra-daten", rolleText:{ rolle:"ro_shimano_ultegra_4000", alt:"Shimano Ultegra 4000 · Spinnrolle · Frontbremse" } }
+  { id:"2026-12-31-ultegra-daten", rolleText:{ rolle:"ro_shimano_ultegra_4000", alt:"Shimano Ultegra 4000 · Spinnrolle · Frontbremse" } },
+  { id:"2026-12-31-yasei-daten", ruteText:{ rute:"r_shimano_yasei_pike_250", alt:"Shimano Yasei Pike Spinning · 2,50 m · WG 40–120 g · 2-teilig · ca. 168 g" } }
 ];
 
 /* ---------- 1b) ROLLEN ----------
@@ -108,7 +109,7 @@ const GERAET_VORGABE = {
     r_balzer_diabolo_golden_circle:   { aktion:"schnell",     quelle:"du",         notiz:"Spitzenaktion: straffer Blank, sensible Spitze, hartes Rückgrat für den Anhieb im Zandermaul" },
     r_savage_gear_salmonoid_sg2_mg:   { aktion:"mittel",      quelle:"Händler",    notiz:"Moderate-Fast bzw. „forgiving medium action“: 24/30T-Carbon, für Meerforelle an der Küste und leichte bis mittlere Räuber" },
     r_berkley_flex_trout_spinning_330: { aktion:"parabolisch", quelle:"Händler",  notiz:"„Moderate parabolisch“ (Askari, Ruten-Klasse M): feine Spitze, puffert Kopfstöße – für Sbirolino, Pose und leichte Grundmontagen am Forellensee" },
-    r_shimano_yasei_pike_250:         { aktion:"mittel",      quelle:"Händler",    notiz:"„Moderate“ laut Händlern (Yasei AX Pike 2,50 m, 40–120 g); andere führen sie als „Fast“ – bitte am Blank prüfen" },
+    r_shimano_yasei_pike_250:         { aktion:"mittel",      quelle:"Hersteller", notiz:"Shimano: Aktion „Moderate“ (YASAXPI25XH, Spinning)" },
     r_balzer_shirasu_im8_spoon_ul:    { aktion:"mittel",      quelle:"du",         notiz:"semiparabolisch bis Moderate-Fast: feine Tubular-Spitze, arbeitet im Drill bis ins Mittelteil, straffer als die Presso – stark bei Spoons 2,5–5 g, kleinen Gummis und Mini-Wobblern" }
   },
   /* Salzwasserfest nur, wo eine Quelle es nennt – sonst unbekannt */
