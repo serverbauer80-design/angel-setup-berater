@@ -239,6 +239,13 @@ const BILDER = {
     "Anfeuchten und zuziehen. Mit dem Fluorocarbon auf der anderen Seite genauso, aber nur 5-mal.",
     "Beide Knoten anfeuchten und an den Hauptschnüren ziehen, bis sie aneinanderstoßen.",
     "Fertig: kräftig probeziehen, dann beide Enden auf 2–3 mm kürzen."] },
+  fg: { schnur: [["blau", "Geflecht"], ["orange", "Fluorocarbon"]], schritte: [
+    "Das Geflecht straff halten und das Fluorocarbon darüberlegen. Das Geflecht muss die ganze Zeit straff bleiben.",
+    "Die beiden Seiten des Geflechts abwechselnd vor und hinter dem Fluorocarbon kreuzen.",
+    "16 bis 20 Kreuzungen machen, eng nebeneinander.",
+    "Mit dem Ende 2 halbe Schläge um beide Schnüre machen. Anfeuchten und fest zuziehen.",
+    "Das Fluorocarbon knapp am Knoten abschneiden (Pfeil). Dann 4 bis 6 halbe Schläge nur um das Geflecht machen.",
+    "Fertig: Das Ende auf 2–3 mm kürzen und kräftig probeziehen."] },
   schlaufe: { schnur: [["blau", "deine Schnur"]], schritte: [
     "10 cm vor dem Ende einen lockeren einfachen Knoten machen.",
     "Das Ende durch die Öse und zurück durch den lockeren Knoten stecken, auf derselben Seite hinein, auf der es herauskam.",
