@@ -45,7 +45,9 @@ const AUSR_NACHTRAG = [
   /* Ninja LT 4000-C (Mono 0,22) von der Feederrute auf die Berkley 330 – nur wenn sie noch auf der Feeder sitzt */
   { id:"2026-12-03-ninja4000-berkley330", umsetzen:{ rolle:"ro_daiwa_ninja_lt_4000_c", von:"setup5", nach:"setup24" } },
   { id:"2026-11-30-crossfire3000", rolleId:"ro_daiwa_crossfire_lt3000c", montiere:{ setup:"setup23", rolle:"ro_daiwa_crossfire_lt3000c" } },
-  { id:"2026-12-30-yasei-pike", ruteId:"r_shimano_yasei_pike_250", rolleId:"ro_shimano_ultegra_4000", setupKey:"setup25" }
+  { id:"2026-12-30-yasei-pike", ruteId:"r_shimano_yasei_pike_250", rolleId:"ro_shimano_ultegra_4000", setupKey:"setup25" },
+  /* Daten vom Karton – ersetzt nur den unveränderten alten Text */
+  { id:"2026-12-31-ultegra-daten", rolleText:{ rolle:"ro_shimano_ultegra_4000", alt:"Shimano Ultegra 4000 · Spinnrolle · Frontbremse" } }
 ];
 
 /* ---------- 1b) ROLLEN ----------
@@ -72,7 +74,7 @@ const ROLLEN = [
   { id:"ro_penn_clash_ii_1000", name:"Penn Clash II Spinning 1000", groesse:1000, freilauf:false, text:"Penn Clash II Spinning 1000 · Spinnrolle", schnur:"Stroft GTM Monofil 0,18 mm" },
   { id:"ro_daiwa_crossfire_lt2000s", name:"Daiwa Crossfire LT2000S", groesse:2000, freilauf:false, text:"Daiwa Crossfire LT2000S · Spinnrolle", schnur:"Geflochten 0,08 mm" },
   { id:"ro_daiwa_crossfire_lt3000c", name:"Daiwa Crossfire LT3000-C", groesse:3000, freilauf:false, text:"Daiwa Crossfire LT3000-C · Spinnrolle · Frontbremse", schnur:"noch nicht bespult" },
-  { id:"ro_shimano_ultegra_4000", name:"Shimano Ultegra 4000", groesse:4000, freilauf:false, text:"Shimano Ultegra 4000 · Spinnrolle · Frontbremse", schnur:"Climax X8 Neverfade orange 0,20 mm (geflochten) · 150 m · 17,5 kg" }
+  { id:"ro_shimano_ultegra_4000", name:"Shimano Ultegra 4000", groesse:4000, freilauf:false, text:"Shimano Ultegra 4000 (ULT4000D) · Spinnrolle · Übersetzung 5,3:1 · Schnureinzug 87 cm · Bremskraft max. 11 kg · 265 g · 5+1 Kugellager · Schnurfassung Mono 0,30 mm/180 m · Frontbremse", schnur:"Climax X8 Neverfade orange 0,20 mm (geflochten) · 150 m · 17,5 kg" }
 ];
 
 /* ---------- 1b1) AKTION, BIBBERSPITZE, SALZWASSER (Vorbelegung) ----------
