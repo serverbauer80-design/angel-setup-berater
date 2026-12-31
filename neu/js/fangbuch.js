@@ -17,6 +17,7 @@ import { ausfluege, ausfluegeGeladen, ladeAusfluege, speichereAusflug, loescheAu
 import { rechtFuer, ladeWetter, tagesLage, windRichtung, orteListe } from "./lage.js";
 import { blatt, feld, auswahl } from "./edit.js";
 import { hst } from "./heute.js";
+import { meineKoeder } from "./koeder.js";
 import { tasche } from "./tasche.js";
 import { limitHTML } from "./scheine.js";
 
@@ -208,7 +209,7 @@ export function fangBearbeiten(id, vorgabe = {}){
       <label class="feld breit"><span>Foto (bleibt nur auf diesem Gerät)</span><input type="file" name="foto" id="f-foto" accept="image/*"></label>
       <div class="breit" id="fb-foto-vorschau">${foto ? `<img class="fb-foto" src="${foto}" alt="Foto vom Fang">` : ""}</div>
     </div>
-    <datalist id="fb-koeder-liste">${[...new Set(alleFaenge().map(x => x.koeder).filter(Boolean))].slice(0, 40).map(k => `<option value="${esc(k)}">`).join("")}</datalist>
+    <datalist id="fb-koeder-liste">${[...new Set([...alleFaenge().map(x => x.koeder).filter(Boolean).slice(0, 40), ...meineKoeder().map(k => k.name)])].map(k => `<option value="${esc(k)}">`).join("")}</datalist>
     <div class="blatt-akt"><button type="submit" class="knopf prim" value="speichern">Speichern</button>${c ? `<button type="button" class="knopf" data-fang-teilen>Teilen</button>` : ""}</div>
     ${c ? `<div class="gefahr"><button type="submit" class="knopf warn" value="loeschen" formnovalidate>Fang löschen</button></div>` : ""}`,
     (fd, knopf) => {

@@ -323,6 +323,15 @@ const BERATER = (function(){
       .sort((x, y) => x.stufe - y.stufe || y.score - x.score);
   }
 
+  /* Freie Anforderung (Köder-Berater): alle Spinn-Kombis, beste zuerst.
+     Feeder-, Ansitz- und Stippruten werfen keine Kunstköder und bleiben draußen. */
+  function ranglisteFrei(anf){
+    return Object.values(AKTUELL)
+      .filter(s => !["feeder", "ansitz", "stippe"].includes(s.kategorie) && !/feeder/i.test(s.name || ""))
+      .map(s => ({ setup: s, ...pruefe(s, anf, null) }))
+      .sort((x, y) => x.stufe - y.stufe || y.score - x.score);
+  }
+
   /* Montage mit der echten Hauptschnur des Setups */
   function montageFuer(a, set){
     const orig = a._orig.montage || [];
@@ -403,6 +412,6 @@ const BERATER = (function(){
   wendeAn(null);
   if(typeof AUSR !== "undefined") AUSR.beiAenderung(() => wendeAn(null));
 
-  return { anforderung: a => ANF.get(a) || null, balance, bewerte, pruefe: (set, a, gw) => ANF.get(a) ? pruefe(set, ANF.get(a), gw) : null, rangliste, wendeAn, fuerSetup, montageFuer,
+  return { anforderung: a => ANF.get(a) || null, balance, bewerte, pruefe: (set, a, gw) => ANF.get(a) ? pruefe(set, ANF.get(a), gw) : null, rangliste, ranglisteFrei, wendeAn, fuerSetup, montageFuer,
     hatRegel: a => ANF.has(a), koederFuer: (a, gw) => ANF.get(a) ? koederFuer(ANF.get(a), gw) : null };
 })();

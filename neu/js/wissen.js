@@ -152,6 +152,7 @@ function detailHTML(art){
         <div><dt>Schnur</dt><dd>${esc(art.geraet.schnur)}</dd></div></dl></div>
     </div>
     ${setupsHTML(art)}
+    ${art.id === "dropshot" || art.id === "faulenzen" ? `<p><a href="#rutenwand/rig-${art.id === "dropshot" ? "dropshot" : "cheburashka"}">${art.id === "dropshot" ? "Dropshot-Rig mit Bildern" : "Beweglicher statt starr: Cheburashka-Rig"} ›</a></p>` : ""}
     <h3 class="w-zwischen">Montage${art.montagen.length > 1 ? "n" : ""}</h3>
     ${art.montagen.map(m => montageHTML(m, liste)).join("")}
     <div class="w-zwei">

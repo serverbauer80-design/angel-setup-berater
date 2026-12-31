@@ -35,6 +35,7 @@ import { beiAusflugAenderung, ausfluegeNachSync } from "./tagebuch.js";
 import { initScheine, scheineKlick, scheineNachSync, beiScheinAenderung } from "./scheine.js";
 import { einkaufHTML } from "./einkauf.js";
 import { kleinteileHTML, kleinteileKlick, kleinteileEingabe, kleinteileAenderung } from "./kleinteile.js";
+import { koederSeiteHTML, koederKlick, koederEingabe, rigOeffnen } from "./koeder.js";
 import { ausgabenAenderung } from "./ausgaben.js";
 import { teilenSeiteHTML, teilenKlick, planTeilen } from "./teilen.js";
 import { inventarHTML } from "./inventar.js";
@@ -101,6 +102,9 @@ function leseHash(){
   st.bereich = st.teilen != null ? "heute" : BEREICHE.some(x => x.id === b) ? b : "rutenwand";
   st.protokoll = st.bereich === "heute" && s === "pruefprotokoll";
   st.wissen = st.bereich === "wissen" ? (s || null) : null;
+  /* #rutenwand/rig-dropshot, z. B. aus dem Wissen */
+  const rig = st.bereich === "rutenwand" && /^rig-(\w+)$/.exec(s || "");
+  if(rig){ rigOeffnen(rig[1]); st.ansicht = "koeder"; history.replaceState(null, "", "#rutenwand"); }
   const g = s ? gruppeZu(s) : null;
   if(g && g.id !== st.setup) st.tab = "infos";
   st.setup = g ? g.id : null;
@@ -166,7 +170,7 @@ function karteHTML(g){
 }
 
 function ansichtHTML(){
-  return `<div class="rw-ansicht" role="tablist" aria-label="Ansicht">${[["setups", "Setups"], ["ruten", "Ruten"], ["rollen", "Rollen"], ["werkstatt", "Werkstatt"]].map(([k, l]) =>
+  return `<div class="rw-ansicht" role="tablist" aria-label="Ansicht">${[["setups", "Setups"], ["ruten", "Ruten"], ["rollen", "Rollen"], ["koeder", "Köder"], ["werkstatt", "Werkstatt"]].map(([k, l]) =>
     `<button type="button" role="tab" class="${st.ansicht === k ? "on" : ""}" aria-selected="${st.ansicht === k}" data-ansicht="${k}">${l}</button>`).join("")}</div>`;
 }
 function listeHTML(){
@@ -478,6 +482,11 @@ function render(){
     main.innerHTML = `<div class="werk-seite">${ansichtHTML()}${werkstattHTML()}</div>`;
     return;
   }
+  if(st.ansicht === "koeder"){
+    document.body.classList.remove("hat-detail");
+    main.innerHTML = `<div class="werk-seite">${ansichtHTML()}${koederSeiteHTML()}</div>`;
+    return;
+  }
   if(st.setup && !GRUPPEN.some(x => x.id === st.setup)) st.setup = null;
   /* Desktop: ohne Auswahl das erste Setup zeigen */
   if(!st.setup && desktop.matches && GRUPPEN.length) st.setup = GRUPPEN.filter(passtFilter)[0]?.id || GRUPPEN[0].id;
@@ -518,6 +527,7 @@ document.addEventListener("click", e => {
   if(teilenKlick(e, toast)) return;
   if(e.target.closest("[data-plan-teilen]")){ planTeilen(null, toast); return; }
   if(st.bereich === "rutenwand" && st.ansicht === "werkstatt" && werkstattKlick(e)) return;
+  if(st.bereich === "rutenwand" && st.ansicht === "koeder" && koederKlick(e, { neu: render, toast, zuSetup: key => { st.ansicht = "setups"; schreibeText("neu_rw_ansicht", "setups"); st.filter = "alle"; geheZu("rutenwand", key); window.scrollTo(0, 0); } })) return;
   if(st.bereich === "rutenwand" && kleinteileKlick(e, toast)){ renderListe(); return; }
   if(st.bereich === "heute" && e.target.closest("[data-kt-stand],[data-kt-check-fertig]") && kleinteileKlick(e, toast)){ render(); return; }
   const zb = e.target.closest("[data-zu-box]");
@@ -602,7 +612,7 @@ document.addEventListener("change", e => {
   if(karteAenderung(e)){ toast("Notiz gespeichert"); return; }
   if(e.target.id === "h-ort"){ hst.ort = e.target.value; merkeHeute(); render(); return; }
   if(liveAenderung(e)){ render(); return; }
-  if(kleinteileAenderung(e, toast, renderListe)) return;
+  if(kleinteileAenderung(e, toast, st.ansicht === "koeder" ? render : renderListe)) return;
   if(ausgabenAenderung(e)){ toast("Gespeichert"); render(); return; }
   if(e.target.matches("[data-kk-see]")){ kuesteSeeAendern(e.target.value); render(); return; }
   const pk = e.target.closest("[data-pack]");
@@ -629,6 +639,7 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("input", e => {
   if(kleinteileEingabe(e)) return;
+  if(koederEingabe(e)) return;
   if(karteEingabe(e)){
     const pos = e.target.selectionStart; render();
     const i = document.getElementById("gw-suche"); if(i){ i.focus(); try { i.setSelectionRange(pos, pos); } catch(err){} }

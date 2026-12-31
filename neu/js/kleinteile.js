@@ -92,6 +92,7 @@ async function fotoSchreiben(id, daten){
     await new Promise(ok => { const tx = d.transaction("boxen", "readwrite"); const s = tx.objectStore("boxen"); daten ? s.put(daten, id) : s.delete(id); tx.oncomplete = ok; tx.onerror = ok; });
   } catch(e){}
 }
+export const fotoLoeschen = id => fotoSchreiben(id, null);
 /* Foto verkleinern (lange Seite 1280 px, JPEG) – reicht zum Erkennen der Fächer */
 function verkleinern(datei){
   return new Promise((ok, fehler) => {

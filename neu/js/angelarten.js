@@ -190,7 +190,7 @@ export const ANGELARTEN = [
           ["schnur", "Geflecht 0,08 mm", "geflecht"],
           ["knoten", "FG-Knoten"],
           ["vorfach", "Fluorocarbon 0,22 mm", "fc"],
-          ["seitenhaken", "Haken mit Palomar-Knoten · Köder quer gehakt"],
+          ["dropshothaken", "Haken mit Palomar-Knoten · Köder quer gehakt"],
           ["vorfach", "30–50 cm Abstand", "fc"],
           ["dropshotblei", "Dropshot-Blei 5 g (klemmt in der Öse)"]
         ],

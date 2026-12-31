@@ -7,6 +7,7 @@
           laufblei birnenblei wirbel snap schrot schlauch schlaufe haken
           drilling koeder wurm teig koederfisch jig spoon wobbler blinker
           seitenhaken dropshotblei method korb haar paternoster krallenblei pilker
+          dropshothaken bullet oesenblei offset cheb ned wacky jika (Rigs)
    ============================================================ */
 const CX = 64, LX = 128, W = 380;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -35,6 +36,12 @@ function haken(x, y, gross){
   const k = gross ? 1.25 : 1;
   return `<circle class="sb-draht" cx="${x}" cy="${y}" r="${2.2 * k}"/>
     <path class="sb-draht" d="M${x} ${y + 2} L${x} ${y + 18 * k} A${6 * k} ${6 * k} 0 0 1 ${x - 12 * k} ${y + 18 * k} L${x - 12 * k} ${y + 12 * k} L${x - 9 * k} ${y + 15 * k}"/>`;
+}
+
+/* Gummi krautfrei am Offset-Haken: Öse oben, Spitze liegt am Köder an */
+function offset(x, y){
+  return `<path class="sb-koeder" d="M${x - 1} ${y + 6} C${x + 10} ${y + 14} ${x + 11} ${y + 38} ${x + 3} ${y + 52} L${x + 9} ${y + 66} L${x - 9} ${y + 66} L${x - 3} ${y + 52} C${x - 11} ${y + 38} ${x - 10} ${y + 14} ${x - 1} ${y + 6}Z"/>
+    <circle class="sb-draht" cx="${x}" cy="${y}" r="2.6"/><path class="sb-draht" d="M${x} ${y + 3} L${x} ${y + 9} L${x + 9} ${y + 14} L${x + 13} ${y + 34} A9 9 0 0 1 ${x - 10} ${y + 38} L${x - 11} ${y + 24} L${x - 8} ${y + 28}"/>`;
 }
 
 /* Jedes Teil: Höhe, Zeichnung, rechte Kante (für die Beschriftung), endet die Schnur hier? */
@@ -111,6 +118,26 @@ const TEILE = {
   krallenblei: (y) => ({ h: 46, ende: true, rechts: CX + 14, mitte: y + 20,
     svg: `<circle class="sb-ring" cx="${CX}" cy="${y + 4}" r="3"/><path class="sb-blei" d="M${CX} ${y + 7} C${CX + 9} ${y + 14} ${CX + 9} ${y + 26} ${CX} ${y + 32} C${CX - 9} ${y + 26} ${CX - 9} ${y + 14} ${CX} ${y + 7}Z"/>
       <path class="sb-draht" d="M${CX - 4} ${y + 28} L${CX - 12} ${y + 40} M${CX + 4} ${y + 28} L${CX + 12} ${y + 40} M${CX - 1} ${y + 31} L${CX - 4} ${y + 44} M${CX + 1} ${y + 31} L${CX + 4} ${y + 44}"/>` }),
+  /* Haken direkt in der Schnur, steht waagrecht ab, Spitze oben, Köder an der Nase */
+  dropshothaken: (y) => ({ h: 46, rechts: CX + 56, mitte: y + 24,
+    svg: `<path class="sb-koeder" d="M${CX + 15} ${y + 25} C${CX + 24} ${y + 17} ${CX + 38} ${y + 19} ${CX + 46} ${y + 24} L${CX + 54} ${y + 17} L${CX + 54} ${y + 33} L${CX + 46} ${y + 27} C${CX + 38} ${y + 33} ${CX + 24} ${y + 33} ${CX + 15} ${y + 25}Z"/>
+      <circle class="sb-knoten" cx="${CX}" cy="${y + 24}" r="3.2"/><path class="sb-draht" d="M${CX + 3} ${y + 24} L${CX + 18} ${y + 24} A6 6 0 0 0 ${CX + 18} ${y + 11} L${CX + 12} ${y + 11} L${CX + 15} ${y + 14}"/>` }),
+  bullet: (y) => ({ h: 36, rechts: CX + 10, mitte: y + 20,
+    svg: `<path class="sb-blei" d="M${CX - 2.5} ${y + 4} L${CX + 2.5} ${y + 4} C${CX + 8} ${y + 12} ${CX + 9} ${y + 20} ${CX + 9} ${y + 32} L${CX - 9} ${y + 32} C${CX - 9} ${y + 20} ${CX - 8} ${y + 12} ${CX - 2.5} ${y + 4}Z"/>` }),
+  /* hängt mit seiner Öse auf der Schnur, die Schnur läuft daneben weiter */
+  oesenblei: (y) => ({ h: 48, rechts: CX + 8, mitte: y + 10,
+    svg: `<circle class="sb-draht" cx="${CX - 3}" cy="${y + 9}" r="5"/><path class="sb-blei" d="M${CX - 8} ${y + 13} L${CX - 4} ${y + 14} C${CX - 3} ${y + 24} ${CX - 8} ${y + 44} ${CX - 14} ${y + 44} C${CX - 21} ${y + 43} ${CX - 15} ${y + 24} ${CX - 8} ${y + 13}Z"/>` }),
+  offset: (y) => ({ h: 76, ende: true, rechts: CX + 16, mitte: y + 34, svg: offset(CX, y + 4) }),
+  cheb: (y) => ({ h: 32, rechts: CX + 12, mitte: y + 16,
+    svg: `<circle class="sb-ring" cx="${CX}" cy="${y + 4}" r="3.4"/><circle class="sb-ring" cx="${CX}" cy="${y + 28}" r="3.4"/><circle class="sb-blei" cx="${CX}" cy="${y + 16}" r="9.5"/><line class="sb-dunkel-linie" x1="${CX}" y1="${y + 17}" x2="${CX}" y2="${y + 25}"/>` }),
+  /* Köder steht am Grund aufrecht: Kopf unten, Schnur kommt von oben */
+  ned: (y) => ({ h: 76, ende: true, rechts: CX + 8, mitte: y + 62,
+    svg: `<rect class="sb-koeder" x="${CX - 24}" y="${y + 10}" width="11" height="48" rx="5.5"/><path class="sb-draht" d="M${CX - 18} ${y + 58} L${CX - 18} ${y + 30} L${CX - 28} ${y + 30} L${CX - 28} ${y + 40}"/>
+      <path class="sb-blei" d="M${CX - 27} ${y + 58} L${CX - 4} ${y + 58} C${CX - 3} ${y + 72} ${CX - 28} ${y + 72} ${CX - 27} ${y + 58}Z"/><path class="sb-fc" d="M${CX} ${y} L${CX - 6} ${y + 58}"/><line class="sb-gitter" x1="${CX - 40}" y1="${y + 71}" x2="${CX + 20}" y2="${y + 71}"/>` }),
+  wacky: (y) => ({ h: 50, ende: true, rechts: CX + 42, mitte: y + 22,
+    svg: haken(CX, y + 4) + `<path class="sb-wurm" d="M${CX - 42} ${y + 38} Q${CX - 24} ${y + 12} ${CX - 6} ${y + 24} Q${CX + 14} ${y + 12} ${CX + 34} ${y + 38}"/><ellipse class="sb-draht" cx="${CX - 6}" cy="${y + 23}" rx="2.5" ry="5"/>` }),
+  jika: (y) => ({ h: 86, ende: true, rechts: CX + 26, mitte: y + 12,
+    svg: `<circle class="sb-ring" cx="${CX}" cy="${y + 9}" r="5"/>` + offset(CX - 4, y + 14) + `<path class="sb-draht" d="M${CX + 3} ${y + 13} L${CX + 20} ${y + 24}"/><rect class="sb-blei" x="${CX + 16}" y="${y + 24}" width="8" height="34" rx="4"/>` }),
   pilker: (y) => ({ h: 72, ende: true, rechts: CX + 14, mitte: y + 30,
     svg: `<circle class="sb-ring" cx="${CX}" cy="${y + 4}" r="3"/><path class="sb-spoon" d="M${CX} ${y + 7} L${CX + 7} ${y + 16} L${CX + 6} ${y + 46} L${CX} ${y + 54} L${CX - 6} ${y + 46} L${CX - 7} ${y + 16}Z"/>` +
       haken(CX, y + 56).replace(/r="2.2"/, 'r="0"') + `<path class="sb-draht" d="M${CX} ${y + 70} A5 5 0 0 0 ${CX + 10} ${y + 70} L${CX + 10} ${y + 65}"/>` })
