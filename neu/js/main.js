@@ -254,14 +254,14 @@ function schnurZeilen(s, tk){
 function tabDaten(g){
   const s = g.kopf, ru = s.rute, ro = s.rolle;
   const zeilen = liste => liste.map(([k, v]) => reihe(k, v)).join("");
-  const ohneNr = liste => liste.some(([k]) => k === "Modellnr." || k === "Artikelnr.") ? "" : `<div class="reihe"><dt>Nummern</dt><dd class="fehlt">noch nicht eingetragen</dd></div>`;
+  const ohneNr = liste => liste.some(([k]) => /nr\.$|^EAN$/.test(k)) ? "" : `<div class="reihe"><dt>Nummern</dt><dd class="fehlt">noch nicht eingetragen</dd></div>`;
   const ruTeile = ruteAngaben(ru), roTeile = rolleAngaben(ro);
   let h = `<p class="gruppe-hinweis">Für Nachkauf und Ersatzteile. Die Angaben gehören fest zur Rute und zur Rolle und bleiben beim Umbauen erhalten.</p>`;
-  if(ru) h += block("Rute", reihe("Name", ru.name) + ohneNr(ruTeile) + zeilen(ruTeile.filter(([k]) => /nr\.$/.test(k)))
+  if(ru) h += block("Rute", reihe("Name", ru.name) + ohneNr(ruTeile) + zeilen(ruTeile.filter(([k]) => /nr\.$|^EAN$/.test(k)))
     + reihe("Länge", ru.laenge ? meter(ru.laenge) : "") + reihe("Wurfgewicht", ru.wg ? `${komma(ru.wg[0])}–${komma(ru.wg[1])} g` : "")
-    + zeilen(ruTeile.filter(([k]) => !/nr\.$/.test(k))));
-  if(ro) h += block("Rolle", reihe("Name", ro.name) + ohneNr(roTeile) + zeilen(roTeile.filter(([k]) => /nr\.$/.test(k)))
-      + reihe("Größe", ro.groesse ? String(ro.groesse) : "") + zeilen(roTeile.filter(([k]) => !/nr\.$/.test(k)))
+    + zeilen(ruTeile.filter(([k]) => !/nr\.$|^EAN$/.test(k))));
+  if(ro) h += block("Rolle", reihe("Name", ro.name) + ohneNr(roTeile) + zeilen(roTeile.filter(([k]) => /nr\.$|^EAN$/.test(k)))
+      + reihe("Größe", ro.groesse ? String(ro.groesse) : "") + zeilen(roTeile.filter(([k]) => !/nr\.$|^EAN$/.test(k)))
       + (ro.salzwasser === true || ro.salzwasser === false ? reihe("Salzwasser", (ro.salzwasser ? "salzwassertauglich" : "nicht salzwasserfest") + (ro.salzQuelle ? " · laut " + ro.salzQuelle : "")) : ""))
     + block("Schnur", schnurZeilen(s, AUSR.tragkraft(ro)));
   h += `<div class="akt-zeile"><button type="button" class="knopf" data-rute-bearb="${s.key}">Rute bearbeiten</button>${ro ? `<button type="button" class="knopf" data-rolle-bearb="${ro.id}">Rolle bearbeiten</button>` : ""}</div>`;

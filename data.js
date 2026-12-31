@@ -70,33 +70,53 @@ const AUSR_NACHTRAG = [
     { rute:"r_balzer_shirasu_im8_spoon_ul", alt:"Balzer Shirasu IM-8 Spoon UL · 2,15 m · WG 1,5–5 g" }
   ] },
   /* Daten vom Aufdruck der Rute (Foto), Gewicht und Ringe vom Händler */
-  { id:"2026-12-31-prorex-daten", ruteText:{ rute:"r_daiwa_prorex_s_spin", alt:"Daiwa Prorex S Spin · 2,70 m · WG 15-50 g" } }
+  { id:"2026-12-31-prorex-daten", ruteText:{ rute:"r_daiwa_prorex_s_spin", alt:"Daiwa Prorex S Spin · 2,70 m · WG 15-50 g" } },
+  /* Daten von den Rollenkartons (Fotos), Vanford, Revo 3 SX und Cardinal ergaenzt aus dem Netz */
+  { id:"2026-12-31-rollenkartons", rolleTexte:[
+    { rolle:"ro_daiwa_crossfire_lt3000c", alt:"Daiwa Crossfire LT3000-C · Spinnrolle · Frontbremse" },
+    { rolle:"ro_freams_lt4000_p", alt:"Freams LT4000-P", nameAlt:"Freams LT4000-P" },
+    { rolle:"ro_daiwa_iprimi_lt_1000_s_p", alt:"Daiwa Iprimi LT 1000 S-P" },
+    { rolle:"ro_daiwa_23_ninja_lt2500", alt:"Daiwa 23 Ninja LT2500 · 4 Kugellager · Übersetzung 5,3:1 · 230 g · Frontbremse" },
+    { rolle:"ro_daiwa_23_ninja_match_feeder_", alt:"Daiwa 23 Ninja Match&Feeder LT4000-C · Frontbremse" },
+    { rolle:"ro_daiwa_ninja_lt_4000_c", alt:"Daiwa Ninja LT 4000-C · Frontbremse" },
+    { rolle:"ro_daiwa_crossfire_lt2000s", alt:"Daiwa Crossfire LT2000S · Spinnrolle" },
+    { rolle:"ro_penn_clash_ii_1000", alt:"Penn Clash II Spinning 1000 · Spinnrolle" },
+    { rolle:"ro_abu_garcia_cardinal_x_2000", alt:"Abu Garcia Cardinal X 2000 · Spinnrolle · Übersetzung 5,2:1 · Aluminium · Ambidextrous" },
+    { rolle:"ro_daiwa_black_widow_br_lt_2500", alt:"Daiwa Black Widow BR LT 2500 · Baitrunner/Freilauf · Frontbremse" },
+    { rolle:"ro_daiwa_black_widow_br_lt_2500_2", alt:"Daiwa Black Widow BR LT 2500 · Baitrunner/Freilauf · Frontbremse" },
+    { rolle:"ro_daiwa_black_widow_br_lt_4000", alt:"Daiwa Black Widow BR LT 4000-C · Baitrunner/Freilauf · Frontbremse" },
+    { rolle:"ro_daiwa_black_widow_br_lt_4000_2", alt:"Daiwa Black Widow BR LT 4000-C · Baitrunner/Freilauf · Frontbremse" },
+    { rolle:"ro_shimano_vanford_fa_c2000_s", alt:"Shimano Vanford FA C2000 S · Spinnrolle · kompakter Body, flache Spule" },
+    { rolle:"ro_abu_garcia_revo_3_sx_2000s", alt:"Abu Garcia Revo 3 SX 2000S · Spinnrolle · flache Spule" },
+    { rolle:"ro_tubertini_aryas_2000_spoonro", alt:"Tubertini Aryas 2000 Spoonrolle · Spinrolle" },
+    { rolle:"ro_spro_trout_master_tt3", alt:"SPRO Trout Master TT3 · Übersetzung 5:1 · 6 Kugellager · 301 g" }
+  ] }
 ];
 
 /* ---------- 1b) ROLLEN ----------
    Die Schnur haengt an der Rolle, nicht an der Rute: nimmst du die Rolle
    ab, wandert die Schnur mit. */
 const ROLLEN = [
-  { id:"ro_freams_lt4000_p", name:"Freams LT4000-P", groesse:4000, freilauf:false, text:"Freams LT4000-P", schnur:"J-Braid X8 Expedition 0,16 mm (geflochten) · 150 m" },
-  { id:"ro_daiwa_iprimi_lt_1000_s_p", name:"Daiwa Iprimi LT 1000 S-P", groesse:1000, freilauf:false, text:"Daiwa Iprimi LT 1000 S-P", schnur:"J-Braid X8 Expedition 0,06 mm (geflochten)" },
-  { id:"ro_shimano_vanford_fa_c2000_s", name:"Shimano Vanford FA C2000 S", groesse:2000, freilauf:false, text:"Shimano Vanford FA C2000 S · Spinnrolle · kompakter Body, flache Spule", schnur:"Daiwa Tournament X8 Braid EVO+ 0,08 mm (geflochten) · 150 m" },
+  { id:"ro_freams_lt4000_p", name:"Daiwa Freams LT4000-CP", groesse:4000, freilauf:false, text:"Daiwa Freams LT4000-CP · Spinnrolle · Übersetzung 4,7:1 · Schnureinzug 75 cm · Bremskraft max. 12 kg · 230 g · 5 Kugellager · Schnurfassung Mono 0,28 mm/150 m, Geflecht 0,18 mm/200 m · Frontbremse", schnur:"J-Braid X8 Expedition 0,16 mm (geflochten) · 150 m" },
+  { id:"ro_daiwa_iprimi_lt_1000_s_p", name:"Daiwa Iprimi LT 1000 S-P", groesse:1000, freilauf:false, text:"Daiwa Iprimi LT 1000 S-P · Spinnrolle · Übersetzung 4,8:1 · Schnureinzug 60 cm · Bremskraft max. 5 kg · 170 g · 6 Kugellager · Schnurfassung Mono 0,12 mm/100 m, Geflecht 0,045 mm/200 m · Frontbremse", schnur:"J-Braid X8 Expedition 0,06 mm (geflochten)" },
+  { id:"ro_shimano_vanford_fa_c2000_s", name:"Shimano Vanford FA C2000 S", groesse:2000, freilauf:false, text:"Shimano Vanford FA C2000 S · Spinnrolle · Übersetzung 5,1:1 · Schnureinzug 69 cm · Bremskraft max. 3 kg · 150 g · 7+1 Kugellager · Schnurfassung Mono 0,14 mm/145 m · kompakter Body, flache Spule", schnur:"Daiwa Tournament X8 Braid EVO+ 0,08 mm (geflochten) · 150 m" },
   { id:"ro_abu_garcia_cardinal_x_1000", name:"Abu Garcia Cardinal X 1000", groesse:1000, freilauf:false, text:"Abu Garcia Cardinal X 1000 · Spinnrolle · Übersetzung 5,2:1 · Aluminium · Ambidextrous", schnur:"Akashi Fluorocarbon 0,16 mm – reines FC durchgehend als Hauptschnur" },
-  { id:"ro_spro_trout_master_tt3", name:"SPRO Trout Master TT3", groesse:3000, freilauf:false, text:"SPRO Trout Master TT3 · Übersetzung 5:1 · 6 Kugellager · 301 g", schnur:"Monofil 0,25 mm · 170 m Fassung" },
-  { id:"ro_daiwa_23_ninja_lt2500", name:"Daiwa 23 Ninja LT2500", groesse:2500, freilauf:false, text:"Daiwa 23 Ninja LT2500 · 4 Kugellager · Übersetzung 5,3:1 · 230 g · Frontbremse", schnur:"J-Braid X8 Expedition 0,10 mm (geflochten) – schließt die Lücke zwischen der 0,06 mm (Presso) und 0,16 mm (Prorex)" },
-  { id:"ro_daiwa_23_ninja_match_feeder_", name:"Daiwa 23 Ninja Match&Feeder LT4000-C", groesse:4000, freilauf:false, text:"Daiwa 23 Ninja Match&Feeder LT4000-C · Frontbremse", schnur:"J-Braid X8 0,12 mm (geflochten)" },
-  { id:"ro_daiwa_ninja_lt_4000_c", name:"Daiwa Ninja LT 4000-C", groesse:4000, freilauf:false, text:"Daiwa Ninja LT 4000-C · Frontbremse", schnur:"Stroft GTM Monofil 0,22 mm" },
-  { id:"ro_abu_garcia_revo_3_sx_2000s", name:"Abu Garcia Revo 3 SX 2000S", groesse:2000, freilauf:false, text:"Abu Garcia Revo 3 SX 2000S · Spinnrolle · flache Spule", schnur:"Daiwa J-Braid X8 0,06 mm (geflochten)" },
-  { id:"ro_daiwa_black_widow_br_lt_4000", name:"Daiwa Black Widow BR LT 4000-C", groesse:4000, freilauf:true, text:"Daiwa Black Widow BR LT 4000-C · Baitrunner/Freilauf · Frontbremse", schnur:"Daiwa Monofil 0,35 mm (durchgehend)" },
-  { id:"ro_daiwa_black_widow_br_lt_4000_2", name:"Daiwa Black Widow BR LT 4000-C", groesse:4000, freilauf:true, text:"Daiwa Black Widow BR LT 4000-C · Baitrunner/Freilauf · Frontbremse", schnur:"Daiwa Monofil 0,35 mm (durchgehend)" },
-  { id:"ro_daiwa_black_widow_br_lt_2500", name:"Daiwa Black Widow BR LT 2500", groesse:2500, freilauf:true, text:"Daiwa Black Widow BR LT 2500 · Baitrunner/Freilauf · Frontbremse", schnur:"Stroft GTM Monofil 0,18 mm" },
-  { id:"ro_daiwa_black_widow_br_lt_2500_2", name:"Daiwa Black Widow BR LT 2500", groesse:2500, freilauf:true, text:"Daiwa Black Widow BR LT 2500 · Baitrunner/Freilauf · Frontbremse", schnur:"Stroft GTM Monofil 0,18 mm" },
-  { id:"ro_tubertini_aryas_2000_spoonro", name:"Tubertini Aryas 2000 Spoonrolle", groesse:2000, freilauf:false, text:"Tubertini Aryas 2000 Spoonrolle · Spinrolle", schnur:"Stroft GTM Monofil 0,14 mm · 120 m · fachgerecht aufgespult" },
-  { id:"ro_abu_garcia_cardinal_x_2000", name:"Abu Garcia Cardinal X 2000", groesse:2000, freilauf:false, text:"Abu Garcia Cardinal X 2000 · Spinnrolle · Übersetzung 5,2:1 · Aluminium · Ambidextrous", schnur:"Geflochten 0,06 mm" },
+  { id:"ro_spro_trout_master_tt3", name:"SPRO Trout Master TT3", groesse:3000, freilauf:false, text:"SPRO Trout Master TT3 · Übersetzung 5:1 · Schnureinzug 70 cm · 301 g · 6+1 Kugellager · Schnurfassung Mono 0,28 mm/170 m", schnur:"Monofil 0,25 mm · 170 m Fassung" },
+  { id:"ro_daiwa_23_ninja_lt2500", name:"Daiwa 23 Ninja LT2500", groesse:2500, freilauf:false, text:"Daiwa 23 Ninja LT2500 · Übersetzung 5,3:1 · Schnureinzug 75 cm · Bremskraft max. 10 kg · 230 g · 4 Kugellager · Schnurfassung Mono 0,20 mm/150 m, Geflecht 0,10 mm/200 m · Frontbremse", schnur:"J-Braid X8 Expedition 0,10 mm (geflochten) – schließt die Lücke zwischen der 0,06 mm (Presso) und 0,16 mm (Prorex)" },
+  { id:"ro_daiwa_23_ninja_match_feeder_", name:"Daiwa 23 Ninja Match&Feeder LT4000-C", groesse:4000, freilauf:false, text:"Daiwa 23 Ninja Match&Feeder LT4000-C · Übersetzung 5,2:1 · Schnureinzug 82 cm · Bremskraft max. 12 kg · 285 g · 4 Kugellager · Schnurfassung Mono 0,28 mm/150 m, Geflecht 0,18 mm/200 m · Frontbremse", schnur:"J-Braid X8 0,12 mm (geflochten)" },
+  { id:"ro_daiwa_ninja_lt_4000_c", name:"Daiwa Ninja LT 4000-C", groesse:4000, freilauf:false, text:"Daiwa Ninja LT 4000-C · Übersetzung 5,2:1 · Schnureinzug 82 cm · Bremskraft max. 12 kg · 270 g · 4 Kugellager · Schnurfassung Mono 0,28 mm/150 m, Geflecht 0,18 mm/200 m · Frontbremse", schnur:"Stroft GTM Monofil 0,22 mm" },
+  { id:"ro_abu_garcia_revo_3_sx_2000s", name:"Abu Garcia Revo 3 SX 2000S", groesse:2000, freilauf:false, text:"Abu Garcia Revo 3 SX 2000S · Spinnrolle · Übersetzung 5,1:1 · Schnureinzug 64 cm · Bremskraft max. 4,8 kg · 201 g · 9 Kugellager · Schnurfassung Mono 0,20 mm/140 m · flache Spule", schnur:"Daiwa J-Braid X8 0,06 mm (geflochten)" },
+  { id:"ro_daiwa_black_widow_br_lt_4000", name:"Daiwa Black Widow BR LT 4000-C", groesse:4000, freilauf:true, text:"Daiwa Black Widow BR LT 4000-C · Baitrunner/Freilauf · Übersetzung 5,2:1 · Schnureinzug 82 cm · Bremskraft max. 12 kg · 320 g · 1 Kugellager · Schnurfassung Mono 0,28 mm/150 m, Geflecht 0,18 mm/200 m · Frontbremse", schnur:"Daiwa Monofil 0,35 mm (durchgehend)" },
+  { id:"ro_daiwa_black_widow_br_lt_4000_2", name:"Daiwa Black Widow BR LT 4000-C", groesse:4000, freilauf:true, text:"Daiwa Black Widow BR LT 4000-C · Baitrunner/Freilauf · Übersetzung 5,2:1 · Schnureinzug 82 cm · Bremskraft max. 12 kg · 320 g · 1 Kugellager · Schnurfassung Mono 0,28 mm/150 m, Geflecht 0,18 mm/200 m · Frontbremse", schnur:"Daiwa Monofil 0,35 mm (durchgehend)" },
+  { id:"ro_daiwa_black_widow_br_lt_2500", name:"Daiwa Black Widow BR LT 2500", groesse:2500, freilauf:true, text:"Daiwa Black Widow BR LT 2500 · Baitrunner/Freilauf · Übersetzung 5,2:1 · Schnureinzug 73 cm · Bremskraft max. 10 kg · 295 g · 1 Kugellager · Schnurfassung Mono 0,20 mm/150 m, Geflecht 0,10 mm/200 m · Frontbremse", schnur:"Stroft GTM Monofil 0,18 mm" },
+  { id:"ro_daiwa_black_widow_br_lt_2500_2", name:"Daiwa Black Widow BR LT 2500", groesse:2500, freilauf:true, text:"Daiwa Black Widow BR LT 2500 · Baitrunner/Freilauf · Übersetzung 5,2:1 · Schnureinzug 73 cm · Bremskraft max. 10 kg · 295 g · 1 Kugellager · Schnurfassung Mono 0,20 mm/150 m, Geflecht 0,10 mm/200 m · Frontbremse", schnur:"Stroft GTM Monofil 0,18 mm" },
+  { id:"ro_tubertini_aryas_2000_spoonro", name:"Tubertini Aryas 2000 Spoonrolle", groesse:2000, freilauf:false, text:"Tubertini Aryas 2000 Spoonrolle · Spinnrolle · Übersetzung 5,1:1 · Bremskraft max. 2,5 kg · 242 g · 5+1 Kugellager · Schnurfassung Mono 0,14 mm/140 m", schnur:"Stroft GTM Monofil 0,14 mm · 120 m · fachgerecht aufgespult" },
+  { id:"ro_abu_garcia_cardinal_x_2000", name:"Abu Garcia Cardinal X 2000", groesse:2000, freilauf:false, text:"Abu Garcia Cardinal X 2000 · Spinnrolle · Übersetzung 5,2:1 · Schnureinzug 72 cm · Bremskraft max. 4 kg · ca. 260 g · 3+1 Kugellager · Schnurfassung Mono 0,20 mm/195 m · Frontbremse · Aluminium · Ambidextrous", schnur:"Geflochten 0,06 mm" },
   { id:"ro_crivit_stationaerrolle_gr_30", name:"Crivit Stationärrolle Gr. 30", groesse:3000, freilauf:false, text:"Crivit Stationärrolle Gr. 30 · 4 Kugellager · Übersetzung 5,5:1 · S-Stroke-System, feinjustierbare Heckbremse, bereits fachgerecht bespult", schnur:"vorbespult ab Werk (Stärke laut Rolle) – für gezielte Ansätze ggf. auf passende Geflochtene/Fluorocarbon umspulen" },
   { id:"ro_crivit_stationaerrolle_gr_50", name:"Crivit Stationärrolle Gr. 50", groesse:5000, freilauf:false, text:"Crivit Stationärrolle Gr. 50 · 4 Kugellager · Übersetzung 5,2:1 · Heckbremse, bespult", schnur:"vorbespult ab Werk" },
-  { id:"ro_penn_clash_ii_1000", name:"Penn Clash II Spinning 1000", groesse:1000, freilauf:false, text:"Penn Clash II Spinning 1000 · Spinnrolle", schnur:"Stroft GTM Monofil 0,18 mm" },
-  { id:"ro_daiwa_crossfire_lt2000s", name:"Daiwa Crossfire LT2000S", groesse:2000, freilauf:false, text:"Daiwa Crossfire LT2000S · Spinnrolle", schnur:"Geflochten 0,08 mm" },
-  { id:"ro_daiwa_crossfire_lt3000c", name:"Daiwa Crossfire LT3000-C", groesse:3000, freilauf:false, text:"Daiwa Crossfire LT3000-C · Spinnrolle · Frontbremse", schnur:"Geflochten 0,12 mm" },
+  { id:"ro_penn_clash_ii_1000", name:"Penn Clash II Spinning 1000", groesse:1000, freilauf:false, text:"Penn Clash II Spinning 1000 · Spinnrolle · Übersetzung 5,2:1 · 199 g · 8+1 Kugellager · Schnurfassung Mono 4 lb/128 m, Geflecht 8 lb/114 m · Metallgehäuse", schnur:"Stroft GTM Monofil 0,18 mm" },
+  { id:"ro_daiwa_crossfire_lt2000s", name:"Daiwa Crossfire LT2000S", groesse:2000, freilauf:false, text:"Daiwa Crossfire LT2000S · Spinnrolle · Übersetzung 5,2:1 · Schnureinzug 68 cm · Bremskraft max. 5 kg · 225 g · 3 Kugellager · Schnurfassung Mono 0,14 mm/150 m, Geflecht 0,05 mm/200 m · Frontbremse", schnur:"Geflochten 0,08 mm" },
+  { id:"ro_daiwa_crossfire_lt3000c", name:"Daiwa Crossfire LT3000-C", groesse:3000, freilauf:false, text:"Daiwa Crossfire LT3000-C · Spinnrolle · Übersetzung 5,3:1 · Schnureinzug 80 cm · Bremskraft max. 10 kg · 260 g · 3 Kugellager · Schnurfassung Mono 0,23 mm/150 m, Geflecht 0,13 mm/200 m · Frontbremse", schnur:"Geflochten 0,12 mm" },
   { id:"ro_shimano_ultegra_4000", name:"Shimano Ultegra 4000", groesse:4000, freilauf:false, text:"Shimano Ultegra 4000 (ULT4000D) · Spinnrolle · Übersetzung 5,3:1 · Schnureinzug 87 cm · Bremskraft max. 11 kg · 265 g · 5+1 Kugellager · Schnurfassung Mono 0,30 mm/180 m · Frontbremse", schnur:"Climax X8 Neverfade orange 0,20 mm (geflochten) · 150 m · 17,5 kg" }
 ];
 
@@ -134,13 +154,28 @@ const GERAET_VORGABE = {
     r_shimano_yasei_pike_250:         { modell:"YASAXPI25XH", aktion:"mittel",      quelle:"Hersteller", notiz:"Shimano: Aktion „Moderate“ (YASAXPI25XH, Spinning)" },
     r_balzer_shirasu_im8_spoon_ul:    { aktion:"mittel",      quelle:"du",         notiz:"semiparabolisch bis Moderate-Fast: feine Tubular-Spitze, arbeitet im Drill bis ins Mittelteil, straffer als die Presso – stark bei Spoons 2,5–5 g, kleinen Gummis und Mini-Wobblern" }
   },
-  /* modell / artNr: genaue Kennung fuer Nachkauf und Ersatzteile, haengt fest
+  /* modell / artNr / ean: genaue Kennung fuer Nachkauf und Ersatzteile, haengt fest
      am Geraet (nicht am Setup). Eigene Eingaben in der App gehen vor. */
   /* Salzwasserfest nur, wo eine Quelle es nennt – sonst unbekannt */
   rollen: {
     ro_shimano_ultegra_4000: { modell:"ULT4000D" },
-    ro_freams_lt4000_p:  { salzwasser:true, quelle:"Händler", notiz:"Magsealed-Hauptwelle, für Süß- und küstennahes Salzwasser" },
-    ro_penn_clash_ii_1000: { salzwasser:true, quelle:"Händler", notiz:"als Salzwasser-Spinnrolle verkauft, Metallkörper, abgedichtete Lager" }
+    ro_daiwa_crossfire_lt3000c: { modell:"26CFLT3000-C", ean:"043178193297" },
+    ro_daiwa_iprimi_lt_1000_s_p: { artNr:"6P05809U0 / 10180-100", ean:"043178187104" },
+    ro_daiwa_23_ninja_lt2500: { artNr:"6P0580910", ean:"043178174449" },
+    ro_daiwa_23_ninja_match_feeder_: { artNr:"6P0580FA0", ean:"043178175729" },
+    ro_daiwa_ninja_lt_4000_c: { artNr:"6P0580950", ean:"043178174487" },
+    ro_daiwa_crossfire_lt2000s: { artNr:"6P0662210", ean:"043178193242" },
+    ro_abu_garcia_cardinal_x_2000: { modell:"CARDINALX2000FD", artNr:"1548585", ean:"036282081673" },
+    ro_daiwa_black_widow_br_lt_2500: { artNr:"6P00170U0", ean:"043178595992" },
+    ro_daiwa_black_widow_br_lt_2500_2: { artNr:"6P00170U0", ean:"043178595992" },
+    ro_daiwa_black_widow_br_lt_4000: { artNr:"6P00170Y0", ean:"043178596036" },
+    ro_daiwa_black_widow_br_lt_4000_2: { artNr:"6P00170Y0", ean:"043178596036" },
+    ro_shimano_vanford_fa_c2000_s: { modell:"VFC2000SA", ean:"0022255289825" },
+    ro_abu_garcia_revo_3_sx_2000s: { modell:"RVO3SX2000", artNr:"1563607", ean:"036282104631" },
+    ro_tubertini_aryas_2000_spoonro: { modell:"Aryas 2000 NCRT", artNr:"5099094", ean:"4250203344517" },
+    ro_spro_trout_master_tt3: { artNr:"1221 300", ean:"8716851343587" },
+    ro_freams_lt4000_p:  { artNr:"6P0580PN0", ean:"043178445136", salzwasser:true, quelle:"Händler", notiz:"Magsealed-Hauptwelle, für Süß- und küstennahes Salzwasser" },
+    ro_penn_clash_ii_1000: { modell:"CLAII1000", artNr:"1522155", ean:"031324174665", salzwasser:true, quelle:"Händler", notiz:"als Salzwasser-Spinnrolle verkauft, Metallkörper, abgedichtete Lager" }
   }
 };
 

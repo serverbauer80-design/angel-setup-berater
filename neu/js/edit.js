@@ -68,6 +68,7 @@ function ruteFelder(r, set, neu){
     <label class="feld haken breit"><input type="checkbox" name="feederspitze" id="f-feederspitze"${r.feederspitze ? " checked" : ""}><span>Bibberspitze (Feeder-Rute mit Wechselspitzen)</span></label>
     ${feld("modell", "Modellnummer", r.modell, { ph: "z. B. YASAXPI25XH" })}
     ${feld("artNr", "Artikelnummer", r.artNr, { ph: "z. B. 11282-271" })}
+    ${feld("ean", "EAN (Barcode)", r.ean, { im: "numeric", breit: true, ph: "13 Ziffern unter dem Strichcode" })}
     ${feld("details", "Weitere Angaben zur Rute", r.details ?? details(r.text, r.name), { breit: true, ph: "z. B. 2-teilig · 121 g" })}
     ${neu ? "" : feld("vorfach", "Vorfach", set.vorfach, { breit: true, textarea: true, rows: 2 })}
     ${neu ? "" : feld("extra", "Köder, Zubehör", set.extra, { breit: true, textarea: true, rows: 2 })}
@@ -85,7 +86,7 @@ function leseRute(fd){
   if(laenge !== null && (laenge < 0.5 || laenge > 20)) return { fehler: "Die Länge bitte in Metern eintragen, z. B. 2,70." };
   const d = { name, kategorie: fd.get("kategorie"), zusatz: String(fd.get("zusatz") || "").trim(), laenge,
     wg: von !== null ? [von, bis] : null, details: String(fd.get("details") || "").trim(),
-    modell: String(fd.get("modell") || "").trim(), artNr: String(fd.get("artNr") || "").trim(),
+    modell: String(fd.get("modell") || "").trim(), artNr: String(fd.get("artNr") || "").trim(), ean: String(fd.get("ean") || "").trim(),
     aktion: fd.get("aktion") || "", feederspitze: fd.get("feederspitze") === "on" };
   ["vorfach", "extra", "einsatz", "tippKompakt"].forEach(k => { if(fd.has(k)) d[k] = String(fd.get(k) || "").trim(); });
   return { d };
@@ -93,7 +94,7 @@ function leseRute(fd){
 
 /* Unveränderte Nummern nicht mitspeichern – sonst käme eine später
    nachgetragene Nummer nicht mehr an */
-function ohneGleiche(d, r){ ["modell", "artNr"].forEach(k => { if(d[k] === (r[k] || "")) delete d[k]; }); }
+function ohneGleiche(d, r){ ["modell", "artNr", "ean"].forEach(k => { if(d[k] === (r[k] || "")) delete d[k]; }); }
 
 /* ---------- Rute ---------- */
 export function ruteBearbeiten(setupKey){
@@ -101,7 +102,7 @@ export function ruteBearbeiten(setupKey){
   const set = s.setups[setupKey]; if(!set) return;
   const r0 = s.ruten.find(x => x.id === set.ruteId); if(!r0) return;
   const g = RUTEN.find(x => x.id === r0.id) || {};
-  const r = { ...r0, aktion: r0.aktion !== undefined ? r0.aktion : g.aktion, aktionQuelle: r0.aktionQuelle || g.aktionQuelle, feederspitze: r0.feederspitze !== undefined ? r0.feederspitze : g.feederspitze, modell: r0.modell ?? g.modell, artNr: r0.artNr ?? g.artNr };
+  const r = { ...r0, aktion: r0.aktion !== undefined ? r0.aktion : g.aktion, aktionQuelle: r0.aktionQuelle || g.aktionQuelle, feederspitze: r0.feederspitze !== undefined ? r0.feederspitze : g.feederspitze, modell: r0.modell ?? g.modell, artNr: r0.artNr ?? g.artNr, ean: r0.ean ?? g.ean };
   blatt("Rute bearbeiten", ruteFelder(r, set, false) + `
     <div class="blatt-akt"><button type="submit" class="knopf prim" value="speichern">Speichern</button></div>
     <div class="gefahr"><p>Rute verkauft oder ausgemustert? Sie wandert ins Archiv, ihre Fänge bleiben erhalten. ${set.rolleId ? "Die Rolle wird frei." : ""}</p>
@@ -178,6 +179,7 @@ function rolleFelder(r){
     ${auswahl("salzwasser", "Salzwasserfest", SALZ_OPT, r.salzwasser === true ? "ja" : r.salzwasser === false ? "nein" : "", { breit: true })}
     ${feld("modell", "Modellnummer", r.modell, { ph: "z. B. ULT4000D" })}
     ${feld("artNr", "Artikelnummer", r.artNr, { ph: "steht auf dem Karton" })}
+    ${feld("ean", "EAN (Barcode)", r.ean, { im: "numeric", breit: true, ph: "13 Ziffern unter dem Strichcode" })}
     ${feld("details", "Weitere Angaben", r.details ?? details(r.text, r.name), { breit: true, ph: "z. B. Frontbremse · Übersetzung 5,2:1" })}
   </div>`;
 }
@@ -187,14 +189,14 @@ function leseRolle(fd){
   const g = zahl(fd.get("groesse"));
   if(g === null || g < 100 || g > 30000) return { fehler: "Die Größe bitte als Zahl eintragen, z. B. 2500." };
   const sw = fd.get("salzwasser");
-  return { d: { name, groesse: Math.round(g), freilauf: fd.get("freilauf") === "on", details: String(fd.get("details") || "").trim(), modell: String(fd.get("modell") || "").trim(), artNr: String(fd.get("artNr") || "").trim(),
+  return { d: { name, groesse: Math.round(g), freilauf: fd.get("freilauf") === "on", details: String(fd.get("details") || "").trim(), modell: String(fd.get("modell") || "").trim(), artNr: String(fd.get("artNr") || "").trim(), ean: String(fd.get("ean") || "").trim(),
     salzwasser: sw === "ja" ? true : sw === "nein" ? false : null } };
 }
 
 export function rolleBearbeiten(rolleId){
   const r0 = AUSR.stand().rollen.find(x => x.id === rolleId); if(!r0) return;
   const g = ROLLEN.find(x => x.id === rolleId) || {};
-  const r = { ...r0, modell: r0.modell ?? g.modell, artNr: r0.artNr ?? g.artNr };
+  const r = { ...r0, modell: r0.modell ?? g.modell, artNr: r0.artNr ?? g.artNr, ean: r0.ean ?? g.ean };
   const auf = setupMitRolle(rolleId);
   blatt("Rolle bearbeiten", rolleFelder(r) + `
     <div class="blatt-akt"><button type="submit" class="knopf prim" value="speichern">Speichern</button></div>

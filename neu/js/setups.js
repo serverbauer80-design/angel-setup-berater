@@ -142,7 +142,7 @@ function kennungAusText(teile, name){
 /* Modell- und Artikelnummer gehören fest zum Gerät, nicht zum Setup */
 function nummern(g, ausText){
   const m = g.modell ?? ausText;
-  return [["Modellnr.", m], ["Artikelnr.", g.artNr]].filter(([, v]) => v);
+  return [["Modellnr.", m], ["Artikelnr.", g.artNr], ["EAN", g.ean]].filter(([, v]) => v);
 }
 
 /* Alle Angaben zur Rute; Länge und Wurfgewicht aus dem Text entfallen, wenn
@@ -171,7 +171,7 @@ export function rolleAngaben(rolle){
   return nr.concat(zerlege(teile, ROLLE_REGELN));
 }
 /* Suchtext: findet Geräte auch über ihre Nummern */
-export function nummernText(g){ return g ? [g.modell, g.artNr].filter(Boolean).join(" ") : ""; }
+export function nummernText(g){ return g ? [g.modell, g.artNr, g.ean].filter(Boolean).join(" ") : ""; }
 
 /* Alle Setups, in der Reihenfolge der Kategorien */
 export function alleSetups(){
