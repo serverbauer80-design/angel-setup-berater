@@ -190,7 +190,7 @@ export function gruppiere(setups){
 
 /* Pflegezustand eines Setups: Tage seit Wartung/Schnurwechsel, fällig? */
 export function pflegeVon(key, ohneSchnur, rolleSeit){
-  const w = pflege.wartung[key] || null;
+  const w = AUSR.wartungVon(key, pflege.wartung[key]);   /* gehört zur Rolle, wandert beim Umbau mit */
   /* Schnurdatum hängt an der Rolle (wandert beim Umbau mit); die alte App
      trägt es am Setup ein – es gilt das jüngere von beiden */
   const a = pflege.schnur[key] || null, b = rolleSeit || null;

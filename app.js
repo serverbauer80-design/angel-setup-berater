@@ -1265,7 +1265,7 @@ function invKurz(t){
 }
 
 function inventarKarteHTML(s){
-  const letzteWartung = WARTUNG[s.key];
+  const letzteWartung = AUSR.wartungVon(s.key, WARTUNG[s.key]);   // hängt an der Rolle
   const tage = letzteWartung ? tageSeit(letzteWartung) : null;
   const faellig = tage === null || tage > 180;
   const letzteSchnur = SCHNUR[s.key];
@@ -1447,8 +1447,9 @@ function renderInventar(){
   // ----- Handler: Wartung eintragen -----
   el.querySelectorAll("[data-wartung]").forEach(btn => {
     btn.addEventListener("click", () => {
-      WARTUNG[btn.dataset.wartung] = heuteISO();
-      speichereWartung();
+      const rolleId = (AKTUELL[btn.dataset.wartung] || {}).rolleId;
+      if(rolleId) AUSR.setzeWartung(rolleId, heuteISO());
+      else { WARTUNG[btn.dataset.wartung] = heuteISO(); speichereWartung(); }
       renderInventar();
     });
   });
@@ -7420,7 +7421,7 @@ document.addEventListener("click", async e => {
       try {
         if(window.caches){
           const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
+          await Promise.all(keys.filter(k => k.startsWith("angel-")).map(k => caches.delete(k)));
         }
       } catch(e){}
       location.href = location.pathname + (/[?&]alt=/.test(location.search) ? "?alt=1&r=" : "?r=") + Date.now();

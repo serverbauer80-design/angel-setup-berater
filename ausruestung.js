@@ -195,6 +195,43 @@ const AUSR = (function(){
     });
   }
 
+  /* ---------- Wartung und Montage-Verlauf ----------
+     Die Wartung gehört zur Rolle, nicht zur Rute: rolle.wartung (Datum oder null).
+     Fehlt das Feld noch, gilt der alte Eintrag am Setup (wartung_v1).
+     rolle.montage merkt sich, wann die Rolle auf welchem Setup saß
+     ([{ setup, seit }], seit null = von Anfang an) – damit zählen Angeltage
+     für die Rolle, die an dem Tag wirklich dran war. */
+  function heuteLokal(){ const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+  const sitzplan = s => Object.fromEntries(Object.values(s.setups).filter(x => x.rolleId).map(x => [x.rolleId, x.key]));
+  function montageMerken(vor, s){
+    const nach = sitzplan(s), heute = heuteLokal();
+    let alt = {};
+    try { alt = JSON.parse(localStorage.getItem("wartung_v1")) || {}; } catch(e){}
+    s.rollen.forEach(r => {
+      const a = vor[r.id] || null, n = nach[r.id] || null;
+      if(a === n) return;
+      if(r.wartung === undefined) r.wartung = (a && alt[a]) || null;
+      const h = r.montage = r.montage || [{ setup: a, seit: null }];
+      const l = h.length;
+      /* am selben Tag wieder zurückgebaut: als wäre nichts gewesen */
+      if(l > 1 && h[l - 1].seit === heute && h[l - 2].setup === n) h.pop();
+      else h.push({ setup: n, seit: heute });
+    });
+  }
+  /* Saß die Rolle an diesem Tag auf dem Setup? Am Umbautag zählen beide Ruten. */
+  function sassAuf(rolle, setupKey, datum){
+    const h = rolle.montage;
+    if(!h || !h.length){ const s = AKTUELL[setupKey]; return !!s && s.rolleId === rolle.id; }
+    return h.some((x, i) => x.setup === setupKey && (!x.seit || x.seit <= datum) && (!h[i + 1] || datum <= h[i + 1].seit));
+  }
+  /* Wartungsdatum der Rolle auf einem Setup; Stippen ohne Rolle behalten den Eintrag am Setup */
+  function wartungVon(setupKey, amSetup){
+    const s = AKTUELL[setupKey];
+    const r = s && s.rolleId ? ROLLEN.find(x => x.id === s.rolleId) : null;
+    if(r) return (r.wartung !== undefined ? r.wartung : amSetup) || null;
+    return s && s.kategorie === "stippe" ? amSetup || null : null;
+  }
+
   function id(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   const meterText = v => String(Number(v).toFixed(2)).replace(".", ",") + " m";
   const komma = v => String(v).replace(".", ",");
@@ -215,7 +252,9 @@ const AUSR = (function(){
   function aendere(fn){
     const s = stand();
     if(!gespeichert) ersteSchnurDaten(s);
+    const vor = sitzplan(s);
     const ergebnis = fn(s);
+    montageMerken(vor, s);
     speichere(s);
     return ergebnis;
   }
@@ -226,6 +265,7 @@ const AUSR = (function(){
     gespeichert: () => gespeichert ? kopie(gespeichert) : null,
     beiAenderung: fn => hoerer.add(fn),
     parseSchnur, schnurText, schnurArt, ruteText, setupName, tragkraft, schaetzeTragkraft,
+    sassAuf, wartungVon,
     vorgabeRute: id => (typeof GERAET_VORGABE !== "undefined" && GERAET_VORGABE.ruten[id]) || null,
 
     /* Rolle auf ein Setup setzen (null = abnehmen). Sitzt sie woanders, wird sie dort abgenommen.
@@ -278,7 +318,7 @@ const AUSR = (function(){
         const info = { bezeichnung: d.schnur?.bezeichnung || "", art: d.schnur?.art || "", dm: d.schnur?.dm || "", laenge: d.schnur?.laenge || null, seit: d.schnur?.seit || null, tragkraft: d.schnur?.tragkraft || null };
         const r = { id: id("ro_"), name: d.name, groesse: d.groesse, freilauf: !!d.freilauf, status: "aktiv", salzwasser: d.salzwasser ?? null,
           text: [d.name, d.details].filter(Boolean).join(" · "), details: d.details || "", modell: d.modell || "", artNr: d.artNr || "", ean: d.ean || "",
-          schnurInfo: info, schnur: schnurText(info), schnurVerlauf: [] };
+          schnurInfo: info, schnur: schnurText(info), schnurVerlauf: [], wartung: d.wartung || null };
         s.rollen.push(r);
         return r.id;
       });
@@ -308,10 +348,16 @@ const AUSR = (function(){
         const r = s.rollen.find(x => x.id === rolleId); if(!r) return;
         r.name = d.name; r.groesse = d.groesse; r.freilauf = !!d.freilauf;
         if(d.salzwasser !== undefined) r.salzwasser = d.salzwasser;
+        if(d.wartung !== undefined) r.wartung = d.wartung || null;
         if(d.details !== undefined) r.details = d.details;
         ["modell", "artNr", "ean"].forEach(k => { if(d[k] !== undefined) r[k] = d[k]; });
         r.text = d.textBehalten ? r.text : [r.name, r.details].filter(Boolean).join(" · ");
       });
+    },
+
+    /* Rolle gewartet am … (null = Datum löschen) */
+    setzeWartung(rolleId, datum){
+      aendere(s => { const r = s.rollen.find(x => x.id === rolleId); if(r) r.wartung = datum || null; });
     },
 
     /* Neue Schnur aufspulen: alte wandert in den Verlauf */
@@ -378,6 +424,7 @@ const AUSR = (function(){
   function nachtragen(s){
     const liste = typeof AUSR_NACHTRAG !== "undefined" ? AUSR_NACHTRAG : [];
     let neu = false;
+    const vor = sitzplan(s);
     s.nachtraege = s.nachtraege || [];
     liste.forEach(n => {
       if(s.nachtraege.includes(n.id)) return;
@@ -426,6 +473,7 @@ const AUSR = (function(){
         ziel.rolleId = m.rolle; delete ziel.rolleText; delete ziel.schnurText; ziel.unvollstaendig = false;
       }
     });
+    if(neu) montageMerken(vor, s);
     return neu;
   }
   const _vonRemote = api.vonRemote;

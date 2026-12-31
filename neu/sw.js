@@ -1,24 +1,51 @@
 /* Rutenwand – Service Worker (Scope: ./neu/)
-   Alles network-first: online immer der neueste Stand (kein ?v=-Hochzählen
-   nötig), offline der zuletzt geladene. VERSION nur ändern, wenn der
-   Cache bewusst geleert werden soll. */
-const VERSION = "neu-64";
+   Start sofort aus dem Speicher, auch bei schlechtem Netz: Alle eigenen
+   Dateien einer VERSION werden bei der Installation zusammen geladen und
+   danach aus dem Cache beantwortet. Eine neue Version holt der Browser im
+   Hintergrund (er vergleicht diese Datei bei jedem Öffnen); erst wenn ALLE
+   Dateien da sind, löst sie die alte ab und die Seite lädt einmal neu.
+   ACHTUNG: Änderungen kommen nur an, wenn VERSION hochgezählt wird –
+   auch bei Änderungen an ../data.js, ../ausruestung.js, ../berater.js. */
+const VERSION = "neu-65";
 const CACHE = "rutenwand-" + VERSION;
-const KERN = ["./", "./index.html", "./app.css", "./js/main.js", "./js/store.js", "./js/setups.js", "./js/edit.js", "./js/berater-ui.js", "./js/protokoll.js", "./js/wissen.js", "./js/angelarten.js", "./js/schaubild.js", "./js/heute.js", "./js/lage.js", "./js/tasche.js", "./js/karte.js", "./js/flusslauf.js", "./js/pegel.js", "./js/erfahrung.js", "./js/scheine.js", "./js/einkauf.js", "./js/knoten.js", "./js/kueste.js", "./js/kleinteile.js", "./js/offline.js", "./js/saison.js", "./js/fangmeldung.js", "./js/geraetepflege.js", "./js/startzeit.js", "./js/wohin.js", "./js/live.js", "./js/bestimmen.js", "./js/koederwahl.js", "./js/bremse.js", "./js/jahresplan.js", "./js/koederbilanz.js", "./js/versorgen.js", "./js/ziele.js", "./js/ausgaben.js", "./js/muster.js", "./js/teilen.js", "./js/inventar.js", "./js/werkstatt.js", "./js/spotwetter.js", "./daten/fluesse.json", "./daten/fuehrer.js", "./js/fangbuch.js", "./js/tagebuch.js", "./manifest.json", "../data.js", "../ausruestung.js", "../berater.js",
-  "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
+const KERN = ["./", "./index.html", "./app.css", "./js/main.js", "./js/store.js", "./js/setups.js", "./js/edit.js", "./js/berater-ui.js", "./js/protokoll.js", "./js/wissen.js", "./js/angelarten.js", "./js/schaubild.js", "./js/heute.js", "./js/lage.js", "./js/tasche.js", "./js/karte.js", "./js/flusslauf.js", "./js/pegel.js", "./js/erfahrung.js", "./js/scheine.js", "./js/einkauf.js", "./js/knoten.js", "./js/kueste.js", "./js/kleinteile.js", "./js/offline.js", "./js/saison.js", "./js/fangmeldung.js", "./js/geraetepflege.js", "./js/startzeit.js", "./js/wohin.js", "./js/live.js", "./js/bestimmen.js", "./js/koederwahl.js", "./js/bremse.js", "./js/jahresplan.js", "./js/koederbilanz.js", "./js/versorgen.js", "./js/ziele.js", "./js/ausgaben.js", "./js/muster.js", "./js/teilen.js", "./js/inventar.js", "./js/werkstatt.js", "./js/spotwetter.js", "./js/sicherung.js", "./daten/fluesse.json", "./daten/fuehrer.js", "./js/fangbuch.js", "./js/tagebuch.js", "./manifest.json", "../data.js", "../ausruestung.js", "../berater.js"];
 
-/* Fremde Bibliotheken ohne CORS (Firebase, Schriften): als „opaque“ zwischenspeichern,
-   damit die App auch ohne Netz startet */
-const FREMD = ["https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js", "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"];
+/* Fremde Bibliotheken mit fester Version (Firebase, Leaflet) und Schriften:
+   eigener Cache, bleibt bei neuen Versionen erhalten */
+const FREMD_CACHE = "rutenwand-fremd-1";
+const FREMD = ["https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js", "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js",
+  "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
 const FREMD_HOSTS = /^(www\.gstatic\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
 /* Kartenkacheln: eigener Cache, bleibt bei neuen Versionen erhalten */
 const KACHELN = "rutenwand-kacheln", KACHELN_MAX = 2500;
+/* Beim Entwickeln (localhost) immer der neueste Stand aus dem Netz */
+const ENTWICKLUNG = self.location.hostname === "localhost";
+
+/* Antwort ohne ihre Adresse ablegen, damit relative Pfade zur Anfrage passen */
+async function ablegen(c, schluessel, res){
+  await c.put(schluessel, new Response(await res.blob(), { status: 200, headers: res.headers }));
+}
+/* ?sw=… umgeht Zwischenspeicher unterwegs: nie Dateien zweier Versionen mischen */
+async function kernDatei(c, u){
+  const res = await fetch(u + "?sw=" + VERSION, { cache: "reload" });
+  if(!res.ok) throw new Error(u + ": " + res.status);
+  await ablegen(c, u, res);
+}
+async function fremdDatei(url){
+  const c = await caches.open(FREMD_CACHE);
+  const hit = await c.match(url);
+  if(hit) return hit;
+  const res = await fetch(url, { mode: "cors", credentials: "omit" });
+  if(res.ok) await c.put(url, res.clone());
+  return res;
+}
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled([
-    ...KERN.map(u => c.add(new Request(u, { cache: "no-cache" }))),
-    ...FREMD.map(u => fetch(u, { mode: "no-cors" }).then(r => c.put(u, r)))
-  ])).then(() => self.skipWaiting()));
+  /* Fehlt eine eigene Datei, scheitert die Installation – dann bleibt die alte, vollständige Version */
+  e.waitUntil(caches.open(CACHE)
+    .then(c => Promise.all(KERN.map(u => kernDatei(c, u))))
+    .then(() => Promise.allSettled(FREMD.map(fremdDatei)))
+    .then(() => self.skipWaiting()));
 });
 async function kachel(req){
   const c = await caches.open(KACHELN);
@@ -35,8 +62,22 @@ async function kachel(req){
   } catch(err){ return Response.error(); }
 }
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("rutenwand-") && k !== CACHE && k !== KACHELN).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  const behalten = [CACHE, KACHELN, FREMD_CACHE];
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("rutenwand-") && !behalten.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+
+async function eigeneDatei(req){
+  const seite = req.mode === "navigate";
+  const schluessel = seite ? "./index.html" : req.url.split(/[?#]/)[0];
+  const c = await caches.open(CACHE);
+  const ausNetz = async () => {
+    const res = await fetch(seite ? req.url : schluessel, { cache: "no-cache", credentials: "same-origin" });
+    if(res.status === 200) await ablegen(c, schluessel, res.clone());
+    return res;
+  };
+  if(ENTWICKLUNG){ try { return await ausNetz(); } catch(err){} }
+  return (await c.match(schluessel)) || ausNetz().catch(() => Response.error());
+}
 self.addEventListener("fetch", e => {
   const req = e.request;
   if(req.method !== "GET") return;
@@ -44,18 +85,7 @@ self.addEventListener("fetch", e => {
   /* Firebase/Firestore nie anfassen – die haben eigene Offline-Logik */
   if(/googleapis\.com$|firebaseio\.com$/.test(url.hostname) && !/fonts\./.test(url.hostname)) return;
   if(/(^|\.)tile\.openstreetmap\.org$/.test(url.hostname)){ e.respondWith(kachel(req)); return; }
-  const eigen = url.origin === self.location.origin;
-  const fremd = FREMD_HOSTS.test(url.hostname);
-  e.respondWith(
-    (req.mode === "navigate"
-      ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" })   /* Navigations-Requests lassen sich nicht umbauen */
-      : fetch(eigen ? new Request(req, { cache: "no-cache" }) : req)
-    ).then(res => {
-      if(res && ((res.status === 200 && (eigen || res.type === "cors")) || (fremd && res.type === "opaque"))){
-        const kopie = res.clone();
-        caches.open(CACHE).then(c => c.put(req.mode === "navigate" ? "./index.html" : req, kopie));
-      }
-      return res;
-    }).catch(() => caches.match(req.mode === "navigate" ? "./index.html" : (fremd ? req.url : req), { ignoreSearch: req.mode === "navigate" }).then(r => r || Response.error()))
-  );
+  if(url.origin === self.location.origin){ e.respondWith(eigeneDatei(req)); return; }
+  if(FREMD_HOSTS.test(url.hostname)){ e.respondWith(fremdDatei(req.url).catch(() => Response.error())); return; }
+  /* alles andere (Wetter, Pegel …) geht direkt ins Netz; die Ansichten haben eigene Zwischenspeicher */
 });

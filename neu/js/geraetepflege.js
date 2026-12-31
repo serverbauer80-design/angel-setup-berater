@@ -2,11 +2,12 @@
    Gerätepflege nach Einsatz
    Ergänzt die festen Fristen (Wartung 180 Tage, Schnur 4 Monate) um
    das, was wirklich zählt: wie oft und wo du gefischt hast.
-   Gezählt werden Angeltage je Setup aus Ausflügen und Fängen –
-   Küste (Salzwasser) gesondert. Hinweise nur in der App.
+   Gezählt werden Angeltage je Rolle aus Ausflügen und Fängen: über das
+   Setup und den Montage-Verlauf der Rolle, also auch über einen Umbau
+   hinweg. Küste (Salzwasser) gesondert. Hinweise nur in der App.
    ============================================================ */
 import { lese, schreibe, pflege, ladeFaengeDaten } from "./store.js";
-import { alleSetups, pflegeVon, heuteISO, datumDE } from "./setups.js";
+import { alleSetups, pflegeVon, freieRollen, heuteISO, datumDE } from "./setups.js";
 import { ausfluege } from "./tagebuch.js";
 import { alleFaenge } from "./fangbuch.js";
 import { tasche } from "./tasche.js";
@@ -30,10 +31,22 @@ function einsaetze(){
   return m;
 }
 
-/* Zähler für ein Setup seit der letzten Wartung */
-export function einsatzStand(key, alle){
-  const tage = (alle || einsaetze())[key] || {};
-  const w = pflege.wartung[key] || null;
+/* Angeltage einer Rolle: alle Setups, auf denen sie am jeweiligen Tag saß */
+function tageDerRolle(rolle, alle){
+  const out = {};
+  Object.entries(alle).forEach(([key, tage]) => Object.entries(tage).forEach(([d, salz]) => {
+    if(AUSR.sassAuf(rolle, key, d)) out[d] = out[d] || salz;
+  }));
+  return out;
+}
+
+/* Zähler seit der letzten Wartung – für die Rolle auf dem Setup bzw. eine freie Rolle */
+export function einsatzStand(key, alle, freieRolle){
+  alle = alle || einsaetze();
+  const id = AKTUELL[key] && AKTUELL[key].rolleId;
+  const rolle = freieRolle || (id && ROLLEN.find(r => r.id === id));
+  const tage = rolle ? tageDerRolle(rolle, alle) : alle[key] || {};
+  const w = freieRolle ? freieRolle.wartung || null : AUSR.wartungVon(key, pflege.wartung[key]);
   const seit = Object.entries(tage).filter(([d]) => !w || d > w);
   return { gesamt: seit.length, salz: seit.filter(([, s]) => s).length, letzterSalz: Object.entries(tage).filter(([, s]) => s).map(([d]) => d).sort().pop() || null, wartung: w };
 }
@@ -44,14 +57,20 @@ export function pflegeHinweise(nurKeys){
   const quitt = lese(QUITT_KEY, {}) || {};
   const heute = heuteISO();
   const out = [];
+  const spuelen = (key, name, e, rolle) => {
+    /* gespült wird die Rolle; frühere Häkchen hängen noch am Setup */
+    const q = [quitt["rolle:" + rolle.id], rolle.montage ? "" : quitt[key]].filter(Boolean).sort().pop() || "";
+    if(e.letzterSalz && tageZw(e.letzterSalz, heute) <= 2 && !(q >= e.letzterSalz) && !(e.wartung >= e.letzterSalz)){
+      out.push({ key, rolleId: rolle.id, name, prio: 1, art: "spuelen", text: `Nach der Küste (${datumDE(e.letzterSalz)}): Rolle und Rute mit lauwarmem Süßwasser abbrausen – nicht abspritzen –, Bremse lockern, offen trocknen lassen.` });
+    }
+  };
+  freieRollen().forEach(r => spuelen("", r.name + " (liegt frei)", einsatzStand("", alle, r), r));
   alleSetups().forEach(s => {
     const e = einsatzStand(s.key, alle);
     const name = s.titel + (s.zusatz ? " (" + s.zusatz + ")" : "");
     const rolle = s.kategorie !== "stippe" && !!s.rolle;
     /* 1) Nach Salzwasser spülen – in den zwei Tagen danach */
-    if(rolle && e.letzterSalz && tageZw(e.letzterSalz, heute) <= 2 && !(quitt[s.key] >= e.letzterSalz) && !(e.wartung >= e.letzterSalz)){
-      out.push({ key: s.key, name, prio: 1, art: "spuelen", text: `Nach der Küste (${datumDE(e.letzterSalz)}): Rolle und Rute mit lauwarmem Süßwasser abbrausen – nicht abspritzen –, Bremse lockern, offen trocknen lassen.` });
-    }
+    if(rolle) spuelen(s.key, name, e, s.rolle);
     if(nurKeys && !nurKeys.includes(s.key)) return;
     /* 2) Wartung nach Einsätzen */
     if(rolle){
@@ -75,9 +94,9 @@ export function pflegeHinweise(nurKeys){
   return out.sort((a, b) => a.prio - b.prio);
 }
 
-export function spuelenQuittieren(key){
+export function spuelenQuittieren(rolleId){
   const q = lese(QUITT_KEY, {}) || {};
-  q[key] = heuteISO();
+  q["rolle:" + rolleId] = heuteISO();
   schreibe(QUITT_KEY, q);
 }
 
@@ -88,7 +107,7 @@ export function pflegeKarteHTML(){
   if(!h.length) return "";
   return `<div class="h-karte h-pflege"><h3>Gerät-Check</h3><ul class="pf-liste">${h.slice(0, 5).map(x => `<li class="pf-${x.art}">
       <b>${esc(x.name)}</b><span>${esc(x.text)}</span>
-      <span class="pf-akt">${x.art === "spuelen" ? `<button type="button" class="knopf klein" data-pf-gespuelt="${esc(x.key)}">Erledigt</button>`
+      <span class="pf-akt">${x.art === "spuelen" ? `<button type="button" class="knopf klein" data-pf-gespuelt="${esc(x.rolleId)}">Erledigt</button>`
         : x.art === "wartung" ? `<button type="button" class="knopf klein" data-pf-gewartet="${esc(x.key)}">Heute gewartet</button>`
         : `<button type="button" class="knopf klein leise" data-zu-pflege="${esc(x.key)}">Zur Pflege ›</button>`}</span></li>`).join("")}</ul>
     <p class="hinweis-klein">Gezählt aus deinen Ausflügen und Fängen mit Setup-Angabe. ${t.setups.length ? "Spül-Hinweise gelten für alle Ruten, alles andere für die Setups in der Tasche." : "Spül-Hinweise gelten für alle Ruten – leg Setups in die Tasche, dann prüft die App auch Wartung und Schnur."}</p></div>`;
@@ -98,5 +117,5 @@ export function pflegeKarteHTML(){
 export function einsatzZeileHTML(key){
   const e = einsatzStand(key);
   if(!e.gesamt) return "";
-  return `<p class="hinweis-klein pf-zaehler">Seit ${e.wartung ? "der letzten Wartung" : "Beginn der Aufzeichnung"}: <b>${e.gesamt} Angeltag${e.gesamt > 1 ? "e" : ""}</b>${e.salz ? `, davon <b>${e.salz} an der Küste</b>` : ""}. Faustregel: nach 3 Küsteneinsätzen oder 15 Angeltagen warten.</p>`;
+  return `<p class="hinweis-klein pf-zaehler">Seit ${e.wartung ? "der letzten Wartung" : "Beginn der Aufzeichnung"}: <b>${e.gesamt} Angeltag${e.gesamt > 1 ? "e" : ""}</b>${e.salz ? `, davon <b>${e.salz} an der Küste</b>` : ""}. ${AKTUELL[key] && AKTUELL[key].rolleId ? "Gezählt für die Rolle, auch über einen Umbau hinweg. " : ""}Faustregel: nach 3 Küsteneinsätzen oder 15 Angeltagen warten.</p>`;
 }

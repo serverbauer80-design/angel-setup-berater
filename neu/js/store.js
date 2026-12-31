@@ -44,11 +44,15 @@ const hoerer = new Set();
 export function beiAenderung(fn){ hoerer.add(fn); }
 function melde(){ hoerer.forEach(fn => { try { fn(); } catch(e){ console.error(e); } }); }
 
-/* Setzt ein Datum (ISO yyyy-mm-dd) oder löscht es mit null */
+/* Setzt ein Datum (ISO yyyy-mm-dd) oder löscht es mit null.
+   Die Wartung gehört zur Rolle: sitzt eine auf dem Setup, wird sie dort eingetragen. */
 export function setzePflege(art, setupKey, datum){
+  const rolleId = art === "wartung" && AKTUELL[setupKey] && AKTUELL[setupKey].rolleId;
+  if(rolleId){ AUSR.setzeWartung(rolleId, datum); return; }
   const ziel = pflege[art];
   if(datum) ziel[setupKey] = datum; else delete ziel[setupKey];
   schreibe(KEYS[art], ziel);
+  markiere("pflege", true);
   pushDebounced();
   melde();
 }
@@ -154,8 +158,12 @@ function uebernimm(data){
     if(!lokal || (lokal.geaendert || "") < data.extras.geaendert){ schreibe(EX_KEY, data.extras); geaendert = true; }
     else if((lokal.geaendert || "") > data.extras.geaendert) pushDebounced();
   } else if(lese(EX_KEY, null)) pushDebounced();
+  /* Pflege-Daten: hier geändert und noch nicht oben -> lokaler Stand gilt */
+  if(offen().pflege) pushDebounced();
+  else {
   if(data.wartung && typeof data.wartung === "object"){ pflege.wartung = data.wartung; schreibe(KEYS.wartung, pflege.wartung); geaendert = true; }
   if(data.schnur && typeof data.schnur === "object"){  pflege.schnur  = data.schnur;  schreibe(KEYS.schnur,  pflege.schnur);  geaendert = true; }
+  }
   if(data.dkNotizen && typeof data.dkNotizen === "object"){
     schreibe(DK_KEY, offen().dk ? { ...data.dkNotizen, ...dkNotizen() } : data.dkNotizen); geaendert = true;
   }
@@ -194,7 +202,7 @@ export function pushDebounced(){
       if(f) extra.faenge = { ...f, catches: (f.catches || []).map(c => { if(!c.foto) return c; const { foto, ...rest } = c; return rest; }) };
     }
     if(o.dk) extra.dkNotizen = dkNotizen();
-    docRef.set({
+    const doc = {
       ...extra,
       ...(ta ? { tasche: ta } : {}),
       ...(kt ? { kleinteile: kt } : {}),
@@ -203,10 +211,14 @@ export function pushDebounced(){
       schnur: pflege.schnur,
       ...(aus ? { ausruestung: aus } : {}),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true }).then(() => {
+    };
+    /* Jedes Feld als Ganzes ersetzen. Mit merge:true blieben hier gelöschte
+       Einträge (z. B. ein Schnurdatum nach dem Umbau) in der Cloud stehen und kämen zurück. */
+    docRef.set(doc, { mergeFields: Object.keys(doc) }).then(() => {
       /* erst wenn die Cloud bestätigt hat, gilt es als hochgeladen */
       if(o.faenge) markiere("faenge", false);
       if(o.dk) markiere("dk", false);
+      if(o.pflege) markiere("pflege", false);
     }).catch(err => {
       sync.status = "fehler"; sync.fehler = "Speichern in der Cloud fehlgeschlagen: " + err.message; melde();
     });

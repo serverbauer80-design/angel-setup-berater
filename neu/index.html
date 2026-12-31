@@ -45,7 +45,7 @@
 
   <dialog id="sync-dialog" class="dialog">
     <form method="dialog" class="dialog-kopf">
-      <h2>Geräte-Synchronisation</h2>
+      <h2>Abgleich &amp; Sicherung</h2>
       <button class="rund" value="zu" aria-label="Schließen">✕</button>
     </form>
     <div id="sync-inhalt"></div>
@@ -79,12 +79,12 @@
   <script src="../berater.js"></script>
   <script type="module" src="js/main.js"></script>
   <script>
-    /* Neuerungen sofort laden: beim Öffnen und bei jeder Rückkehr zur App
+    /* Der Start kommt aus dem Gerätespeicher (sw.js). Neuerungen: beim Öffnen und bei jeder Rückkehr zur App
        (iPhone-Homescreen, anderer Tab) nach einer neuen Version fragen.
        Neue Version da → Seite lädt neu. Ist gerade ein Formular offen,
        erscheint stattdessen ein Hinweis mit „Neu laden“ – nichts geht verloren. */
     if("serviceWorker" in navigator){
-      var hatteSW = !!navigator.serviceWorker.controller, geladen = Date.now(), zuletzt = 0, laedt = false;
+      var hatteSW = !!navigator.serviceWorker.controller, zuletzt = 0, laedt = false;
       navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(function(reg){
         function pruefe(){ if(Date.now() - zuletzt < 30000) return; zuletzt = Date.now(); reg.update().catch(function(){}); }
         document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") pruefe(); });
@@ -100,7 +100,6 @@
       function neuLaden(){ if(laedt) return; laedt = true; location.reload(); }
       navigator.serviceWorker.addEventListener("controllerchange", function(){
         if(!hatteSW){ hatteSW = true; return; }          /* allererste Installation: Seite ist schon aktuell */
-        if(Date.now() - geladen < 4000) return;          /* direkt beim Start: Dateien kamen eh frisch aus dem Netz */
         if(!beschaeftigt()){ neuLaden(); return; }
         var b = document.getElementById("update-hinweis");
         if(b){ b.hidden = false; return; }

@@ -3,7 +3,7 @@
    Unkritisch, falls es mal vergessen wird: Navigationen laufen network-first
    und Assets tragen ihre Version in der ?v=-Query, ein alter Cache-Name
    haelt also nichts mehr fest – er wird nur nicht aufgeraeumt. */
-const VERSION = "20261120-123";
+const VERSION = "20261120-124";
 const CACHE = "angel-" + VERSION;
 
 /* Nur was ohne Versions-Query angefragt wird. style.css/app.js/data.js
@@ -29,7 +29,8 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith("angel-") && k !== CACHE)   /* Caches der neuen App (rutenwand-…, Offline-Karten) nicht anfassen */
+        .map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -64,15 +65,18 @@ self.addEventListener("fetch", e => {
      haelt die App damit dauerhaft auf dem Stand von damals fest.
      Der Cache bleibt reiner Offline-Fallback. */
   if(istNavigation(req)){
-    e.respondWith(
-      fetch(req).then(res => {
-        if(res && res.status === 200){
-          const clone = res.clone();
-          caches.open(CACHE).then(c => c.put("./index.html", clone));
-        }
-        return res;
-      }).catch(() => caches.match("./index.html").then(r => r || Response.error()))
-    );
+    const netz = fetch(req).then(res => {
+      if(res && res.status === 200){
+        const clone = res.clone();
+        caches.open(CACHE).then(c => c.put("./index.html", clone));
+      }
+      return res;
+    });
+    netz.catch(() => {});
+    /* Schlechtes Netz: nach 2,5 s mit der gespeicherten Seite starten */
+    const gespeichert = () => caches.match("./index.html");
+    const warten = new Promise(ok => setTimeout(ok, 2500)).then(gespeichert).then(r => r || netz);
+    e.respondWith(Promise.race([netz, warten]).catch(() => gespeichert().then(r => r || Response.error())));
     return;
   }
 

@@ -234,6 +234,14 @@ body.hat-detail .det-spalte{display:block}
 .dialog-kopf{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .dialog-kopf h2{font-size:24px}
 #sync-inhalt{display:grid;gap:12px;font-size:15px}
+.sicherung{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.sicherung h3{font-size:20px}
+.sich-datei{position:relative;cursor:pointer}
+.sich-datei:focus-within{outline:2px solid currentColor;outline-offset:2px}
+.sich-vorschau{display:grid;gap:10px;padding:12px;border-radius:12px;background:var(--surface2)}
+.sich-vorschau table{border-collapse:collapse;width:100%;font-size:14.5px}
+.sich-vorschau th{text-align:left;font-weight:400;color:var(--muted);padding:3px 0}
+.sich-vorschau td,.sich-vorschau thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;padding:3px 0}
 .login{display:grid;gap:10px}
 .login label{display:grid;gap:4px;font-size:13.5px;color:var(--muted)}
 .login input{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:0 12px;font:inherit}

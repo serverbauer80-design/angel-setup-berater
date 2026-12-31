@@ -20,6 +20,7 @@ import { protokollHTML } from "./protokoll.js";
 import { wissenHTML } from "./wissen.js";
 import { heuteHTML, heuteNachladen, hst, merkeHeute, fischWaehlen, kuesteSeeAendern, unterwegsStarten } from "./heute.js";
 import { istOffline } from "./offline.js";
+import { sicherungHTML, sicherungKlick, sicherungDatei } from "./sicherung.js";
 import { spuelenQuittieren, einsatzZeileHTML } from "./geraetepflege.js";
 import { startpunktSetzen } from "./startzeit.js";
 import { wohinBerechnen, wohinHTML } from "./wohin.js";
@@ -304,7 +305,8 @@ function pflegeZeile(art, s, p){
   const tage = art === "wartung" ? p.wartungTage : p.schnurTage;
   const grenze = art === "wartung" ? WARTUNG_TAGE : SCHNUR_TAGE;
   const faellig = art === "wartung" ? p.wartungFaellig : p.schnurFaellig;
-  const titel = art === "wartung" ? "Wartung" : "Schnurwechsel";
+  if(art === "wartung" && !s.rolle && s.kategorie !== "stippe") return "";   /* die Wartung gehört zur Rolle */
+  const titel = art === "wartung" ? (s.rolle ? "Wartung der " + esc(s.rolle.name) : "Wartung") : "Schnurwechsel";
   const knopf = art === "wartung" ? "Heute gewartet" : "Heute gewechselt";
   let info;
   if(!datum) info = "noch nichts eingetragen";
@@ -314,7 +316,7 @@ function pflegeZeile(art, s, p){
     <div class="pflege-txt"><b>${titel}</b><span>${info}</span><small>Richtwert: alle ${art === "wartung" ? grenze + " Tage" : Math.round(grenze / 30) + " Monate"}</small></div>
     <div class="pflege-akt">
       <button type="button" class="knopf prim" data-pflege="${art}" data-key="${s.key}" data-wert="heute">${knopf}</button>
-      <label class="datum-wahl"><span class="vh">${titel}: anderes Datum für ${esc(s.titel)}</span>
+      <label class="datum-wahl"><span class="vh">${titel}: anderes Datum</span>
         <input type="date" id="d-${art}-${s.key}" data-pflege-datum="${art}" data-key="${s.key}" max="${heuteISO()}" value="${datum || ""}"></label>
       ${datum ? `<button type="button" class="knopf leise" data-pflege="${art}" data-key="${s.key}" data-wert="weg">Löschen</button>` : ""}
     </div>
@@ -674,7 +676,7 @@ function renderSync(inhaltAuch){
   if(sync.user){
     inh.innerHTML = `<p>Angemeldet als <b>${esc(sync.user.email)}</b>. Ausrüstung, Pflege, Tasche, Fänge, Ausflüge und Spots werden mit deinen anderen Geräten abgeglichen.</p>
       ${sync.fehler ? `<p class="fehler">${esc(sync.fehler)}</p>` : ""}
-      <button type="button" class="knopf" id="abmelden">Abmelden</button>`;
+      <button type="button" class="knopf" id="abmelden">Abmelden</button>` + sicherungHTML();
   } else {
     inh.innerHTML = `<p>Mit demselben Login wie in der bisherigen App. Bist du dort schon angemeldet, bist du es hier auch.</p>
       <form id="login-form" class="login">
@@ -682,7 +684,7 @@ function renderSync(inhaltAuch){
         <label>Passwort<input id="login-pass" type="password" required autocomplete="current-password"></label>
         <p class="fehler" id="login-fehler" hidden></p>
         <button type="submit" class="knopf prim">Anmelden</button>
-      </form>`;
+      </form>` + sicherungHTML();
   }
 }
 /* Netz weg / wieder da */
@@ -702,7 +704,9 @@ $("#sync-dialog").addEventListener("submit", async e => {
     fe.textContent = /password|credential|user/i.test(err.code || err.message) ? "E-Mail oder Passwort stimmt nicht." : "Anmelden fehlgeschlagen: " + err.message;
   }
 });
+$("#sync-dialog").addEventListener("change", sicherungDatei);
 $("#sync-dialog").addEventListener("click", async e => {
+  if(sicherungKlick(e, toast)) return;
   if(e.target.id === "abmelden"){ await abmelden(); $("#sync-dialog").close(); toast("Abgemeldet"); }
 });
 

@@ -180,6 +180,7 @@ function rolleFelder(r){
     ${feld("modell", "Modellnummer", r.modell, { ph: "z. B. ULT4000D" })}
     ${feld("artNr", "Artikelnummer", r.artNr, { ph: "steht auf dem Karton" })}
     ${feld("ean", "EAN (Barcode)", r.ean, { im: "numeric", breit: true, ph: "13 Ziffern unter dem Strichcode" })}
+    ${feld("wartung", "Zuletzt gewartet", r.wartung || "", { typ: "date", breit: true })}
     ${feld("details", "Weitere Angaben", r.details ?? details(r.text, r.name), { breit: true, ph: "z. B. Frontbremse · Übersetzung 5,2:1" })}
   </div>`;
 }
@@ -189,7 +190,9 @@ function leseRolle(fd){
   const g = zahl(fd.get("groesse"));
   if(g === null || g < 100 || g > 30000) return { fehler: "Die Größe bitte als Zahl eintragen, z. B. 2500." };
   const sw = fd.get("salzwasser");
-  return { d: { name, groesse: Math.round(g), freilauf: fd.get("freilauf") === "on", details: String(fd.get("details") || "").trim(), modell: String(fd.get("modell") || "").trim(), artNr: String(fd.get("artNr") || "").trim(), ean: String(fd.get("ean") || "").trim(),
+  const wartung = fd.get("wartung") || null;
+  if(wartung && wartung > heuteISO()) return { fehler: "Das Wartungsdatum liegt in der Zukunft." };
+  return { d: { name, wartung, groesse: Math.round(g), freilauf: fd.get("freilauf") === "on", details: String(fd.get("details") || "").trim(), modell: String(fd.get("modell") || "").trim(), artNr: String(fd.get("artNr") || "").trim(), ean: String(fd.get("ean") || "").trim(),
     salzwasser: sw === "ja" ? true : sw === "nein" ? false : null } };
 }
 
@@ -198,6 +201,7 @@ export function rolleBearbeiten(rolleId){
   const g = ROLLEN.find(x => x.id === rolleId) || {};
   const r = { ...r0, modell: r0.modell ?? g.modell, artNr: r0.artNr ?? g.artNr, ean: r0.ean ?? g.ean };
   const auf = setupMitRolle(rolleId);
+  if(auf) r.wartung = AUSR.wartungVon(auf.key, pflege.wartung[auf.key]);
   blatt("Rolle bearbeiten", rolleFelder(r) + `
     <div class="blatt-akt"><button type="submit" class="knopf prim" value="speichern">Speichern</button></div>
     <div class="gefahr"><p>Rolle verkauft oder ausgemustert? Sie wandert ins Archiv.${auf ? ` Die Rute „${esc(ersterTeil(auf.name))}“ steht danach ohne Rolle da.` : ""}</p>
