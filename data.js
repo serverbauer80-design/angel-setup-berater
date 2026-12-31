@@ -10,27 +10,27 @@
    heissen gleich, sind aber drei Ruten - deshalb ID statt Name. */
 const RUTEN = [
   { id:"r_daiwa_prorex_s_spin", name:"Daiwa Prorex S Spin", kategorie:"raubfisch", wg:[15,50], laenge:2.7, text:"Daiwa Prorex S Spin · 2,70 m · WG 15-50 g" },
-  { id:"r_daiwa_presso_imprimi_st", name:"Daiwa Presso Imprimi ST", kategorie:"forelle", wg:[0.5,6], laenge:2.15, text:"Daiwa Presso Imprimi ST · 2,15 m · WG 0,5-6 g" },
-  { id:"r_westin_w2_light_softlure_ul", name:"Westin W2 Light Softlure UL", kategorie:"forelle", wg:[1,4], laenge:1.83, text:"Westin W2 Light Softlure UL · 1,83 m · WG 1–4 g" },
+  { id:"r_daiwa_presso_imprimi_st", name:"Daiwa Presso Iprimi ST", kategorie:"forelle", wg:[0.5,6], laenge:2.15, text:"Daiwa Presso Iprimi ST · 2,15 m · WG 0,5–6 g · 2-teilig · 95 g · Transportlänge 112 cm · 8 Ringe" },
+  { id:"r_westin_w2_light_softlure_ul", name:"Westin W2 Light Softlure UL", kategorie:"forelle", wg:[1,4], laenge:1.83, text:"Westin W2 Light Softlure UL · 1,83 m · WG 1–4 g · 2-teilig · 73 g · Transportlänge 95,5 cm" },
   { id:"r_berkley_flex_trout_spinning_", name:"Berkley Flex Trout Spinning 240", kategorie:"forelle", wg:[2,12], laenge:2.4, text:"Berkley Flex Trout Spinning 240 · 2,40 m · WG 2–12 g · 2-teilig · 112 g · Transportlänge 125 cm · moderat-parabolische Aktion" },
-  { id:"r_spro_tactical_lake_sbiro", name:"SPRO Tactical Lake Sbiro", kategorie:"forelle", wg:[3,25], laenge:3.9, text:"SPRO Tactical Lake Sbiro · 3,9 m · WG 3-25 g" },
-  { id:"r_savage_gear_revenge_sg2_ligh", name:"Savage Gear Revenge SG2 Light Game", kategorie:"raubfisch", wg:[5,18], laenge:2.21, text:"Savage Gear Revenge SG2 Light Game · 2,21 m · WG 5-18 g · 9 Ringe · 121 g · 2-teilig" },
-  { id:"r_daiwa_ninja_x_feeder", name:"Daiwa Ninja X Feeder", kategorie:"feeder", wg:[40,120], laenge:3.9, text:"Daiwa Ninja X Feeder · 3,90 m · WG bis 120 g · 3-teilig · inkl. Wechselspitzen (Quivertips)" },
-  { id:"r_berkley_flex", name:"Berkley Flex", kategorie:"forelle", wg:[10,30], laenge:3.9, text:"Berkley Flex · 3,90 m · WG 10–30 g" },
-  { id:"r_berkley_flex_2", name:"Berkley Flex", kategorie:"forelle", wg:[10,30], laenge:3.9, text:"Berkley Flex · 3,90 m · WG 10–30 g" },
-  { id:"r_westin_w3_powershad_2nd_m", name:"Westin W3 Powershad 2nd M", kategorie:"raubfisch", wg:[7,25], laenge:2.7, text:"Westin W3 Powershad 2nd M · 2,70 m · WG 7–25 g" },
-  { id:"r_daiwa_black_widow_xt_carp", name:"Daiwa Black Widow XT Carp", kategorie:"ansitz", wg:[60,150], laenge:3.6, text:"Daiwa Black Widow XT Carp · 3,60 m · 3 lb #50 · 2-teilig" },
-  { id:"r_daiwa_black_widow_xt_bait", name:"Daiwa Black Widow XT Bait", kategorie:"ansitz", wg:[20,60], laenge:3.6, text:"Daiwa Black Widow XT Bait · 3,60 m · WG 20–60 g" },
+  { id:"r_spro_tactical_lake_sbiro", name:"SPRO Tactical Lake Sbiro", kategorie:"forelle", wg:[3,25], laenge:3.9, text:"SPRO Tactical Lake Sbiro · 3,90 m · WG 3–25 g · 3-teilig · 216 g · Transportlänge 135 cm · 13 Ringe" },
+  { id:"r_savage_gear_revenge_sg2_ligh", name:"Savage Gear Revenge SG2 Light Game", kategorie:"raubfisch", wg:[5,18], laenge:2.21, text:"Savage Gear Revenge SG2 Light Game · 2,21 m · WG 5–18 g · 2-teilig · 121 g · Transportlänge 115 cm · 9 Ringe" },
+  { id:"r_daiwa_ninja_x_feeder", name:"Daiwa Ninja X Feeder", kategorie:"feeder", wg:[40,120], laenge:3.9, text:"Daiwa Ninja X Feeder · 3,90 m · WG bis 120 g · 3-teilig · 255 g · Transportlänge 136 cm · 14 Ringe · 3 Wechselspitzen (1/2/3 oz)" },
+  { id:"r_berkley_flex", name:"Berkley Flex", kategorie:"forelle", wg:[10,30], laenge:3.9, text:"Berkley Flex · 3,90 m · WG 10–30 g · 3-teilig · 235 g · Transportlänge 135 cm · 12 Ringe" },
+  { id:"r_berkley_flex_2", name:"Berkley Flex", kategorie:"forelle", wg:[10,30], laenge:3.9, text:"Berkley Flex · 3,90 m · WG 10–30 g · 3-teilig · 235 g · Transportlänge 135 cm · 12 Ringe" },
+  { id:"r_westin_w3_powershad_2nd_m", name:"Westin W3 Powershad 2nd M", kategorie:"raubfisch", wg:[7,25], laenge:2.7, text:"Westin W3 Powershad 2nd M · 2,70 m · WG 7–25 g · 2-teilig · 149 g · Transportlänge 141 cm" },
+  { id:"r_daiwa_black_widow_xt_carp", name:"Daiwa Black Widow XT Carp", kategorie:"ansitz", wg:[60,150], laenge:3.6, text:"Daiwa Black Widow XT Carp · 3,60 m · 3 lb #50 · 2-teilig · ca. 390 g · Transportlänge 188 cm" },
+  { id:"r_daiwa_black_widow_xt_bait", name:"Daiwa Black Widow XT Bait", kategorie:"ansitz", wg:[20,60], laenge:3.6, text:"Daiwa Black Widow XT Bait · 3,60 m · WG 20–60 g · 3-teilig · 350 g · Transportlänge 127 cm · 8 Ringe" },
   { id:"r_ftm_black_aryas_2", name:"FTM Black Aryas 2", kategorie:"forelle", wg:[1,4], laenge:3.9, text:"FTM Black Aryas 2 · 3,90 m · WG 1–4 g · 7-teilig · 146 g · Transportlänge 106 cm" },
   { id:"r_ftm_black_aryas_2_2", name:"FTM Black Aryas 2", kategorie:"forelle", wg:[1,4], laenge:3.9, text:"FTM Black Aryas 2 · 3,90 m · WG 1–4 g · 7-teilig · 146 g · Transportlänge 106 cm" },
   { id:"r_ftm_black_aryas_2_3", name:"FTM Black Aryas 2", kategorie:"forelle", wg:[1,4], laenge:3.9, text:"FTM Black Aryas 2 · 3,90 m · WG 1–4 g · 7-teilig · 146 g · Transportlänge 106 cm" },
-  { id:"r_crivit_spinnangel_set_210_5", name:"Crivit Spinnangel-Set 210-5", kategorie:"backup", wg:[10,40], laenge:2.1, text:"Crivit Spinnangel-Set 210-5 · 2,10 m Teleskoprute (HMGF-Glasfaser) · WG bis 40 g · Kork-Handteil" },
-  { id:"r_crivit_multi_x_feeder_300_5", name:"Crivit Multi-X Feeder 300-5", kategorie:"backup", wg:[30,100], laenge:3, text:"Crivit Multi-X Feeder 300-5 · 3,00 m Teleskoprute (HMGF-Glasfaser) · WG bis 100 g · Kork-Handteil" },
+  { id:"r_crivit_spinnangel_set_210_5", name:"Crivit Spinnangel-Set 210-5", kategorie:"backup", wg:[10,40], laenge:2.1, text:"Crivit Spinnangel-Set 210-5 · 2,10 m Teleskoprute (HMGF-Glasfaser) · WG bis 40 g · Kork-Handteil · Transportlänge 55 cm" },
+  { id:"r_crivit_multi_x_feeder_300_5", name:"Crivit Multi-X Feeder 300-5", kategorie:"backup", wg:[30,100], laenge:3, text:"Crivit Multi-X Feeder 300-5 · 3,00 m Teleskoprute (HMGF-Glasfaser) · WG bis 100 g · Kork-Handteil · Transportlänge 100 cm" },
   { id:"r_shimano_hyperloop_7_00_m", name:"Shimano Hyperloop 7,00 m", kategorie:"stippe", laenge:7, text:"Shimano Hyperloop 7,00 m · 7 Segmente" },
-  { id:"r_rod_rodman_s_focus_stipp", name:"Rod Rodman's Focus Stipp", kategorie:"stippe", laenge:4, text:"Rod Rodman's Focus Stipp · 4,00 m · unberingte Kopf-Tele-Stipprute · HDG-Composite, leicht & ausbalanciert" },
+  { id:"r_rod_rodman_s_focus_stipp", name:"Rod Rodman's Focus Stipp", kategorie:"stippe", laenge:4, text:"Rod Rodman's Focus Stipp · 4,00 m · unberingte Kopf-Tele-Stipprute · 4-teilig · 224 g · Transportlänge 114 cm · HDG-Composite" },
   { id:"r_rod_rodman_axxa_stipp_combo", name:"Rod Rodman AXXA Stipp Combo", kategorie:"stippe", laenge:2.8, text:"Rod Rodman AXXA Stipp Combo · 2,80 m Teleskoprute mit fertiger Posenmontage ab Werk" },
-  { id:"r_balzer_diabolo_golden_circle", name:"Balzer Diabolo Golden Circle Zander", kategorie:"raubfisch", wg:[17,55], laenge:2.35, text:"Balzer Diabolo Golden Circle Zander · 2,35 m · WG 17–55 g" },
-  { id:"r_balzer_shirasu_im8_spoon_ul", name:"Balzer Shirasu IM-8 Spoon UL", kategorie:"forelle", wg:[1.5,5], laenge:2.15, text:"Balzer Shirasu IM-8 Spoon UL · 2,15 m · WG 1,5–5 g" },
+  { id:"r_balzer_diabolo_golden_circle", name:"Balzer Diabolo Golden Circle Zander", kategorie:"raubfisch", wg:[17,55], laenge:2.35, text:"Balzer Diabolo Golden Circle Zander · 2,35 m · WG 17–55 g · 2-teilig · 169 g · Transportlänge 122 cm" },
+  { id:"r_balzer_shirasu_im8_spoon_ul", name:"Balzer Shirasu IM-8 Spoon UL", kategorie:"forelle", wg:[1.5,5], laenge:2.15, text:"Balzer Shirasu IM-8 Spoon UL · 2,15 m · WG 1,5–5 g · 2-teilig · 100 g · Transportlänge 110 cm" },
   { id:"r_savage_gear_salmonoid_sg2_mg", name:"Savage Gear Salmonoid SG2 Medium Game", kategorie:"raubfisch", wg:[9,35], laenge:3.05, text:"Savage Gear Salmonoid SG2 Medium Game · 3,05 m · WG 9–35 g · 2-teilig · ca. 201 g · Transportlänge 157 cm" },
   { id:"r_berkley_flex_trout_spinning_330", name:"Berkley Flex Trout Spinning 330", kategorie:"forelle", wg:[5,25], laenge:3.3, text:"Berkley Flex Trout Spinning 330 · 3,30 m · WG 5–25 g · 3-teilig · 174 g · Transportlänge 115 cm" },
   { id:"r_shimano_yasei_pike_250", name:"Shimano Yasei Pike Spinning", kategorie:"raubfisch", wg:[40,120], laenge:2.5, text:"Shimano Yasei Pike Spinning (YASAXPI25XH) · 2,50 m · WG 40–120 g · 2-teilig · 172 g · Transportlänge 128,6 cm · Fuji Alconite K-Ringe" }
@@ -50,7 +50,25 @@ const AUSR_NACHTRAG = [
   { id:"2026-12-31-ultegra-daten", rolleText:{ rolle:"ro_shimano_ultegra_4000", alt:"Shimano Ultegra 4000 · Spinnrolle · Frontbremse" } },
   { id:"2026-12-31-yasei-daten", ruteText:{ rute:"r_shimano_yasei_pike_250", alt:"Shimano Yasei Pike Spinning · 2,50 m · WG 40–120 g · 2-teilig · ca. 168 g" } },
   /* Schnur nur eintragen, wenn die Rolle noch als unbespult gespeichert ist */
-  { id:"2026-12-31-crossfire-schnur", schnur:{ rolle:"ro_daiwa_crossfire_lt3000c", seit:"2026-12-31" } }
+  { id:"2026-12-31-crossfire-schnur", schnur:{ rolle:"ro_daiwa_crossfire_lt3000c", seit:"2026-12-31" } },
+  /* Abgleich mit den Herstellerdaten – ersetzt nur unveränderte alte Texte und Namen */
+  { id:"2026-12-31-ruten-herstellerdaten", ruteTexte:[
+    { rute:"r_daiwa_black_widow_xt_carp", alt:"Daiwa Black Widow XT Carp · 3,60 m · 3 lb #50 · 2-teilig" },
+    { rute:"r_crivit_spinnangel_set_210_5", alt:"Crivit Spinnangel-Set 210-5 · 2,10 m Teleskoprute (HMGF-Glasfaser) · WG bis 40 g · Kork-Handteil" },
+    { rute:"r_crivit_multi_x_feeder_300_5", alt:"Crivit Multi-X Feeder 300-5 · 3,00 m Teleskoprute (HMGF-Glasfaser) · WG bis 100 g · Kork-Handteil" },
+    { rute:"r_daiwa_presso_imprimi_st", alt:"Daiwa Presso Imprimi ST · 2,15 m · WG 0,5-6 g", nameAlt:"Daiwa Presso Imprimi ST", aktionVorgabe:true },
+    { rute:"r_westin_w2_light_softlure_ul", alt:"Westin W2 Light Softlure UL · 1,83 m · WG 1–4 g" },
+    { rute:"r_spro_tactical_lake_sbiro", alt:"SPRO Tactical Lake Sbiro · 3,9 m · WG 3-25 g" },
+    { rute:"r_savage_gear_revenge_sg2_ligh", alt:"Savage Gear Revenge SG2 Light Game · 2,21 m · WG 5-18 g · 9 Ringe · 121 g · 2-teilig" },
+    { rute:"r_daiwa_ninja_x_feeder", alt:"Daiwa Ninja X Feeder · 3,90 m · WG bis 120 g · 3-teilig · inkl. Wechselspitzen (Quivertips)" },
+    { rute:"r_berkley_flex", alt:"Berkley Flex · 3,90 m · WG 10–30 g" },
+    { rute:"r_berkley_flex_2", alt:"Berkley Flex · 3,90 m · WG 10–30 g" },
+    { rute:"r_westin_w3_powershad_2nd_m", alt:"Westin W3 Powershad 2nd M · 2,70 m · WG 7–25 g" },
+    { rute:"r_daiwa_black_widow_xt_bait", alt:"Daiwa Black Widow XT Bait · 3,60 m · WG 20–60 g" },
+    { rute:"r_rod_rodman_s_focus_stipp", alt:"Rod Rodman's Focus Stipp · 4,00 m · unberingte Kopf-Tele-Stipprute · HDG-Composite, leicht & ausbalanciert" },
+    { rute:"r_balzer_diabolo_golden_circle", alt:"Balzer Diabolo Golden Circle Zander · 2,35 m · WG 17–55 g" },
+    { rute:"r_balzer_shirasu_im8_spoon_ul", alt:"Balzer Shirasu IM-8 Spoon UL · 2,15 m · WG 1,5–5 g" }
+  ] }
 ];
 
 /* ---------- 1b) ROLLEN ----------
@@ -92,12 +110,12 @@ const GERAET_VORGABE = {
   /* Recherche 20.11.2026. quelle: "Hersteller" | "Händler" | "du" | "geschätzt" */
   ruten: {
     r_daiwa_prorex_s_spin:            { aktion:"schnell",     quelle:"Händler",    notiz:"extra fast / fast (kaufland.de, Art. 11282-271)" },
-    r_daiwa_presso_imprimi_st:        { aktion:"parabolisch", quelle:"du",         notiz:"Area-Aktion (Regular): lädt bis ins Handteil, federt Fluchten an dünner Schnur ab" },
+    r_daiwa_presso_imprimi_st:        { aktion:"mittel",      quelle:"Hersteller", notiz:"Daiwa: Aktion „medium fast“, Art. 11719-215, Solid Tip" },
     r_westin_w2_light_softlure_ul:    { aktion:"parabolisch", quelle:"Hersteller", notiz:"Westin: Rod Action SLOW, 73 g, für Gummiköder (Softlure)" },
     r_berkley_flex_trout_spinning_:   { aktion:"parabolisch", quelle:"Hersteller", notiz:"moderat-parabolisch" },
     r_spro_tactical_lake_sbiro:       { aktion:"mittel",      quelle:"du",         notiz:"progressiv/semi-fast: weiche Spitze, kraftvolles Rückgrat für weite Sbiro-Würfe" },
     r_savage_gear_revenge_sg2_ligh:   { aktion:"schnell",     quelle:"Händler",    notiz:"„fast, yet forgiving action“" },
-    r_daiwa_ninja_x_feeder:           { aktion:"mittel",      quelle:"geschätzt",  feederspitze:true, notiz:"3 Wechselspitzen laut Daiwa – Aktion für 3,90 m nicht angegeben" },
+    r_daiwa_ninja_x_feeder:           { aktion:"schnell",     quelle:"Hersteller", feederspitze:true, notiz:"Daiwa: Aktion „fast“, Art. 11608-390, 3 Wechselspitzen 1/2/3 oz" },
     r_berkley_flex:                   { aktion:"mittel",      quelle:"Händler",    notiz:"Berkley Flex Trout 3,90 m 10–30 g: Action Moderate (piscor.com)" },
     r_berkley_flex_2:                 { aktion:"mittel",      quelle:"Händler",    notiz:"Berkley Flex Trout 3,90 m 10–30 g: Action Moderate (piscor.com)" },
     r_westin_w3_powershad_2nd_m:      { aktion:"mittel",      quelle:"Hersteller", notiz:"Westin: Rod Action MEDIUM, 149 g" },
@@ -155,7 +173,7 @@ const AKTUELL = {
   setup2: {
     key: "setup2",
     kategorie: "forelle",
-    name: "Daiwa Presso Imprimi ST · 2,15 m",
+    name: "Daiwa Presso Iprimi ST · 2,15 m",
     ruteId: "r_daiwa_presso_imprimi_st",
     rolleId: "ro_daiwa_iprimi_lt_1000_s_p",
     vorfach: "Daiwa J-Fluoro Carbon 0,178 mm (sehr fein) · 0,200 mm (Standard) · 0,218 mm (robust) · Großforelle/Put&Take: 0,298 mm",

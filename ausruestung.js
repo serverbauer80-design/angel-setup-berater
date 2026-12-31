@@ -385,8 +385,17 @@ const AUSR = (function(){
       /* Rollen-/Rutentext aus dem Code übernehmen, solange er in der App nicht geändert wurde */
       const rt = n.rolleText, rtNeu = rt && CODE.rollen.find(x => x.id === rt.rolle), rtAlt = rt && s.rollen.find(x => x.id === rt.rolle);
       if(rtNeu && rtAlt && rtAlt.text === rt.alt) rtAlt.text = rtNeu.text;
-      const ru = n.ruteText, ruNeu = ru && CODE.ruten.find(x => x.id === ru.rute), ruAlt = ru && s.ruten.find(x => x.id === ru.rute);
-      if(ruNeu && ruAlt && ruAlt.text === ru.alt) ruAlt.text = ruNeu.text;
+      [n.ruteText, ...(n.ruteTexte || [])].filter(Boolean).forEach(ru => {
+        const ruNeu = CODE.ruten.find(x => x.id === ru.rute), ruAlt = s.ruten.find(x => x.id === ru.rute);
+        if(!ruNeu || !ruAlt) return;
+        if(ruAlt.text === ru.alt) ruAlt.text = ruNeu.text;
+        /* gespeicherte Aktion verwerfen -> es gilt wieder GERAET_VORGABE */
+        if(ru.aktionVorgabe){ delete ruAlt.aktion; delete ruAlt.aktionQuelle; delete ruAlt.aktionNotiz; }
+        if(ru.nameAlt && ruAlt.name === ru.nameAlt){
+          ruAlt.name = ruNeu.name;
+          Object.values(s.setups).filter(x => x.ruteId === ru.rute && x.name).forEach(x => { x.name = x.name.replace(ru.nameAlt, ruNeu.name); });
+        }
+      });
       /* Schnur nachtragen, solange die Rolle als unbespult gespeichert ist */
       const sn = n.schnur, snNeu = sn && CODE.rollen.find(x => x.id === sn.rolle), snAlt = sn && s.rollen.find(x => x.id === sn.rolle);
       if(snNeu && snAlt && !(snAlt.schnurInfo && snAlt.schnurInfo.dm) && (!snAlt.schnur || /nicht bespult/i.test(snAlt.schnur))){
