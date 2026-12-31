@@ -9,7 +9,7 @@
    Jede Rute ist ein eigenes Ding mit eigener ID. Drei FTM Black Aryas 2
    heissen gleich, sind aber drei Ruten - deshalb ID statt Name. */
 const RUTEN = [
-  { id:"r_daiwa_prorex_s_spin", name:"Daiwa Prorex S Spin", kategorie:"raubfisch", wg:[15,50], laenge:2.7, text:"Daiwa Prorex S Spin · 2,70 m · WG 15-50 g" },
+  { id:"r_daiwa_prorex_s_spin", name:"Daiwa Prorex S Spin", kategorie:"raubfisch", wg:[15,50], laenge:2.7, text:"Daiwa Prorex S Spin (PXS902MFS-CD) · 2,70 m · WG 15–50 g · 2-teilig · 165 g · Transportlänge 139 cm · 8 Ringe" },
   { id:"r_daiwa_presso_imprimi_st", name:"Daiwa Presso Iprimi ST", kategorie:"forelle", wg:[0.5,6], laenge:2.15, text:"Daiwa Presso Iprimi ST · 2,15 m · WG 0,5–6 g · 2-teilig · 95 g · Transportlänge 112 cm · 8 Ringe" },
   { id:"r_westin_w2_light_softlure_ul", name:"Westin W2 Light Softlure UL", kategorie:"forelle", wg:[1,4], laenge:1.83, text:"Westin W2 Light Softlure UL · 1,83 m · WG 1–4 g · 2-teilig · 73 g · Transportlänge 95,5 cm" },
   { id:"r_berkley_flex_trout_spinning_", name:"Berkley Flex Trout Spinning 240", kategorie:"forelle", wg:[2,12], laenge:2.4, text:"Berkley Flex Trout Spinning 240 · 2,40 m · WG 2–12 g · 2-teilig · 112 g · Transportlänge 125 cm · moderat-parabolische Aktion" },
@@ -68,7 +68,9 @@ const AUSR_NACHTRAG = [
     { rute:"r_rod_rodman_s_focus_stipp", alt:"Rod Rodman's Focus Stipp · 4,00 m · unberingte Kopf-Tele-Stipprute · HDG-Composite, leicht & ausbalanciert" },
     { rute:"r_balzer_diabolo_golden_circle", alt:"Balzer Diabolo Golden Circle Zander · 2,35 m · WG 17–55 g" },
     { rute:"r_balzer_shirasu_im8_spoon_ul", alt:"Balzer Shirasu IM-8 Spoon UL · 2,15 m · WG 1,5–5 g" }
-  ] }
+  ] },
+  /* Daten vom Aufdruck der Rute (Foto), Gewicht und Ringe vom Händler */
+  { id:"2026-12-31-prorex-daten", ruteText:{ rute:"r_daiwa_prorex_s_spin", alt:"Daiwa Prorex S Spin · 2,70 m · WG 15-50 g" } }
 ];
 
 /* ---------- 1b) ROLLEN ----------
