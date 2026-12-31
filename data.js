@@ -90,7 +90,9 @@ const AUSR_NACHTRAG = [
     { rolle:"ro_abu_garcia_revo_3_sx_2000s", alt:"Abu Garcia Revo 3 SX 2000S · Spinnrolle · flache Spule" },
     { rolle:"ro_tubertini_aryas_2000_spoonro", alt:"Tubertini Aryas 2000 Spoonrolle · Spinrolle" },
     { rolle:"ro_spro_trout_master_tt3", alt:"SPRO Trout Master TT3 · Übersetzung 5:1 · 6 Kugellager · 301 g" }
-  ] }
+  ] },
+  /* Karton nicht mehr da, Angaben aus dem Netz */
+  { id:"2026-12-31-cardinal-1000", rolleTexte:[ { rolle:"ro_abu_garcia_cardinal_x_1000", alt:"Abu Garcia Cardinal X 1000 · Spinnrolle · Übersetzung 5,2:1 · Aluminium · Ambidextrous" } ] }
 ];
 
 /* ---------- 1b) ROLLEN ----------
@@ -100,7 +102,7 @@ const ROLLEN = [
   { id:"ro_freams_lt4000_p", name:"Daiwa Freams LT4000-CP", groesse:4000, freilauf:false, text:"Daiwa Freams LT4000-CP · Spinnrolle · Übersetzung 4,7:1 · Schnureinzug 75 cm · Bremskraft max. 12 kg · 230 g · 5 Kugellager · Schnurfassung Mono 0,28 mm/150 m, Geflecht 0,18 mm/200 m · Frontbremse", schnur:"J-Braid X8 Expedition 0,16 mm (geflochten) · 150 m" },
   { id:"ro_daiwa_iprimi_lt_1000_s_p", name:"Daiwa Iprimi LT 1000 S-P", groesse:1000, freilauf:false, text:"Daiwa Iprimi LT 1000 S-P · Spinnrolle · Übersetzung 4,8:1 · Schnureinzug 60 cm · Bremskraft max. 5 kg · 170 g · 6 Kugellager · Schnurfassung Mono 0,12 mm/100 m, Geflecht 0,045 mm/200 m · Frontbremse", schnur:"J-Braid X8 Expedition 0,06 mm (geflochten)" },
   { id:"ro_shimano_vanford_fa_c2000_s", name:"Shimano Vanford FA C2000 S", groesse:2000, freilauf:false, text:"Shimano Vanford FA C2000 S · Spinnrolle · Übersetzung 5,1:1 · Schnureinzug 69 cm · Bremskraft max. 3 kg · 150 g · 7+1 Kugellager · Schnurfassung Mono 0,14 mm/145 m · kompakter Body, flache Spule", schnur:"Daiwa Tournament X8 Braid EVO+ 0,08 mm (geflochten) · 150 m" },
-  { id:"ro_abu_garcia_cardinal_x_1000", name:"Abu Garcia Cardinal X 1000", groesse:1000, freilauf:false, text:"Abu Garcia Cardinal X 1000 · Spinnrolle · Übersetzung 5,2:1 · Aluminium · Ambidextrous", schnur:"Akashi Fluorocarbon 0,16 mm – reines FC durchgehend als Hauptschnur" },
+  { id:"ro_abu_garcia_cardinal_x_1000", name:"Abu Garcia Cardinal X 1000", groesse:1000, freilauf:false, text:"Abu Garcia Cardinal X 1000 · Spinnrolle · Übersetzung 5,2:1 · Schnureinzug 72 cm · Bremskraft max. 4 kg · 240 g · Schnurfassung Mono 0,18 mm/150 m, 0,20 mm/120 m · Frontbremse · Aluminium · Ambidextrous", schnur:"Akashi Fluorocarbon 0,16 mm – reines FC durchgehend als Hauptschnur" },
   { id:"ro_spro_trout_master_tt3", name:"SPRO Trout Master TT3", groesse:3000, freilauf:false, text:"SPRO Trout Master TT3 · Übersetzung 5:1 · Schnureinzug 70 cm · 301 g · 6+1 Kugellager · Schnurfassung Mono 0,28 mm/170 m", schnur:"Monofil 0,25 mm · 170 m Fassung" },
   { id:"ro_daiwa_23_ninja_lt2500", name:"Daiwa 23 Ninja LT2500", groesse:2500, freilauf:false, text:"Daiwa 23 Ninja LT2500 · Übersetzung 5,3:1 · Schnureinzug 75 cm · Bremskraft max. 10 kg · 230 g · 4 Kugellager · Schnurfassung Mono 0,20 mm/150 m, Geflecht 0,10 mm/200 m · Frontbremse", schnur:"J-Braid X8 Expedition 0,10 mm (geflochten) – schließt die Lücke zwischen der 0,06 mm (Presso) und 0,16 mm (Prorex)" },
   { id:"ro_daiwa_23_ninja_match_feeder_", name:"Daiwa 23 Ninja Match&Feeder LT4000-C", groesse:4000, freilauf:false, text:"Daiwa 23 Ninja Match&Feeder LT4000-C · Übersetzung 5,2:1 · Schnureinzug 82 cm · Bremskraft max. 12 kg · 285 g · 4 Kugellager · Schnurfassung Mono 0,28 mm/150 m, Geflecht 0,18 mm/200 m · Frontbremse", schnur:"J-Braid X8 0,12 mm (geflochten)" },
@@ -165,6 +167,7 @@ const GERAET_VORGABE = {
     ro_daiwa_23_ninja_match_feeder_: { artNr:"6P0580FA0", ean:"043178175729" },
     ro_daiwa_ninja_lt_4000_c: { artNr:"6P0580950", ean:"043178174487" },
     ro_daiwa_crossfire_lt2000s: { artNr:"6P0662210", ean:"043178193242" },
+    ro_abu_garcia_cardinal_x_1000: { modell:"CARDINALX1000FD", artNr:"1548584", ean:"036282081666" },
     ro_abu_garcia_cardinal_x_2000: { modell:"CARDINALX2000FD", artNr:"1548585", ean:"036282081673" },
     ro_daiwa_black_widow_br_lt_2500: { artNr:"6P00170U0", ean:"043178595992" },
     ro_daiwa_black_widow_br_lt_2500_2: { artNr:"6P00170U0", ean:"043178595992" },
