@@ -8,7 +8,9 @@
    Auswertung. Stand liegt im Browser (überlebt Neustart/Offline).
    ============================================================ */
 import { lese, schreibe, ladeFaengeDaten } from "./store.js";
-import { fangBearbeiten } from "./fangbuch.js";
+import { fangBearbeiten, fangAnsagen } from "./fangbuch.js";
+import { MIKRO } from "./sprache.js";
+import { rueckblickBearbeiten } from "./rueckblick.js";
 import { speichereAusflug } from "./tagebuch.js";
 import { orteListe, tagesLage, windRichtung } from "./lage.js";
 import { alleSetups, heuteISO } from "./setups.js";
@@ -60,11 +62,12 @@ export function liveBeenden(wetterRoh){
       wetter = { temp: Math.round(lg.temp), wind: `${windRichtung(lg.richtung)} ${Math.round(lg.wind)} km/h`, bewoelkung: himmel, luftdruck: /fallend/.test(lg.trend) ? "fallend" : /steigend/.test(lg.trend) ? "steigend" : "stabil" };
     }
   }
-  const a = { id: l.id, datum: l.datum, von: l.von, bis: jetzt(), spotId: l.spotId, wetter, wassertemp: null, methode: "", koeder: z.koeder.join(", "),
+  const a = { id: l.id, datum: l.datum, von: l.von, bis: jetzt(), spotId: l.spotId, ortId: l.ortId || null, gewaesser: l.ortName || "", wetter, wassertemp: null, methode: "", koeder: z.koeder.join(", "),
     setup: l.setup || "", bewertung: 0, notizen: z.text, faenge: [], foto: null, bisse: z.bisse, fehlbisse: z.fehlbisse, ereignisse: l.ereignisse, live: true };
   try { localStorage.removeItem(KEY); } catch(e){}
   checkMerken(z.koeder);
-  return speichereAusflug(a).then(() => a);
+  /* ohne Empfang nicht auf die Cloud warten – lokal ist der Ausflug sofort sicher */
+  return Promise.race([speichereAusflug(a), new Promise(r => setTimeout(r, 1500))]).then(() => a);
 }
 
 /* ---------- Ansicht ---------- */
@@ -80,7 +83,7 @@ export function liveHTML(ortId){
   return `<div class="h-karte h-live"><div class="live-kopf"><span class="live-punkt"></span><b>Live seit ${esc(l.von)}</b><span>${esc(l.ortName || "")}</span></div>
     <div class="live-zahlen"><div><b>${f.length}</b><span>Fänge</span></div><div><b>${n("biss")}</b><span>Bisse</span></div><div><b>${n("fehlbiss")}</b><span>Fehlbisse</span></div></div>
     ${(() => { const lim = limitStand(l.spotId, l.datum); return lim.length ? `<p class="live-limit">${lim.map(x => `<span class="${x.n >= x.max ? "voll" : ""}">${esc(x.label)} ${x.n}/${x.max}</span>`).join("")}</p>` : ""; })()}
-    <button type="button" class="knopf prim live-fang" data-live-fang>Fang!</button>
+    <div class="live-fang-zeile"><button type="button" class="knopf prim live-fang" data-live-fang>Fang!</button><button type="button" class="knopf live-sprache" data-live-sprache>${MIKRO}<span>Ansagen</span></button></div>
     <div class="live-knoepfe"><button type="button" class="knopf" data-live-ereignis="biss">Biss</button><button type="button" class="knopf" data-live-ereignis="fehlbiss">Fehlbiss</button><button type="button" class="knopf" data-live-abriss title="Köder abgerissen – Box wird angepasst">Abriss</button></div>
     <div class="live-felder">
       <label class="feld"><span>Setup</span><select data-live-setup><option value="">–</option>${setups.map(s => `<option value="${esc(s.key)}"${s.key === l.setup ? " selected" : ""}>${esc(s.titel + (s.zusatz ? " (" + s.zusatz + ")" : ""))}</option>`).join("")}</select></label>
@@ -104,6 +107,11 @@ export function liveKlick(e, { toast, neuZeichnen, wetterFuer }){
     fangBearbeiten(null, { spotId: l.spotId, setup: l.setup || undefined, koeder: l.koeder || "", ausflugId: l.id });
     return true;
   }
+  if(t.closest("[data-live-sprache]")){
+    const l = live(); if(!l) return true;
+    fangAnsagen({ spotId: l.spotId, setup: l.setup || undefined, koeder: l.koeder || "", ausflugId: l.id });
+    return true;
+  }
   const er = t.closest("[data-live-ereignis]");
   if(er){ ereignis(er.dataset.liveEreignis); toast(er.dataset.liveEreignis === "biss" ? "Biss notiert" : "Fehlbiss notiert"); neuZeichnen(); return true; }
   if(t.closest("[data-live-abriss]")){
@@ -115,7 +123,7 @@ export function liveKlick(e, { toast, neuZeichnen, wetterFuer }){
   }
   if(t.closest("[data-live-ende]")){
     const l = live(); if(!l) return true;
-    liveBeenden(wetterFuer ? wetterFuer(l) : null).then(a => { toast("Als Ausflug gespeichert"); neuZeichnen(); });
+    liveBeenden(wetterFuer ? wetterFuer(l) : null).then(a => { toast("Als Ausflug gespeichert"); neuZeichnen(); if(a) rueckblickBearbeiten(a.id, toast); });
     return true;
   }
   if(t.closest("[data-live-abbruch]")){

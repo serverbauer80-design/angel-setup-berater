@@ -19,6 +19,7 @@ import { pflegeKarteHTML } from "./geraetepflege.js";
 import { startPlan, startHTML } from "./startzeit.js";
 import { wohinHTML } from "./wohin.js";
 import { liveHTML } from "./live.js";
+import { rueckblickHeuteHTML } from "./rueckblick.js";
 import { koederKarteHTML } from "./koederwahl.js";
 import { saisonVorschauHTML } from "./jahresplan.js";
 
@@ -63,6 +64,7 @@ export function heuteHTML(){
       </div>
     </div>
     <div id="h-live">${liveHTML(ort.id)}</div>
+    <div id="h-rueckblick">${rueckblickHeuteHTML(ort)}</div>
     <div id="h-wohin">${wohinHTML()}</div>
     <div id="h-unterwegs">${unterwegsHTML(ort)}</div>
     ${scheinHinweisHTML()}

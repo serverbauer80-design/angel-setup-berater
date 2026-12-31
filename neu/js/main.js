@@ -24,6 +24,7 @@ import { sicherungHTML, sicherungKlick, sicherungDatei } from "./sicherung.js";
 import { spuelenQuittieren, einsatzZeileHTML } from "./geraetepflege.js";
 import { startpunktSetzen } from "./startzeit.js";
 import { wohinBerechnen, wohinHTML } from "./wohin.js";
+import { rueckblickKlick } from "./rueckblick.js";
 import { liveKlick, liveAenderung, liveFabHTML } from "./live.js";
 import { truebungSetzen } from "./koederwahl.js";
 import { tagISO } from "./lage.js";
@@ -523,6 +524,7 @@ function renderListe(){
 /* ---------- Ereignisse ---------- */
 document.addEventListener("click", e => {
   if(liveKlick(e, { toast, neuZeichnen: render, wetterFuer: l => { const c = (lese("neu_wetter_cache_v1", {}) || {})[l.ortId]; return c ? { ...c.data, _stand: c.t } : null; } })) return;
+  if(rueckblickKlick(e, toast)) return;
   if(fangbuchKlick(e)) return;
   if(teilenKlick(e, toast)) return;
   if(e.target.closest("[data-plan-teilen]")){ planTeilen(null, toast); return; }

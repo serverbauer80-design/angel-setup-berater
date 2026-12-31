@@ -1023,7 +1023,8 @@ body.druck-fm .fm-druck .fm-titel{display:block}
 .live-zahlen b{font-size:22px}
 .live-zahlen span{font-size:12px;color:var(--muted)}
 .live-fang{width:100%;min-height:64px;font-size:24px;font-weight:700}
-.live-knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.live-knoepfe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.live-knoepfe .knopf{padding-inline:6px}
 .live-knoepfe .knopf{min-height:48px}
 .live-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
 .live-log{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:13.5px;color:var(--muted)}
@@ -1361,3 +1362,35 @@ body.druck-fm .fm-druck .fm-titel{display:block}
   .kd-erg,.kd-zwei{grid-template-columns:1fr 1fr}
   .kd-gross img{width:auto;max-width:100%;max-height:100%}
 }
+
+/* ---------- Fang ansagen + Rückblick ---------- */
+.mikro{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;flex:none}
+.live-fang-zeile{display:grid;grid-template-columns:1fr auto;gap:8px}
+.live-sprache{min-height:64px;display:grid;justify-items:center;align-content:center;gap:2px;padding:0 14px;font-size:13px}
+.fb-knoepfe .sp-klein{padding:0 13px;display:grid;place-items:center}
+.sp-knopf{width:100%;min-height:96px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:18px;display:grid;justify-items:center;align-content:center;gap:6px;cursor:pointer}
+.sp-knopf[hidden]{display:none}
+.sp-knopf .mikro{width:34px;height:34px}
+.sp-knopf.an{border-color:var(--float);color:var(--float)}
+.sp-knopf.an .mikro{animation:sp-puls 1.2s ease-in-out infinite}
+@keyframes sp-puls{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.sp-knopf.an .mikro{animation:none}}
+.sp-status{margin:8px 0;min-height:1.4em}
+.sp-erkannt{margin-top:10px}
+.sp-liste,.rb-liste{margin:0;display:grid;gap:6px}
+.sp-liste div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sp-liste dt,.rb-liste dt{color:var(--muted);font-size:14px}
+.sp-liste dd,.rb-liste dd{margin:0;overflow-wrap:anywhere}
+.sp-liste dd{font-weight:700;text-align:right}
+.sp-liste dd.fehlt{font-weight:400;color:var(--muted)}
+.rb-liste dd{white-space:pre-line}
+.rb-liste .naechstes dd{font-weight:700}
+#h-rueckblick{display:grid;gap:12px}
+#h-rueckblick:empty{display:none}
+.rb-offen>div:first-child{display:grid;gap:2px}
+.rb-offen span{color:var(--muted);font-size:14px}
+.rb-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rb-karte summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted)}
+.rb-datum{margin:10px 0 4px;font-weight:700}
+.rb-wo{margin:0 0 10px;color:var(--muted)}
+.rb-verlauf{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;padding:10px 14px;cursor:pointer}

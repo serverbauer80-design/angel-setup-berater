@@ -19,6 +19,8 @@ import { blatt, feld, auswahl } from "./edit.js";
 import { hst } from "./heute.js";
 import { meineKoeder } from "./koeder.js";
 import { tasche } from "./tasche.js";
+import { schnellfangOeffnen, MIKRO } from "./sprache.js";
+import { rueckblickZeile } from "./rueckblick.js";
 import { limitHTML } from "./scheine.js";
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -180,12 +182,13 @@ export function fangBearbeiten(id, vorgabe = {}){
   const c = id ? d.catches.find(x => x.id === id) : null;
   if(id && !c) return;
   const v = c || {
-    datum: vorgabe.datum || heuteISO(), uhrzeit: vorgabe.datum && vorgabe.datum !== heuteISO() ? "" : jetztZeit(),
+    datum: vorgabe.datum || heuteISO(), uhrzeit: vorgabe.uhrzeit || (vorgabe.datum && vorgabe.datum !== heuteISO() ? "" : jetztZeit()),
+    laenge: vorgabe.laenge, gewicht: vorgabe.gewicht, zurueck: !!vorgabe.zurueck, fischName: vorgabe.andere || "",
     fischId: vorgabe.fischId || "", spotId: vorgabe.spotId ?? spotVorschlag(), setup: vorgabe.setup ?? setupVorschlag(vorgabe.fischId),
     methode: vorgabe.methode || "", ausflugId: vorgabe.ausflugId || null, koeder: vorgabe.koeder || ""
   };
   const fid = v.fischId || (c ? fischIdAus(c.fischName) : "");
-  const andere = c && !fid ? c.fischName : "";
+  const andere = !fid ? v.fischName || "" : "";
   let foto = c ? c.foto || null : null;
   const fischOpt = [["", "– Fischart wählen –"], ...FISCHE.map(f => [f.id, f.name]), ["_andere", "Andere Art …"]];
   setTimeout(() => { const tb = document.querySelector("#blatt [data-fang-teilen]"); if(tb && c) tb.addEventListener("click", () => fangTeilen(c, toastFn)); }, 0);
@@ -286,6 +289,16 @@ export function fangBearbeiten(id, vorgabe = {}){
     if(m.length === 1) form.methode.value = m[0].methode;
   }
   if(!c) vorbelegeMethode();
+  /* Angesagter Fang: Maß und Schonzeit gleich prüfen */
+  if(vorgabe.sprache){
+    if(vorgabe.zurueck !== undefined) form.zurueck.dataset.angefasst = "1";
+    neuRecht();
+  }
+}
+
+/* „Barsch, 28, Gummifisch“ ansagen, dann das vorausgefüllte Formular prüfen */
+export function fangAnsagen(vorgabe = {}){
+  schnellfangOeffnen(r => fangBearbeiten(null, { ...vorgabe, ...r, sprache: true }));
 }
 
 /* ---------- Ausflug-Formular ---------- */
@@ -418,6 +431,7 @@ function verlaufHTML(faenge){
           </button>
           ${fa.length ? `<ul class="fb-faenge">${sortZeit(fa).map(c => fangZeile(c, false)).join("")}</ul>` : `<p class="fb-schneider">Ohne Fang – zählt trotzdem für die Statistik.</p>`}
           <button type="button" class="knopf leise fb-plus" data-fb-neu="fang" data-ausflug="${esc(a.id)}">+ Fang zu diesem Ausflug</button>
+          ${rueckblickZeile(a)}
         </article>`;
       }).join("")}
       ${t.faenge.length ? `<ul class="fb-faenge lose">${sortZeit(t.faenge).map(c => fangZeile(c, true)).join("")}</ul>` : ""}
@@ -499,6 +513,7 @@ export function fangbuchHTML(){
       <h2>Deine Fänge</h2>
       <div class="fb-knoepfe">
         <button type="button" class="knopf" data-fb-neu="ausflug">+ Ausflug</button>
+        <button type="button" class="knopf sp-klein" data-fb-neu="sprache" aria-label="Fang ansagen" title="Fang ansagen">${MIKRO}</button>
         <button type="button" class="knopf prim" data-fb-neu="fang">+ Fang</button>
       </div>
     </div>
@@ -523,6 +538,7 @@ export function fangbuchKlick(e){
   const n = e.target.closest("[data-fb-neu]");
   if(n){
     if(n.dataset.fbNeu === "ausflug") ausflugBearbeiten(null);
+    else if(n.dataset.fbNeu === "sprache") fangAnsagen();
     else {
       const a = n.dataset.ausflug ? ausfluege().find(x => x.id === n.dataset.ausflug) : null;
       fangBearbeiten(null, a ? { ausflugId: a.id, datum: a.datum, spotId: a.spotId, setup: a.setup } : { setup: n.dataset.setup ?? undefined, fischId: n.dataset.fisch || "" });
