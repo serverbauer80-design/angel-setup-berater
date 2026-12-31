@@ -387,6 +387,11 @@ const AUSR = (function(){
       if(rtNeu && rtAlt && rtAlt.text === rt.alt) rtAlt.text = rtNeu.text;
       const ru = n.ruteText, ruNeu = ru && CODE.ruten.find(x => x.id === ru.rute), ruAlt = ru && s.ruten.find(x => x.id === ru.rute);
       if(ruNeu && ruAlt && ruAlt.text === ru.alt) ruAlt.text = ruNeu.text;
+      /* Schnur nachtragen, solange die Rolle als unbespult gespeichert ist */
+      const sn = n.schnur, snNeu = sn && CODE.rollen.find(x => x.id === sn.rolle), snAlt = sn && s.rollen.find(x => x.id === sn.rolle);
+      if(snNeu && snAlt && !(snAlt.schnurInfo && snAlt.schnurInfo.dm) && (!snAlt.schnur || /nicht bespult/i.test(snAlt.schnur))){
+        snAlt.schnur = snNeu.schnur; snAlt.schnurInfo = { ...kopie(snNeu.schnurInfo), seit: sn.seit || null };
+      }
       /* Umsetzen: nur wenn die Rolle noch dort sitzt, wo sie laut Code war (oder frei ist), und das Ziel leer ist */
       const u = n.umsetzen, uz = u && s.setups[u.nach], uv = u && s.setups[u.von];
       const sitzt = u && Object.values(s.setups).find(x => x.rolleId === u.rolle);

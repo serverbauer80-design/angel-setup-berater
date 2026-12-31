@@ -787,6 +787,8 @@ button.frei-rolle:hover{border-color:var(--muted)}
 .ek-rang{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--water-soft);color:var(--water);font-weight:700;font-family:var(--f-mono)}
 .ek-karte.top .ek-rang{background:var(--water);color:var(--surface)}
 .ek-preis{font-family:var(--f-mono);font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.ek-schnur{margin-bottom:12px}
+.ek-schnur p{margin:6px 0 10px}
 .ek-gruende{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14.5px}
 .ek-gruende li.warn{color:var(--warn)}
 .ek-details summary{cursor:pointer;color:var(--water);font-size:14px;font-weight:600;min-height:32px;display:flex;align-items:center}

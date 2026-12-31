@@ -48,7 +48,9 @@ const AUSR_NACHTRAG = [
   { id:"2026-12-30-yasei-pike", ruteId:"r_shimano_yasei_pike_250", rolleId:"ro_shimano_ultegra_4000", setupKey:"setup25" },
   /* Daten vom Karton – ersetzt nur den unveränderten alten Text */
   { id:"2026-12-31-ultegra-daten", rolleText:{ rolle:"ro_shimano_ultegra_4000", alt:"Shimano Ultegra 4000 · Spinnrolle · Frontbremse" } },
-  { id:"2026-12-31-yasei-daten", ruteText:{ rute:"r_shimano_yasei_pike_250", alt:"Shimano Yasei Pike Spinning · 2,50 m · WG 40–120 g · 2-teilig · ca. 168 g" } }
+  { id:"2026-12-31-yasei-daten", ruteText:{ rute:"r_shimano_yasei_pike_250", alt:"Shimano Yasei Pike Spinning · 2,50 m · WG 40–120 g · 2-teilig · ca. 168 g" } },
+  /* Schnur nur eintragen, wenn die Rolle noch als unbespult gespeichert ist */
+  { id:"2026-12-31-crossfire-schnur", schnur:{ rolle:"ro_daiwa_crossfire_lt3000c", seit:"2026-12-31" } }
 ];
 
 /* ---------- 1b) ROLLEN ----------
@@ -74,7 +76,7 @@ const ROLLEN = [
   { id:"ro_crivit_stationaerrolle_gr_50", name:"Crivit Stationärrolle Gr. 50", groesse:5000, freilauf:false, text:"Crivit Stationärrolle Gr. 50 · 4 Kugellager · Übersetzung 5,2:1 · Heckbremse, bespult", schnur:"vorbespult ab Werk" },
   { id:"ro_penn_clash_ii_1000", name:"Penn Clash II Spinning 1000", groesse:1000, freilauf:false, text:"Penn Clash II Spinning 1000 · Spinnrolle", schnur:"Stroft GTM Monofil 0,18 mm" },
   { id:"ro_daiwa_crossfire_lt2000s", name:"Daiwa Crossfire LT2000S", groesse:2000, freilauf:false, text:"Daiwa Crossfire LT2000S · Spinnrolle", schnur:"Geflochten 0,08 mm" },
-  { id:"ro_daiwa_crossfire_lt3000c", name:"Daiwa Crossfire LT3000-C", groesse:3000, freilauf:false, text:"Daiwa Crossfire LT3000-C · Spinnrolle · Frontbremse", schnur:"noch nicht bespult" },
+  { id:"ro_daiwa_crossfire_lt3000c", name:"Daiwa Crossfire LT3000-C", groesse:3000, freilauf:false, text:"Daiwa Crossfire LT3000-C · Spinnrolle · Frontbremse", schnur:"Geflochten 0,12 mm" },
   { id:"ro_shimano_ultegra_4000", name:"Shimano Ultegra 4000", groesse:4000, freilauf:false, text:"Shimano Ultegra 4000 (ULT4000D) · Spinnrolle · Übersetzung 5,3:1 · Schnureinzug 87 cm · Bremskraft max. 11 kg · 265 g · 5+1 Kugellager · Schnurfassung Mono 0,30 mm/180 m · Frontbremse", schnur:"Climax X8 Neverfade orange 0,20 mm (geflochten) · 150 m · 17,5 kg" }
 ];
 
@@ -233,7 +235,7 @@ const AKTUELL = {
     rolleId: "ro_daiwa_crossfire_lt3000c",
     vorfach: "Fluorocarbon 0,26–0,30 mm · 1,0–1,5 m per FG- oder Albright-Knoten",
     extra: "Küstenblinker 12–28 g (Snaps, Møre Silda, Hansen Fight), Spöket/Sbiro mit Fliege, Wollfaden für Hornhecht",
-    einsatz: "Küstenspinnen auf Meerforelle und Hornhecht, auch Wolfsbarsch – und an großen Seen/Elbe für weite Würfe auf Hecht, Rapfen und Zander. Rolle: Daiwa Crossfire LT3000-C – ideal bespult mit Geflochtener 0,10–0,12 mm. Nach jedem Salzwassereinsatz Rolle und Ringe mit Süßwasser abspülen."
+    einsatz: "Küstenspinnen auf Meerforelle und Hornhecht, auch Wolfsbarsch – und an großen Seen/Elbe für weite Würfe auf Hecht, Rapfen und Zander. Rolle: Daiwa Crossfire LT3000-C mit Geflochtener 0,12 mm. Nach jedem Salzwassereinsatz Rolle und Ringe mit Süßwasser abspülen."
   },
   setup25: {
     key: "setup25",
@@ -1138,7 +1140,7 @@ const FISCHE = [
           {k:"Vorfach", v:"Fluorocarbon 0,28–0,35 mm · ca. 1–1,5 m"},
           {k:"Köder", v:"Küstenblinker/-wobbler 12–28 g (weit werfen)"}
         ],
-        tipp:"Zum Reinschnuppern geht die Prorex – aber 2,70 m sind kurz und die Rolle nicht salzwasserfest. Fürs ernsthafte Küstenspinnen ist die Küstenrute (Empfehlung) der richtige Weg. Wurfweite & Wathose sind hier Gold wert.",
+        tipp:"Dafür ist die Salmonoid SG2 (3,05 m) da: Sie wirft Küstenblinker weit und federt die Fluchten der Meerforelle ab. Wurfweite & Wathose sind hier Gold wert. Nach dem Angeln Rute und Rolle mit Süßwasser abspülen.",
         gezeiten:"Ostsee: kaum Tideneinfluss (~20 cm) – wichtiger ist bewegtes Wasser durch Wind/Strömung. Eider (Brackwasser): hier gibt's echten Tidenhub – am besten 2 h vor bis 2 h nach Niedrigwasser, wenn die Forellen in der ablaufenden Strömung jagen."
       }
     ]
@@ -1276,7 +1278,7 @@ const EMPFEHLUNG = {
     "Deine <b>Rutenseite ist durch</b>: Raubfisch, Forelle, Ansitz, Feeder, Pose und Stippe sind alle abgedeckt. Eine weitere Rute schließt keine Lücke mehr – der Zuwachs kommt jetzt aus Technik und Zubehör.",
     "<b>Alle Ruten sind bestückt</b>: die dritte Aryas läuft jetzt mit der Cardinal X 1000. Bei den beiden Black Widow 2500 fehlt noch die Schnur.",
     "<b>Beim Zubehör bist du praktisch durch</b> – ausrüstungsseitig ist alles Pflichtmaterial vorhanden. Offen bleibt nur die Ersatzspule für die häufig gefischten Rollen; Regenkleidung und Rutentasche sind Komfort. (Der Erlaubnisschein steht dauerhaft als Pflicht in der Checkliste – der gilt gewässerbezogen und ist vor jeder Tour neu zu prüfen, nicht einmalig abzuhaken.)",
-    "<b>Küstenspinnen</b> auf Meerforelle/Hornhecht – die einzige wirklich neue Spielart, die dein Gerät noch nicht abdeckt (SH-Küste vor der Tür).",
+    "<b>Küstenspinnen</b> auf Meerforelle/Hornhecht – die Kombi ist komplett: Salmonoid SG2 mit Crossfire LT3000-C und Geflochtener 0,12 mm.",
     "<b>Brandung &amp; Pilk</b> erst kurz vor dem tatsächlichen Küsten-/Kuttertermin kaufen (Kutter vermieten oft Gerät).",
     "<b>Reise-Steckrute &amp; Großwels</b>: Fernziele – ganz nach hinten."
   ],
@@ -1284,11 +1286,11 @@ const EMPFEHLUNG = {
     kuestenspinn: {
       key:"kuestenspinn", name:"Küstenspinn-Setup (Meerforelle / Hornhecht)",
       rute:"✓ gekauft: Savage Gear Salmonoid SG2 Medium Game · 3,05 m · WG 9–35 g (11/2026)",
-      rolle:"Daiwa Fuego LT 4000-C (salzwasserfest genug, ATD-Bremse)",
-      schnur:"Hauptschnur Daiwa J-Braid Grand X8 0,10 mm · Vorfach Fluorocarbon 0,28–0,30 mm, 1,0–1,5 m",
-      preis:"Primär-Setup ca. 300–380 € (Rute ~190 €, Rolle ~110 €, Schnur ~25 €)",
+      rolle:"✓ vorhanden: Daiwa Crossfire LT3000-C (nach Salzwasser gründlich abspülen)",
+      schnur:"Hauptschnur geflochten 0,10–0,12 mm, z. B. Daiwa J-Braid Grand X8 · Vorfach Fluorocarbon 0,28–0,30 mm, 1,0–1,5 m",
+      preis:"vorhanden",
       dazu:"Küstenblinker 12–28 g (Snaps, Møre Silda, Hansen Fight), Wathose, Polbrille – Rolle & Schnur nach jedem Einsatz mit Süßwasser spülen",
-      warum:"Die einzige echte Lücke, die dein Gerät nicht abdeckt: Du kannst schon spinnen und wohnst an der Küste – Meerforelle/Hornhecht sind der logische nächste Schritt. Die Prorex (2,70 m) geht zum Reinschnuppern, ist aber kurz und die Rolle nicht salzwasserfest.",
+      warum:"Die Kombi ist komplett: Salmonoid SG2, Crossfire LT3000-C und Geflochtene 0,12 mm.",
       stufen:[
         { label:"💰 Günstiger Einstieg (ca. 180–230 €)", rute:"Savage Gear SGS6 Coastal · 3,00 m · WG 12–36 g (~120 €)", rolle:"Shimano Nasci 4000 XG (~100 €)", schnur:"Daiwa J-Braid X8 0,10 mm + FC-Vorfach 0,28 mm (~20 €)" },
         { label:"⭐ Empfehlung – gehobene Mittelklasse (ca. 300–380 €)", rute:"Sportex Air Spin Seatrout · 3,05 m · WG 15–40 g (~190 €)", rolle:"Daiwa Fuego LT 4000-C (~110 €)", schnur:"Daiwa J-Braid Grand X8 0,10 mm + FC-Vorfach 0,28–0,30 mm (~25 €)" },
