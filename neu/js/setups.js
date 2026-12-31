@@ -6,8 +6,9 @@
    ============================================================ */
 import { pflege } from "./store.js";
 
-const rById  = Object.fromEntries(RUTEN.map(r => [r.id, r]));
-const roById = Object.fromEntries(ROLLEN.map(r => [r.id, r]));
+/* Immer frisch nachschlagen: RUTEN/ROLLEN werden nach jeder Änderung neu gefüllt */
+const ruteMitId  = id => RUTEN.find(r => r.id === id) || null;
+const rolleMitId = id => ROLLEN.find(r => r.id === id) || null;
 
 export const KATEGORIEN = SETUP_KATEGORIEN;
 export const katByKey = Object.fromEntries(SETUP_KATEGORIEN.map(k => [k.key, k]));
@@ -68,8 +69,8 @@ function zustandVon(s, rolle){
 export const ZUSTAND_LABEL = { bereit:"bereit", verkauf:"wird verkauft", offen:"unvollständig", ohneRolle:"ohne Rolle" };
 
 function baue(s){
-  const rute  = rById[s.ruteId] || null;
-  const rolle = s.rolleId ? roById[s.rolleId] || null : null;
+  const rute  = ruteMitId(s.ruteId);
+  const rolle = s.rolleId ? rolleMitId(s.rolleId) : null;
   const schnurText = rolle ? rolle.schnur : (s.schnurText || "");
   return {
     key: s.key,
@@ -88,6 +89,89 @@ function baue(s){
     zustand: zustandVon(s, rolle)
   };
 }
+
+/* Gerätetext („Name (Modell) · 2,50 m · WG … · 172 g · …“) in einzelne
+   Angaben zerlegen. Der Text ist frei änderbar: Was keine Regel erkennt,
+   landet unter „Weiteres“ und geht nie verloren. */
+/* [Bezeichnung, Muster, true = nur der Teil in der Klammer ist der Wert] */
+const GEWICHT = /^(ca\. )?\d+([.,]\d+)? g$/;
+const RUTE_REGELN = [
+  ["Teile", /^\d+(-teilig| Segmente)$/],
+  ["Gewicht", GEWICHT],
+  ["Transportlänge", /^Transportlänge (.+)$/, true],
+  ["Ringe", /^(\d+) Ringe$/, true],
+  ["Ringe", /Ringe$/],
+  ["Testkurve", /^\d+([.,]\d+)? lb\b/],
+  ["Spitzen", /Wechselspitzen/],
+  ["Bauart", /rute\b/i]
+];
+const ROLLE_REGELN = [
+  ["Bauart", /^(Spinn?rolle|Baitrunner.*)$/],
+  ["Übersetzung", /^Übersetzung (.+)$/, true],
+  ["Schnureinzug", /^Schnureinzug (.+)$/, true],
+  ["Bremse", /^(Front|Heck)bremse$/],
+  ["Bremskraft", /^Bremskraft (.+)$/, true],
+  ["Kugellager", /^([\d+]+) Kugellager$/, true],
+  ["Gewicht", GEWICHT],
+  ["Schnurfassung", /^Schnurfassung (.+)$/, true]
+];
+function zerlege(teile, regeln){
+  const map = new Map(), rest = [];
+  teile.forEach(t => {
+    const regel = regeln.find(([, re]) => re.test(t));
+    if(!regel){ rest.push(t); return; }
+    const wert = regel[2] ? t.match(regel[1])[1] : t;
+    map.set(regel[0], map.has(regel[0]) ? map.get(regel[0]) + " · " + wert : wert);
+  });
+  const reihenfolge = [...new Set(regeln.map(r => r[0]))];
+  const out = reihenfolge.filter(k => map.has(k)).map(k => [k, map.get(k)]);
+  if(rest.length) out.push(["Weiteres", rest.join(" · ")]);
+  return out;
+}
+const teileVon = text => String(text || "").split(" · ").map(t => t.trim()).filter(Boolean);
+const zahlDE = x => parseFloat(String(x).replace(",", "."));
+
+/* Schnur genau, aber ohne angehängte Bemerkung („ – schließt die Lücke …“) */
+export function schnurGenau(text){ return String(text || "").split(" – ")[0].trim(); }
+
+/* Kennung in Klammern hinter dem Namen („Ultegra 4000 (ULT4000D)“) aus dem Text */
+function kennungAusText(teile, name){
+  if(!teile[0] || !teile[0].startsWith(name)) return "";
+  return teile.shift().slice(name.length).trim().replace(/^\((.*)\)$/, "$1");
+}
+/* Modell- und Artikelnummer gehören fest zum Gerät, nicht zum Setup */
+function nummern(g, ausText){
+  const m = g.modell ?? ausText;
+  return [["Modellnr.", m], ["Artikelnr.", g.artNr]].filter(([, v]) => v);
+}
+
+/* Alle Angaben zur Rute; Länge und Wurfgewicht aus dem Text entfallen, wenn
+   sie den Feldern entsprechen (die werden eigens angezeigt) */
+export function ruteAngaben(rute){
+  if(!rute) return [];
+  const notiz = rute.aktionNotiz || "";
+  const teile = teileVon(rute.text);
+  const nr = nummern(rute, kennungAusText(teile, rute.name));
+  const rest = teile.map(t => {
+    const l = t.match(/^(\d+(?:[.,]\d+)?) m(?: (.+))?$/);
+    return l && rute.laenge && zahlDE(l[1]) === rute.laenge ? (l[2] || "") : t;
+  }).filter(t => {
+    if(!t) return false;
+    const w = t.match(/^WG (?:(\d+(?:[.,]\d+)?)–|bis )(\d+(?:[.,]\d+)?) g$/);
+    if(w && rute.wg && zahlDE(w[2]) === rute.wg[1] && (!w[1] || zahlDE(w[1]) === rute.wg[0])) return false;
+    const a = t.match(/^(.+?)e Aktion$/);
+    return !(a && notiz.includes(a[1]));
+  });
+  return nr.concat(zerlege(rest, RUTE_REGELN));
+}
+export function rolleAngaben(rolle){
+  if(!rolle) return [];
+  const teile = teileVon(rolle.text);
+  const nr = nummern(rolle, kennungAusText(teile, rolle.name));
+  return nr.concat(zerlege(teile, ROLLE_REGELN));
+}
+/* Suchtext: findet Geräte auch über ihre Nummern */
+export function nummernText(g){ return g ? [g.modell, g.artNr].filter(Boolean).join(" ") : ""; }
 
 /* Alle Setups, in der Reihenfolge der Kategorien */
 export function alleSetups(){

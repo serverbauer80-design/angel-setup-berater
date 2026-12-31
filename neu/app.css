@@ -142,6 +142,15 @@ body.hat-detail .det-spalte{display:block}
 .reihen{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 14px}
 .reihe{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .reihe:last-child{border-bottom:none}
+.reihe dd small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.info-block{margin-top:18px}
+.info-block:first-child{margin-top:0}
+.info-block .rolle-feld+.reihen{margin-top:8px}
+.info-block h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.info-block .reihe{grid-template-columns:116px 1fr}
+.reihe dd.fehlt{color:var(--muted)}
+.seg[aria-label="Setup-Details"]{flex-wrap:wrap}
+@media (max-width:480px){.seg[aria-label="Setup-Details"] button{padding:0 7px;font-size:13.5px}.seg[aria-label="Setup-Details"] i{margin-left:3px}}
 .reihe dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 .reihe dd{margin:0;font-size:15px;min-width:0;overflow-wrap:anywhere}
 .absatz{display:grid;gap:4px;max-width:68ch}

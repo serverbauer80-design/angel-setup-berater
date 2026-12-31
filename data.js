@@ -111,18 +111,18 @@ const ROLLEN = [
 const GERAET_VORGABE = {
   /* Recherche 20.11.2026. quelle: "Hersteller" | "Händler" | "du" | "geschätzt" */
   ruten: {
-    r_daiwa_prorex_s_spin:            { aktion:"schnell",     quelle:"Händler",    notiz:"extra fast / fast (kaufland.de, Art. 11282-271)" },
-    r_daiwa_presso_imprimi_st:        { aktion:"mittel",      quelle:"Hersteller", notiz:"Daiwa: Aktion „medium fast“, Art. 11719-215, Solid Tip" },
+    r_daiwa_prorex_s_spin:            { modell:"PXS902MFS-CD", artNr:"11282-271", aktion:"schnell",     quelle:"Händler",    notiz:"extra fast / fast (kaufland.de, Art. 11282-271)" },
+    r_daiwa_presso_imprimi_st:        { artNr:"11719-215", aktion:"mittel",      quelle:"Hersteller", notiz:"Daiwa: Aktion „medium fast“, Art. 11719-215, Solid Tip" },
     r_westin_w2_light_softlure_ul:    { aktion:"parabolisch", quelle:"Hersteller", notiz:"Westin: Rod Action SLOW, 73 g, für Gummiköder (Softlure)" },
     r_berkley_flex_trout_spinning_:   { aktion:"parabolisch", quelle:"Hersteller", notiz:"moderat-parabolisch" },
     r_spro_tactical_lake_sbiro:       { aktion:"mittel",      quelle:"du",         notiz:"progressiv/semi-fast: weiche Spitze, kraftvolles Rückgrat für weite Sbiro-Würfe" },
     r_savage_gear_revenge_sg2_ligh:   { aktion:"schnell",     quelle:"Händler",    notiz:"„fast, yet forgiving action“" },
-    r_daiwa_ninja_x_feeder:           { aktion:"schnell",     quelle:"Hersteller", feederspitze:true, notiz:"Daiwa: Aktion „fast“, Art. 11608-390, 3 Wechselspitzen 1/2/3 oz" },
+    r_daiwa_ninja_x_feeder:           { artNr:"11608-390", aktion:"schnell",     quelle:"Hersteller", feederspitze:true, notiz:"Daiwa: Aktion „fast“, Art. 11608-390, 3 Wechselspitzen 1/2/3 oz" },
     r_berkley_flex:                   { aktion:"mittel",      quelle:"Händler",    notiz:"Berkley Flex Trout 3,90 m 10–30 g: Action Moderate (piscor.com)" },
     r_berkley_flex_2:                 { aktion:"mittel",      quelle:"Händler",    notiz:"Berkley Flex Trout 3,90 m 10–30 g: Action Moderate (piscor.com)" },
     r_westin_w3_powershad_2nd_m:      { aktion:"mittel",      quelle:"Hersteller", notiz:"Westin: Rod Action MEDIUM, 149 g" },
     r_daiwa_black_widow_xt_carp:      { aktion:"mittel",      quelle:"Händler",    notiz:"progressiv" },
-    r_daiwa_black_widow_xt_bait:      { aktion:"mittel",      quelle:"Hersteller", notiz:"Daiwa: progressive Aktion, Art. 11554-360, 350 g" },
+    r_daiwa_black_widow_xt_bait:      { artNr:"11554-360", aktion:"mittel",      quelle:"Hersteller", notiz:"Daiwa: progressive Aktion, Art. 11554-360, 350 g" },
     r_ftm_black_aryas_2:              { aktion:"mittel",      quelle:"du",         notiz:"Tremarella-Aktion: ultrafeine Spitze, Druck baut sich progressiv im Unterteil auf" },
     r_ftm_black_aryas_2_2:            { aktion:"mittel",      quelle:"du",         notiz:"Tremarella-Aktion: ultrafeine Spitze, Druck baut sich progressiv im Unterteil auf" },
     r_ftm_black_aryas_2_3:            { aktion:"mittel",      quelle:"du",         notiz:"Tremarella-Aktion: ultrafeine Spitze, Druck baut sich progressiv im Unterteil auf" },
@@ -131,11 +131,14 @@ const GERAET_VORGABE = {
     r_balzer_diabolo_golden_circle:   { aktion:"schnell",     quelle:"du",         notiz:"Spitzenaktion: straffer Blank, sensible Spitze, hartes Rückgrat für den Anhieb im Zandermaul" },
     r_savage_gear_salmonoid_sg2_mg:   { aktion:"mittel",      quelle:"Händler",    notiz:"Moderate-Fast bzw. „forgiving medium action“: 24/30T-Carbon, für Meerforelle an der Küste und leichte bis mittlere Räuber" },
     r_berkley_flex_trout_spinning_330: { aktion:"parabolisch", quelle:"Händler",  notiz:"„Moderate parabolisch“ (Askari, Ruten-Klasse M): feine Spitze, puffert Kopfstöße – für Sbirolino, Pose und leichte Grundmontagen am Forellensee" },
-    r_shimano_yasei_pike_250:         { aktion:"mittel",      quelle:"Hersteller", notiz:"Shimano: Aktion „Moderate“ (YASAXPI25XH, Spinning)" },
+    r_shimano_yasei_pike_250:         { modell:"YASAXPI25XH", aktion:"mittel",      quelle:"Hersteller", notiz:"Shimano: Aktion „Moderate“ (YASAXPI25XH, Spinning)" },
     r_balzer_shirasu_im8_spoon_ul:    { aktion:"mittel",      quelle:"du",         notiz:"semiparabolisch bis Moderate-Fast: feine Tubular-Spitze, arbeitet im Drill bis ins Mittelteil, straffer als die Presso – stark bei Spoons 2,5–5 g, kleinen Gummis und Mini-Wobblern" }
   },
+  /* modell / artNr: genaue Kennung fuer Nachkauf und Ersatzteile, haengt fest
+     am Geraet (nicht am Setup). Eigene Eingaben in der App gehen vor. */
   /* Salzwasserfest nur, wo eine Quelle es nennt – sonst unbekannt */
   rollen: {
+    ro_shimano_ultegra_4000: { modell:"ULT4000D" },
     ro_freams_lt4000_p:  { salzwasser:true, quelle:"Händler", notiz:"Magsealed-Hauptwelle, für Süß- und küstennahes Salzwasser" },
     ro_penn_clash_ii_1000: { salzwasser:true, quelle:"Händler", notiz:"als Salzwasser-Spinnrolle verkauft, Metallkörper, abgedichtete Lager" }
   }

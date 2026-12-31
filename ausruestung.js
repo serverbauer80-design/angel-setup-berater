@@ -107,10 +107,13 @@ const AUSR = (function(){
       if(!v) return;
       if(r.aktion === undefined && v.aktion){ r.aktion = v.aktion; r.aktionQuelle = v.quelle || "geschätzt"; if(v.notiz) r.aktionNotiz = v.notiz; }
       if(r.feederspitze === undefined && v.feederspitze !== undefined) r.feederspitze = v.feederspitze;
+      ["modell", "artNr"].forEach(k => { if(r[k] === undefined && v[k]) r[k] = v[k]; });
     });
     ROLLEN.forEach(r => {
       const v = V.rollen[r.id];
-      if(v && r.salzwasser === undefined && v.salzwasser !== undefined){ r.salzwasser = v.salzwasser; r.salzQuelle = v.quelle || ""; }
+      if(!v) return;
+      ["modell", "artNr"].forEach(k => { if(r[k] === undefined && v[k]) r[k] = v[k]; });
+      if(r.salzwasser === undefined && v.salzwasser !== undefined){ r.salzwasser = v.salzwasser; r.salzQuelle = v.quelle || ""; }
     });
   }
 
@@ -259,6 +262,7 @@ const AUSR = (function(){
           aktion: d.aktion || null, aktionQuelle: "du", feederspitze: !!d.feederspitze };
         if(d.wg) r.wg = d.wg;
         r.details = d.details || "";
+        r.modell = d.modell || ""; r.artNr = d.artNr || "";
         r.text = ruteText(r);
         s.ruten.push(r);
         const key = id("setup_");
@@ -273,7 +277,7 @@ const AUSR = (function(){
       return aendere(s => {
         const info = { bezeichnung: d.schnur?.bezeichnung || "", art: d.schnur?.art || "", dm: d.schnur?.dm || "", laenge: d.schnur?.laenge || null, seit: d.schnur?.seit || null, tragkraft: d.schnur?.tragkraft || null };
         const r = { id: id("ro_"), name: d.name, groesse: d.groesse, freilauf: !!d.freilauf, status: "aktiv", salzwasser: d.salzwasser ?? null,
-          text: [d.name, d.details].filter(Boolean).join(" · "), details: d.details || "",
+          text: [d.name, d.details].filter(Boolean).join(" · "), details: d.details || "", modell: d.modell || "", artNr: d.artNr || "",
           schnurInfo: info, schnur: schnurText(info), schnurVerlauf: [] };
         s.rollen.push(r);
         return r.id;
@@ -289,6 +293,7 @@ const AUSR = (function(){
         if(d.feederspitze !== undefined) r.feederspitze = !!d.feederspitze;
         if(d.wg) r.wg = d.wg; else delete r.wg;
         if(d.details !== undefined) r.details = d.details;
+        ["modell", "artNr"].forEach(k => { if(d[k] !== undefined) r[k] = d[k]; });
         r.text = d.textBehalten ? r.text : ruteText(r);
         if(set){
           set.kategorie = d.kategorie; r.kategorie = d.kategorie;
@@ -304,6 +309,7 @@ const AUSR = (function(){
         r.name = d.name; r.groesse = d.groesse; r.freilauf = !!d.freilauf;
         if(d.salzwasser !== undefined) r.salzwasser = d.salzwasser;
         if(d.details !== undefined) r.details = d.details;
+        ["modell", "artNr"].forEach(k => { if(d[k] !== undefined) r[k] = d[k]; });
         r.text = d.textBehalten ? r.text : [r.name, r.details].filter(Boolean).join(" · ");
       });
     },

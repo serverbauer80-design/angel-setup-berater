@@ -10,6 +10,7 @@
    ============================================================ */
 import { KEYS, pflege, setzePflege, beiAenderung, ladeFaenge, startSync, sync, anmelden, abmelden, lese, schreibe, leseText, schreibeText, pushDebounced } from "./store.js";
 import {
+  rolleAngaben, ruteAngaben, nummernText, schnurGenau,
   KATEGORIEN, katByKey, alleSetups, gruppiere, pflegeVon, freieRollen, ansaetzeFuer, faengeFuer,
   bewerteKombo, rolleMontiertAuf, wgPos, wgSkala, komma, ersterTeil, heuteISO, datumDE, tageSeit,
   ART_LABEL, ZUSTAND_LABEL, WARTUNG_TAGE, SCHNUR_TAGE
@@ -127,7 +128,7 @@ function passtFilter(g){
   } else if(st.filter !== "alle" && s.kategorie !== st.filter) return false;
   if(st.suche){
     const q = st.suche.toLowerCase();
-    const heu = [s.titel, s.zusatz, s.rolleName, s.schnurText, s.roh.einsatz, katByKey[s.kategorie]?.titel].join(" ").toLowerCase();
+    const heu = [s.titel, s.zusatz, nummernText(s.rute), nummernText(s.rolle), s.rolleName, s.schnurText, s.roh.einsatz, katByKey[s.kategorie]?.titel].join(" ").toLowerCase();
     if(!q.split(/\s+/).every(w => heu.includes(w))) return false;
   }
   return true;
@@ -157,6 +158,7 @@ function karteHTML(g){
   return `<a class="sk${sel ? " sel" : ""}${s.zustand === "verkauf" ? " blass" : ""}" href="#rutenwand/${g.id}"${sel ? ' aria-current="true"' : ""}>
     <span class="sk-top"><span class="sk-name">${esc(s.titel)}${s.zusatz && !/verkauf/i.test(s.zusatz) ? ` <small>${esc(s.zusatz)}</small>` : ""}</span><span class="sk-len">${s.laenge ? meter(s.laenge) : ""}</span></span>
     <span class="sk-rolle">${esc(s.rolleName || "keine Rolle")}</span>
+    ${s.rolle && s.schnurText ? `<span class="sk-rolle">${esc(schnurGenau(s.schnurText))}</span>` : ""}
     ${wgHTML(s)}
     <span class="sk-foot">${pillsHTML(g)}</span>
   </a>`;
@@ -217,19 +219,20 @@ function listeHTML(){
 }
 
 /* ---------- Rutenwand: Detail ---------- */
-const TABS = [["infos","Infos"],["fische","Fische"],["pflege","Pflege"],["faenge","Fänge"],["kombi","Kombi"]];
+const TABS = [["infos","Infos"],["fische","Fische"],["pflege","Pflege"],["faenge","Fänge"],["kombi","Kombi"],["daten","Daten"]];
 const AMPEL = { machbar:"g", bedingt:"y", wunsch:"r" };
 const AMPEL_TEXT = { machbar:"passt", bedingt:"geht mit Abstrichen", wunsch:"Wunschliste" };
 
-function reihe(k, v){ return v ? `<div class="reihe"><dt>${k}</dt><dd>${esc(v)}</dd></div>` : ""; }
+function reihe(k, v, klein){ return v ? `<div class="reihe"><dt>${k}</dt><dd>${esc(v)}${klein ? `<small>${esc(klein)}</small>` : ""}</dd></div>` : ""; }
+function block(titel, zeilen, davor = ""){
+  return zeilen || davor ? `<section class="info-block"><h3>${titel}</h3>${davor}${zeilen ? `<dl class="reihen">${zeilen}</dl>` : ""}</section>` : "";
+}
 
 function rolleFeldHTML(s){
   if(s.kategorie === "stippe") return "";
   if(s.rolle){
-    const details = [s.rolle.groesse ? "Größe " + s.rolle.groesse : "", s.rolle.freilauf ? "Freilauf" : ""].filter(Boolean).join(" · ");
     return `<button type="button" class="rolle-feld" data-geh-tab="kombi">
-      <span class="rolle-feld-txt"><small>Montierte Rolle</small><b>${esc(s.rolle.name)}</b>
-        <span>${esc(details)}${s.schnurText ? (details ? " · " : "") + esc(s.schnurText.split(" – ")[0]) : ""}</span></span>
+      <span class="rolle-feld-txt"><small>Montierte Rolle</small><b>${esc(s.rolle.name)}</b></span>
       <span class="rolle-feld-pfeil">Tauschen ›</span></button>`;
   }
   return `<button type="button" class="rolle-feld leer-rolle" data-geh-tab="kombi">
@@ -237,22 +240,47 @@ function rolleFeldHTML(s){
     <span class="rolle-feld-pfeil">Auswählen ›</span></button>`;
 }
 
+/* Schnur und ihre Tragkraft; die Tragkraft hat eine eigene Zeile und
+   entfällt deshalb im Schnurtext */
+function schnurZeilen(s, tk){
+  if(!s.rolle) return "";
+  const text = tk ? s.schnurText.split(" · ").filter(t => !/^(ca\. )?\d+([.,]\d+)? kg$/.test(t)).join(" · ") : s.schnurText;
+  const geschaetzt = tk && tk.quelle === "geschätzt";
+  return reihe("Schnur", text) + (tk ? reihe("Schnur trägt", (geschaetzt ? "ca. " : "") + komma(tk.kg) + " kg" + (geschaetzt ? " · geschätzt aus dem Durchmesser" : "")) : "");
+}
+
+/* Reiter „Daten“: alles für Nachkauf und Ersatzteile. Liest nur aus Rute und
+   Rolle – beim Umbauen zieht jedes Gerät seine Angaben mit. */
+function tabDaten(g){
+  const s = g.kopf, ru = s.rute, ro = s.rolle;
+  const zeilen = liste => liste.map(([k, v]) => reihe(k, v)).join("");
+  const ohneNr = liste => liste.some(([k]) => k === "Modellnr." || k === "Artikelnr.") ? "" : `<div class="reihe"><dt>Nummern</dt><dd class="fehlt">noch nicht eingetragen</dd></div>`;
+  const ruTeile = ruteAngaben(ru), roTeile = rolleAngaben(ro);
+  let h = `<p class="gruppe-hinweis">Für Nachkauf und Ersatzteile. Die Angaben gehören fest zur Rute und zur Rolle und bleiben beim Umbauen erhalten.</p>`;
+  if(ru) h += block("Rute", reihe("Name", ru.name) + ohneNr(ruTeile) + zeilen(ruTeile.filter(([k]) => /nr\.$/.test(k)))
+    + reihe("Länge", ru.laenge ? meter(ru.laenge) : "") + reihe("Wurfgewicht", ru.wg ? `${komma(ru.wg[0])}–${komma(ru.wg[1])} g` : "")
+    + zeilen(ruTeile.filter(([k]) => !/nr\.$/.test(k))));
+  if(ro) h += block("Rolle", reihe("Name", ro.name) + ohneNr(roTeile) + zeilen(roTeile.filter(([k]) => /nr\.$/.test(k)))
+      + reihe("Größe", ro.groesse ? String(ro.groesse) : "") + zeilen(roTeile.filter(([k]) => !/nr\.$/.test(k)))
+      + (ro.salzwasser === true || ro.salzwasser === false ? reihe("Salzwasser", (ro.salzwasser ? "salzwassertauglich" : "nicht salzwasserfest") + (ro.salzQuelle ? " · laut " + ro.salzQuelle : "")) : ""))
+    + block("Schnur", schnurZeilen(s, AUSR.tragkraft(ro)));
+  h += `<div class="akt-zeile"><button type="button" class="knopf" data-rute-bearb="${s.key}">Rute bearbeiten</button>${ro ? `<button type="button" class="knopf" data-rolle-bearb="${ro.id}">Rolle bearbeiten</button>` : ""}</div>`;
+  return h;
+}
+
 function tabInfos(g){
   const s = g.kopf, r = s.roh;
   const AKT = { schnell: "schnell (Spitzenaktion)", mittel: "mittel (semiparabolisch)", parabolisch: "parabolisch (durchgehend)" };
   const QTXT = { "geschätzt": " · geschätzt", "Hersteller": " · laut Hersteller", "Händler": " · laut Händler", "du": " · deine Angabe" };
-  const aktion = s.rute && s.rute.aktion ? AKT[s.rute.aktion] + (QTXT[s.rute.aktionQuelle] || "") + (s.rute.aktionNotiz ? ` (${s.rute.aktionNotiz})` : "") : (s.kategorie === "stippe" ? "" : "unbekannt");
+  const aktion = s.rute && s.rute.aktion ? AKT[s.rute.aktion] + (QTXT[s.rute.aktionQuelle] || "") : (s.kategorie === "stippe" ? "" : "unbekannt");
   const tk = s.rolle ? AUSR.tragkraft(s.rolle) : null;
-  let h = rolleFeldHTML(s) + `<dl class="reihen">
-    ${reihe("Rute", s.rute ? s.rute.text : "")}
-    ${reihe("Aktion", aktion)}
-    ${s.rute && s.rute.feederspitze ? reihe("Spitze", "Bibberspitze (Feeder)") : ""}
-    ${tk ? reihe("Tragkraft", "ca. " + komma(tk.kg) + " kg" + (tk.quelle === "geschätzt" ? " · geschätzt aus dem Durchmesser" : "")) : ""}
-    ${s.rolle && s.rolle.salzwasser !== undefined && s.rolle.salzwasser !== null ? reihe("Salzwasser", (s.rolle.salzwasser ? "Rolle salzwassertauglich" : "Rolle nicht salzwasserfest") + (s.rolle.salzQuelle ? " · laut " + s.rolle.salzQuelle : "")) : ""}
-    ${s.kategorie === "stippe" ? reihe("Rolle", r.rolleText) + reihe("Schnur", s.schnurText) : ""}
-    ${reihe("Vorfach", r.vorfach)}
-    ${reihe("Dazu", r.extra)}
-  </dl>`;
+  const notiz = s.rute && s.rute.aktionQuelle !== "Hersteller" ? (s.rute.aktionNotiz || "").replace(/, Art\. [\d-]+/, "") : "";
+  const spitze = (ruteAngaben(s.rute).find(([k]) => k === "Spitzen") || [])[1] || (s.rute && s.rute.feederspitze ? "Bibberspitze (Feeder)" : "");
+  const ohneStrich = x => x && x.trim() !== "–" ? x : "";
+  const stippe = s.kategorie === "stippe";
+  let h = block(stippe ? "Schnur" : "Rolle und Schnur", stippe ? reihe("Rolle", r.rolleText) + reihe("Schnur", s.schnurText) : schnurZeilen(s, tk), rolleFeldHTML(s))
+    + block("Rute", reihe("Aktion", aktion, notiz) + reihe("Spitze", spitze))
+    + block("Empfehlung zum Angeln", reihe("Vorfach", ohneStrich(r.vorfach)) + reihe("Köder, Zubehör", ohneStrich(r.extra)));
   if(r.einsatz) h += `<div class="absatz"><h3>Einsatz</h3><p>${esc(r.einsatz)}</p></div>`;
   h += bremseHTML(s);
   if(r.bewusst) h += `<div class="absatz bewusst"><h3>Bewusst so gewählt</h3><p>${esc(r.bewusst)}</p></div>`;
@@ -387,6 +415,7 @@ function detailHTML(g){
   if(st.tab === "pflege") body = tabPflege(g);
   if(st.tab === "faenge") body = tabFaenge(g);
   if(st.tab === "kombi") body = tabKombi(g);
+  if(st.tab === "daten") body = tabDaten(g);
   const zahl = { fische: nFische, faenge: nFaenge };
   return `<article class="detail" aria-labelledby="det-titel">
     <a class="zurueck" href="#rutenwand">‹ Alle Setups</a>

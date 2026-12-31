@@ -6,6 +6,7 @@
    Rute antippen = Setup öffnen, Rolle antippen = Rolle bearbeiten.
    Daten: Globals RUTEN, ROLLEN, AKTUELL, SETUP_KATEGORIEN (ausruestung.js).
    ============================================================ */
+import { schnurGenau } from "./setups.js";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const komma = v => String(v).replace(".", ",");
 const meter = v => komma(Number(v).toFixed(2)) + " m";
@@ -25,7 +26,7 @@ export function inventarHTML(teil){
     const ro = s && s.rolleId ? ROLLEN.find(x => x.id === s.rolleId) : null;
     const meta = [r.laenge ? meter(r.laenge) : "", r.wg ? `${komma(r.wg[0])}–${komma(r.wg[1])} g` : "", AKTION[r.aktion] || ""].filter(Boolean).join(" · ");
     const rolle = r.kategorie === "stippe" ? `<span class="inv-ok">Stippe – ohne Rolle</span>`
-      : ro ? `<span>Rolle: ${esc(ro.name)}</span>` : `<span class="pill zustand-ohneRolle">ohne Rolle</span>`;
+      : ro ? `<span>Rolle: ${esc(ro.name)}</span>${ro.schnur ? `<span>Schnur: ${esc(schnurGenau(ro.schnur))}</span>` : ""}` : `<span class="pill zustand-ohneRolle">ohne Rolle</span>`;
     const inhalt = `<b>${esc(r.name)}</b><small>${esc(meta)}</small>${rolle}`;
     return s ? `<a class="inv-zeile" href="#rutenwand/${esc(s.key)}">${inhalt}<i aria-hidden="true">›</i></a>` : `<div class="inv-zeile">${inhalt}</div>`;
   };
