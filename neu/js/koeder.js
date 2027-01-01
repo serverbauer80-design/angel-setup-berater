@@ -140,7 +140,7 @@ export function meineKoeder(){
 const masse = k => [ART[k.art].name, k.l ? komma(k.l) + " cm" : "", k.g ? komma(k.g) + " g" : "", k.farbe].filter(Boolean).join(" · ");
 function listeHTML(){
   const q = kst.suche.toLowerCase(), boxen = Object.fromEntries(box().boxen.map(b => [b.id, b.name]));
-  const l = meineKoeder().filter(k => !q || `${k.name} ${masse(k)} ${boxen[k.boxId] || ""}`.toLowerCase().includes(q));
+  const l = meineKoeder().filter(k => !q || `${k.name} ${masse(k)} ${boxen[k.boxId] || ""} ${k.tipp || ""}`.toLowerCase().includes(q));
   if(!l.length) return `<p class="leer">${q ? "Kein Köder gefunden." : "Noch keine Köder gespeichert."}</p>`;
   return `<ul class="kd-liste">${l.map(k => { const auf = kst.offen === k.id; return `<li class="${auf ? "auf" : ""}" id="kd-${esc(k.id)}">
     <button type="button" class="kd-kopf" data-kd-auf="${esc(k.id)}" aria-expanded="${auf}"><img data-kt-foto="koeder:${esc(k.id)}" alt="" hidden><span><b>${esc(k.name)}</b><small>${esc(masse(k))}</small>${boxen[k.boxId] ? `<small>Box: ${esc(boxen[k.boxId])}</small>` : ""}</span><span aria-hidden="true">${auf ? "▴" : "▾"}</span></button>
@@ -151,7 +151,7 @@ function listeHTML(){
 }
 function meineHTML(){
   return `<p class="lead-klein">Nur die Köder, die du wirklich fischst. Antippen zeigt Rute, Montage und Führung.</p>
-    <div class="kd-werkzeug"><input type="search" data-kd-suche placeholder="Name, Art, Farbe, Box …" aria-label="Köder suchen" value="${esc(kst.suche)}">
+    <div class="kd-werkzeug"><input type="search" data-kd-suche placeholder="Name, Art, Farbe, Box, Notiz …" aria-label="Köder suchen" value="${esc(kst.suche)}">
       <button type="button" class="knopf" data-kd-neu="leer">+ Köder</button></div>
     <div id="kd-liste">${listeHTML()}</div>`;
 }

@@ -169,8 +169,8 @@ export function rigsFuer(artId, l){
    wenn du einen Eintrag änderst – ids nie ändern.
    l = Länge cm · g = Gewicht des Köders in g · tipp = nur für diesen Köder */
 export const STARTKOEDER = [
-  { id: "k26_trn190", name: "Nays TRN 190", art: "swimbait", l: 19, g: 56, farbe: "CS-2603", tipp: "Schwimmt langsam auf. Kleine Schaufel: flach und ruhig, große: tiefer und kräftiger. Vor dem Fischen prüfen, ob Drillinge montiert sind." },
-  { id: "k26_trn130", name: "Nays TRN 130", art: "swimbait", l: 13, g: 19, farbe: "CS-2607", tipp: "Schwimmt langsam auf. Mit dem kleinen Einhänge-Gewicht läuft er tiefer. Vor dem Fischen prüfen, ob Drillinge montiert sind." },
+  { id: "k26_trn190", name: "Nays Tron (TRN 190)", art: "swimbait", l: 19, g: 56, farbe: "CS-2603, Forelle", tipp: "Mit Zusatzgewicht und 2 Tauchschaufeln. Schwimmt langsam auf. Kleine Schaufel: flach und ruhig, große: tiefer und kräftiger. Vor dem Fischen prüfen, ob Drillinge montiert sind. Adventskalender 2026, Türchen 24." },
+  { id: "k26_trn130", name: "Nays Tron (TRN 130)", art: "swimbait", l: 13, g: 19, farbe: "CS-2607 (Sonderfarbe)", tipp: "Mit Zusatzgewicht und 2 Tauchschaufeln. Schwimmt langsam auf. Mit dem kleinen Einhänge-Gewicht läuft er tiefer. Vor dem Fischen prüfen, ob Drillinge montiert sind. Adventskalender 2026, Türchen 1." },
   { id: "k26_realvibe", name: "LMAB Real Vibe 150", art: "swimbait", l: 15, g: 32, farbe: "", tipp: "Läuft 0,1–1,5 m tief und sinkt langsam." },
   { id: "k26_drunkbait", name: "LMAB Drunk Bait 16 cm", art: "shad", l: 16, g: 32, farbe: "Stracciatella Sara (UV)", tipp: "Haken 6/0 laut Packung. Gewicht ist eine Händlerangabe." },
   { id: "k26_rollinlui", name: "Monkey Lures Rollin Lui 115", art: "wobbler", l: 11.5, g: 21, farbe: "Blau-Weiß, Schneeflocken", tipp: "Läuft nur 0,1–0,5 m tief, also über Kraut. Gewicht ist eine Händlerangabe." },
@@ -183,5 +183,28 @@ export const STARTKOEDER = [
   { id: "k26_biteofbleak", name: "Bite of Bleak Softbait", art: "shad", l: null, g: null, farbe: "", tipp: "Größe steht nicht auf der Packung. Bitte nachmessen und eintragen." },
   { id: "k26_fatlui", name: "Monkey Lures Fat Lui", art: "shad", l: 11, g: null, farbe: "Chili Cheese", tipp: "" },
   { id: "k26_koefi", name: "LMAB KØFI Bleak Shad", art: "shad", l: 9, g: null, farbe: "", tipp: "Jigkopf 2/0 laut Packung." },
-  { id: "k26_gammaglaze", name: "Monkey Lures Gamma Glaze", art: "pintail", l: 7.5, g: null, farbe: "Gamma Glaze", tipp: "8 Stück." }
+  { id: "k26_gammaglaze", name: "Monkey Lures Gamma Glaze", art: "pintail", l: 7.5, g: null, farbe: "Gamma Glaze", tipp: "8 Stück." },
+  /* Nays Adventskalender 2026 (Türchen 1 und 24 = TRN 130/190 oben) */
+  { id: "k26_nays02", name: "Nays Predator 2.0 (PRDTR 50 2.0)", art: "shad", l: 12.7, g: 16.9, farbe: "", tipp: "5 Zoll, 4 Stück, Knoblauch-Aroma. Gewicht ist eine Herstellerangabe. Adventskalender 2026, Türchen 2." },
+  { id: "k26_nays03", name: "Nays TN 28 Hybrid", art: "chatter", l: null, g: null, farbe: "", tipp: "Jigkopf mit Spinnerblatt und 3 passenden Gummis. Gewicht ist nicht bekannt, bitte nachwiegen und eintragen. Adventskalender 2026, Türchen 3." },
+  { id: "k26_nays04", name: "Nays Nasty Twin (TWN 60)", art: "twister", l: 15.2, g: 34, farbe: "", tipp: "6 Zoll, Doppelschwanz-Twister für große Hechte. Adventskalender 2026, Türchen 4." },
+  { id: "k26_nays05", name: "Nays Metal LF (MTL LF 45)", art: "spintail", l: 4.5, g: 10.4, farbe: "", tipp: "Bleifreie Vibrationsklinge ohne Spinnerblatt, sinkend. Drei Ösen: Je nachdem, wo du einhängst, läuft er anders tief. Adventskalender 2026, Türchen 5." },
+  { id: "k26_nays06", name: "Nays Hunter (HNTR 90)", art: "shad", l: 23, g: 80, farbe: "", tipp: "9 Zoll, mit Stinger-Vorrichtung von BKK. Nur an einer Rute fischen, die das Gesamtgewicht werfen darf. Adventskalender 2026, Türchen 6." },
+  { id: "k26_nays07", name: "Nays Maze Runner 2.0 XS", art: "chatter", l: null, g: 5, farbe: "", tipp: "Spinnerbait, Größe XS. Adventskalender 2026, Türchen 7." },
+  { id: "k26_nays08", name: "Nays Nail Scout", art: "wobbler", l: null, g: null, farbe: "Pink", tipp: "Mit Propeller, keine Tauchschaufel. Langsam und gleichmäßig einholen. Länge und Gewicht sind nicht bekannt, bitte nachmessen und eintragen. Adventskalender 2026, Türchen 8." },
+  { id: "k26_nays09", name: "Nays Madmax (MD MX 95 MR 2.0)", art: "wobbler", l: 9.5, g: 10.7, farbe: "", tipp: "Twitchbait, schwebt in der Pause auf der Stelle. Läuft laut Hersteller 0,8–1,5 m tief. Modell nach Länge und Gewicht zugeordnet. Adventskalender 2026, Türchen 9." },
+  { id: "k26_nays10", name: "Nays Warrior M (WRRR)", art: "chatter", l: null, g: 14, farbe: "", tipp: "Bladed Jig, Größe M. Adventskalender 2026, Türchen 10." },
+  { id: "k26_nays11", name: "Nays Bug (BG 25)", art: "krebs", l: 6.4, g: 6.4, farbe: "", tipp: "2,5 Zoll, Shrimp-Aroma. Gut am Offset-Haken oder Ned-Kopf. Gewicht ist eine Herstellerangabe. Adventskalender 2026, Türchen 11." },
+  { id: "k26_nays12", name: "Nays LPR 55", art: "wobbler", l: 5.5, g: 10, farbe: "", tipp: "Lipless Crank ohne Tauchschaufel, sinkend: Die Tiefe bestimmst du über die Sinkzeit. In der Pause sinkt er ab, also nicht zu lange stoppen. Adventskalender 2026, Türchen 12." },
+  { id: "k26_nays13", name: "Nays Ghost (GHST 80)", art: "twister", l: 20.3, g: 46, farbe: "", tipp: "8 Zoll, großer Hecht-Twister. Adventskalender 2026, Türchen 13." },
+  { id: "k26_nays14", name: "Nays Venom (VNM 35)", art: "shad", l: 8.9, g: 4.5, farbe: "", tipp: "3,5 Zoll, 9 Stück, Shrimp-Aroma. Haken 2/0, läuft schon am leichten Kopf. Gewicht ist eine Herstellerangabe. Adventskalender 2026, Türchen 14." },
+  { id: "k26_nays15", name: "Nays Runner (RNN 50)", art: "wobbler", l: 5, g: 4.5, farbe: "Barsch-Dekor", tipp: "Sinkend, läuft 0,8–1,5 m tief. Gewicht ist eine Händlerangabe. Adventskalender 2026, Türchen 15." },
+  { id: "k26_nays16", name: "Nays Creed (CRD 35)", art: "krebs", l: 8.9, g: 7.6, farbe: "", tipp: "6 Stück. Größe nach der Stückzahl zugeordnet (CRD 35, 3,5 Zoll), bitte kurz nachmessen. Adventskalender 2026, Türchen 16." },
+  { id: "k26_nays17", name: "Nays DRV", art: "shad", l: null, g: null, farbe: "", tipp: "Paddletail, Shrimp-Aroma. Gibt es mit 7,6, 12 und 16,5 cm, bitte nachmessen und eintragen. Adventskalender 2026, Türchen 17." },
+  { id: "k26_nays18", name: "Nays SCR", art: "krebs", l: null, g: null, farbe: "", tipp: "Krebs mit auftreibenden Scheren. Gibt es mit 6,3 und 8,9 cm, bitte nachmessen und eintragen. Adventskalender 2026, Türchen 18." },
+  { id: "k26_nays19", name: "Nays Ghost Junior (GHST JNR 65)", art: "twister", l: 16.5, g: 24.3, farbe: "", tipp: "6,5 Zoll, 2 Stück. Jigkopf 8/0 laut Händler. Gewicht ist eine Herstellerangabe. Adventskalender 2026, Türchen 19." },
+  { id: "k26_nays20", name: "Nays Maze Runner XL", art: "chatter", l: null, g: 56, farbe: "", tipp: "Spinnerbait, Größe XL. Schwer: nur an einer kräftigen Hechtrute. Adventskalender 2026, Türchen 20." },
+  { id: "k26_nays21", name: "Nays Natural (NTRL)", art: "shad", l: null, g: null, farbe: "", tipp: "Fischchen-Imitat mit Luftkammer. Länge bitte nachmessen und eintragen. Adventskalender 2026, Türchen 21." },
+  { id: "k26_nays22", name: "Nays Crank FLT (CRNK FLT 75)", art: "wobbler", l: 7.5, g: 10.5, farbe: "", tipp: "Steigt in der Pause langsam auf. Läuft 0,8–1,5 m tief. Gewicht ist eine Herstellerangabe. Adventskalender 2026, Türchen 22." },
+  { id: "k26_nays23", name: "Nays Warrior XS (WRRR)", art: "chatter", l: null, g: 5, farbe: "", tipp: "Bladed Jig, Größe XS. Adventskalender 2026, Türchen 23." }
 ];
