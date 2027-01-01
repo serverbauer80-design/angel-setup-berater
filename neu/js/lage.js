@@ -69,7 +69,7 @@ export async function ladeWetter(ort){
   if(alt && Date.now() - alt.t < 20 * 60 * 1000) return { ...alt.data, _stand: alt.t, _cache: false };
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${ort.lat}&longitude=${ort.lng}` +
     `&current=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,surface_pressure,precipitation` +
-    `&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,precipitation_probability` +
+    `&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,precipitation_probability,weather_code` +
     `&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max,precipitation_probability_max` +
     `&past_hours=6&forecast_days=3&timezone=Europe%2FBerlin`;
   try {
@@ -93,7 +93,7 @@ export async function ladeWetterViele(orte){
     const teil = fehlt.slice(i, i + 25);
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${teil.map(o => o.lat).join(",")}&longitude=${teil.map(o => o.lng).join(",")}` +
       `&current=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,surface_pressure,precipitation` +
-      `&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,precipitation_probability` +
+      `&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,precipitation_probability,weather_code` +
       `&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max,precipitation_probability_max` +
       `&past_hours=6&forecast_days=3&timezone=Europe%2FBerlin`;
     try {

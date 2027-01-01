@@ -22,6 +22,7 @@ import { liveHTML } from "./live.js";
 import { rueckblickHeuteHTML } from "./rueckblick.js";
 import { koederKarteHTML } from "./koederwahl.js";
 import { saisonVorschauHTML } from "./jahresplan.js";
+import { warnungTagHTML, notfallKnopfHTML } from "./sicherheit.js";
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const KEY = "neu_heute_v1";
@@ -56,7 +57,7 @@ export function heuteHTML(){
 
   return `<section class="heute">
     <div class="h-kopf">
-      <p class="eyebrow">${esc(datum)}</p>
+      <div class="h-kopf-zeile"><p class="eyebrow">${esc(datum)}</p>${notfallKnopfHTML()}</div>
       <div class="h-wahl">
         <label class="feld"><span>Wo gehst du hin?</span>
           <select id="h-ort">${groupOrte(orte, ort.id)}</select></label>
@@ -99,6 +100,7 @@ function lageHTML(ort){
   const pfeil = /fallend/.test(l.trend) ? "↘" : /steigend/.test(l.trend) ? "↗" : "→";
   const stand = new Date(l.stand).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
   return `<div class="h-karte">
+    ${warnungTagHTML(w, hst.tag, ort)}
     <div class="h-kacheln">
       <div><small>${hst.tag ? "Mittags" : "Jetzt"}</small><b>${Math.round(l.temp)}°</b><span>${l.tmin !== null ? `${Math.round(l.tmin)}–${Math.round(l.tmax)}°` : ""}</span></div>
       <div><small>Wind</small><b>${Math.round(l.wind)} <i>km/h</i></b><span>${windRichtung(l.richtung)} · Böen ${Math.round(l.boenMax)}</span></div>
@@ -106,7 +108,6 @@ function lageHTML(ort){
       <div><small>Himmel</small><b>${Math.round(l.wolken)} %</b><span>Regen bis ${l.regenMax ?? "–"} %</span></div>
     </div>
     <div class="h-zeile"><span>Sonne ${l.aufgang}–${l.untergang}</span><span>Mond: ${mond.name}</span></div>
-    ${l.boenMax > 55 ? `<p class="h-warn">Böen bis ${Math.round(l.boenMax)} km/h – am Wasser vorsichtig sein, an der Küste besser nicht waten.</p>` : ""}
     ${l.stunden.length ? `<div class="h-stunden">${l.stunden.map(s => `<div><b>${s.zeit}</b><span>${Math.round(s.temp)}°</span><span>${Math.round(s.wind)}</span><span>${s.regen ?? 0}%</span></div>`).join("")}</div>
       <p class="h-legende">Uhrzeit · Temperatur · Wind km/h · Regenrisiko</p>` : ""}
     <p class="hinweis-klein">${l.ausCache ? `Ohne Netz – letzter Stand von ${stand} Uhr.` : `Open-Meteo · Stand ${stand} Uhr`}</p>
@@ -240,7 +241,9 @@ export function heuteNachladen(neuZeichnen){
     const kw = document.getElementById("h-koeder"); if(kw) kw.innerHTML = koederKarte(ort);
   };
   if(!ausfluegeGeladen()) ladeAusfluege();   /* Wetter der Ausflüge für den Vergleich */
-  if(!wetterCache[ort.id] && laeuft !== ort.id){
+  /* nach 20 Minuten neu holen, damit Warnungen an langen Angeltagen aktuell bleiben */
+  const wAlt = wetterCache[ort.id];
+  if((!wAlt || Date.now() - wAlt._stand > 20 * 60 * 1000) && laeuft !== ort.id){
     laeuft = ort.id;
     ladeWetter(ort).then(w => { wetterCache[ort.id] = w; laeuft = null; if(aktuellerOrt().id === ort.id) fuelle(); })
       .catch(err => { laeuft = null; const l = document.getElementById("h-lage");

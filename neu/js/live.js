@@ -17,6 +17,8 @@ import { alleSetups, heuteISO } from "./setups.js";
 import { tasche } from "./tasche.js";
 import { box, teilVorhanden, teilVerbraucht, checkMerken, checkHTML } from "./kleinteile.js";
 import { limitStand } from "./scheine.js";
+import { liveWarnungHTML, notfallKnopfHTML } from "./sicherheit.js";
+import { liveBissTipp } from "./bisse.js";
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const KEY = "neu_live_v1";
@@ -39,7 +41,8 @@ export function liveStarten(ortId){
 }
 function ereignis(typ, text){
   const l = live(); if(!l) return;
-  l.ereignisse.push({ z: jetzt(), typ, text: text || "" });
+  /* Köder und Setup mitschreiben – für die Biss-Auswertung (bisse.js) */
+  l.ereignisse.push({ z: jetzt(), typ, text: text || "", k: l.koeder || "", s: l.setup || "" });
   speichere(l);
 }
 
@@ -80,11 +83,13 @@ export function liveHTML(ortId){
   const n = typ => l.ereignisse.filter(e => e.typ === typ).length;
   const setups = alleSetups().filter(s => s.kategorie !== "backup");
   const koederListe = [...new Set(box().teile.filter(t => ["gummi", "kunst", "natur", "jig"].includes(t.kat) && teilVorhanden(t)).map(t => t.name))];
-  return `<div class="h-karte h-live"><div class="live-kopf"><span class="live-punkt"></span><b>Live seit ${esc(l.von)}</b><span>${esc(l.ortName || "")}</span></div>
+  return `<div class="h-karte h-live"><div class="live-kopf"><span class="live-punkt"></span><b>Live seit ${esc(l.von)}</b><span>${esc(l.ortName || "")}</span>${notfallKnopfHTML()}</div>
+    <div id="live-warnung" class="live-warnung">${liveWarnungHTML(l)}</div>
     <div class="live-zahlen"><div><b>${f.length}</b><span>Fänge</span></div><div><b>${n("biss")}</b><span>Bisse</span></div><div><b>${n("fehlbiss")}</b><span>Fehlbisse</span></div></div>
     ${(() => { const lim = limitStand(l.spotId, l.datum); return lim.length ? `<p class="live-limit">${lim.map(x => `<span class="${x.n >= x.max ? "voll" : ""}">${esc(x.label)} ${x.n}/${x.max}</span>`).join("")}</p>` : ""; })()}
     <div class="live-fang-zeile"><button type="button" class="knopf prim live-fang" data-live-fang>Fang!</button><button type="button" class="knopf live-sprache" data-live-sprache>${MIKRO}<span>Ansagen</span></button></div>
     <div class="live-knoepfe"><button type="button" class="knopf" data-live-ereignis="biss">Biss</button><button type="button" class="knopf" data-live-ereignis="fehlbiss">Fehlbiss</button><button type="button" class="knopf" data-live-abriss title="Köder abgerissen – Box wird angepasst">Abriss</button></div>
+    ${liveBissTipp(l, f)}
     <div class="live-felder">
       <label class="feld"><span>Setup</span><select data-live-setup><option value="">–</option>${setups.map(s => `<option value="${esc(s.key)}"${s.key === l.setup ? " selected" : ""}>${esc(s.titel + (s.zusatz ? " (" + s.zusatz + ")" : ""))}</option>`).join("")}</select></label>
       <label class="feld"><span>Köder gerade</span><input type="text" data-live-koeder value="${esc(l.koeder)}" list="live-koeder" placeholder="z. B. Gummifisch 10 cm" autocomplete="off"></label>

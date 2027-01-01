@@ -25,7 +25,9 @@ import { spuelenQuittieren, einsatzZeileHTML } from "./geraetepflege.js";
 import { startpunktSetzen } from "./startzeit.js";
 import { wohinBerechnen, wohinHTML } from "./wohin.js";
 import { rueckblickKlick } from "./rueckblick.js";
-import { liveKlick, liveAenderung, liveFabHTML } from "./live.js";
+import { live, liveKlick, liveAenderung, liveFabHTML } from "./live.js";
+import { sicherheitKlick, notfallNachladen, starteWaechter } from "./sicherheit.js";
+import { uebungenKlick } from "./uebungen.js";
 import { truebungSetzen } from "./koederwahl.js";
 import { tagISO } from "./lage.js";
 import { bremseHTML } from "./bremse.js";
@@ -52,6 +54,7 @@ const meter = v => komma(Number(v).toFixed(2)) + " m";
 const ICON = {
   heute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
   rutenwand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 20.5L19 3.5M8.5 20.5L20.5 7"/><circle cx="16.5" cy="15.5" r="2.3"/><path d="M14.4 14.3l-2.2-.9"/></svg>',
+  koeder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.3" r="1.8"/><path d="M15 6.1v9.4a4.5 4.5 0 0 1-9 0v-3.2l3 2.6"/></svg>',
   gewaesser: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.9-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.1-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
   fangbuch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 12c3-4.2 8.2-5.2 12.3-3l4.7-3.3v12.6l-4.7-3.3C10.7 17.2 5.5 16.2 2.5 12z"/><circle cx="7.6" cy="11.2" r=".9" fill="currentColor"/></svg>',
   wissen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5z"/><path d="M12 6v13.5"/></svg>'
@@ -59,6 +62,7 @@ const ICON = {
 const BEREICHE = [
   { id:"heute",     label:"Heute" },
   { id:"rutenwand", label:"Rutenwand" },
+  { id:"koeder",    label:"Köder" },
   { id:"gewaesser", label:"Gewässer" },
   { id:"fangbuch",  label:"Fangbuch" },
   { id:"wissen",    label:"Wissen" }
@@ -84,7 +88,7 @@ const st = {
   setup: null,          // gewählte Gruppen-ID (Schlüssel des ersten Setups)
   tab: "infos",
   filter: leseText(KEYS.filter, "alle"),
-  ansicht: ({ inventar: "ruten" })[leseText("neu_rw_ansicht", "setups")] || leseText("neu_rw_ansicht", "setups"),   // "setups" | "ruten" | "rollen" | "werkstatt"
+  ansicht: ({ inventar: "ruten", koeder: "setups" })[leseText("neu_rw_ansicht", "setups")] || leseText("neu_rw_ansicht", "setups"),   // "setups" | "ruten" | "rollen" | "werkstatt"
   suche: ""
 };
 let SETUPS = alleSetups();
@@ -103,9 +107,9 @@ function leseHash(){
   st.bereich = st.teilen != null ? "heute" : BEREICHE.some(x => x.id === b) ? b : "rutenwand";
   st.protokoll = st.bereich === "heute" && s === "pruefprotokoll";
   st.wissen = st.bereich === "wissen" ? (s || null) : null;
-  /* #rutenwand/rig-dropshot, z. B. aus dem Wissen */
-  const rig = st.bereich === "rutenwand" && /^rig-(\w+)$/.exec(s || "");
-  if(rig){ rigOeffnen(rig[1]); st.ansicht = "koeder"; history.replaceState(null, "", "#rutenwand"); }
+  /* #koeder/rig-dropshot, z. B. aus dem Wissen; früher lagen die Köder in der Rutenwand */
+  const rig = ["rutenwand", "koeder"].includes(st.bereich) && /^rig-(\w+)$/.exec(s || "");
+  if(rig){ rigOeffnen(rig[1]); st.bereich = "koeder"; history.replaceState(null, "", "#koeder"); }
   const g = s ? gruppeZu(s) : null;
   if(g && g.id !== st.setup) st.tab = "infos";
   st.setup = g ? g.id : null;
@@ -171,7 +175,7 @@ function karteHTML(g){
 }
 
 function ansichtHTML(){
-  return `<div class="rw-ansicht" role="tablist" aria-label="Ansicht">${[["setups", "Setups"], ["ruten", "Ruten"], ["rollen", "Rollen"], ["koeder", "Köder"], ["werkstatt", "Werkstatt"]].map(([k, l]) =>
+  return `<div class="rw-ansicht" role="tablist" aria-label="Ansicht">${[["setups", "Setups"], ["ruten", "Ruten"], ["rollen", "Rollen"], ["werkstatt", "Werkstatt"]].map(([k, l]) =>
     `<button type="button" role="tab" class="${st.ansicht === k ? "on" : ""}" aria-selected="${st.ansicht === k}" data-ansicht="${k}">${l}</button>`).join("")}</div>`;
 }
 function listeHTML(){
@@ -470,8 +474,10 @@ function render(){
     main.innerHTML = st.bereich === "heute"
       ? (st.protokoll ? protokollHTML() : heuteHTML())
       : st.bereich === "wissen" ? wissenHTML(st.wissen) + (st.wissen ? "" : altWerkzeugeHTML())
+      : st.bereich === "koeder" ? `<div class="werk-seite">${koederSeiteHTML()}</div>`
       : st.bereich === "gewaesser" ? gewaesserHTML()
       : st.bereich === "fangbuch" ? fangbuchHTML() : platzhalterHTML(st.bereich);
+    if(st.wissen === "notfall") notfallNachladen();
     if(st.bereich === "fangbuch") fangbuchNachladen();
     if(st.bereich === "heute" && !st.protokoll) heuteNachladen();
     if(st.bereich === "gewaesser") karteEinhaengen();
@@ -481,11 +487,6 @@ function render(){
   if(st.ansicht === "werkstatt"){
     document.body.classList.remove("hat-detail");
     main.innerHTML = `<div class="werk-seite">${ansichtHTML()}${werkstattHTML()}</div>`;
-    return;
-  }
-  if(st.ansicht === "koeder"){
-    document.body.classList.remove("hat-detail");
-    main.innerHTML = `<div class="werk-seite">${ansichtHTML()}${koederSeiteHTML()}</div>`;
     return;
   }
   if(st.setup && !GRUPPEN.some(x => x.id === st.setup)) st.setup = null;
@@ -524,13 +525,15 @@ function renderListe(){
 /* ---------- Ereignisse ---------- */
 document.addEventListener("click", e => {
   if(liveKlick(e, { toast, neuZeichnen: render, wetterFuer: l => { const c = (lese("neu_wetter_cache_v1", {}) || {})[l.ortId]; return c ? { ...c.data, _stand: c.t } : null; } })) return;
+  if(sicherheitKlick(e, toast)) return;
+  if(uebungenKlick(e, { toast, neu: render })) return;
   if(rueckblickKlick(e, toast)) return;
   if(fangbuchKlick(e)) return;
   if(teilenKlick(e, toast)) return;
   if(e.target.closest("[data-plan-teilen]")){ planTeilen(null, toast); return; }
   if(st.bereich === "rutenwand" && st.ansicht === "werkstatt" && werkstattKlick(e)) return;
-  if(st.bereich === "rutenwand" && st.ansicht === "koeder" && koederKlick(e, { neu: render, toast, zuSetup: key => { st.ansicht = "setups"; schreibeText("neu_rw_ansicht", "setups"); st.filter = "alle"; geheZu("rutenwand", key); window.scrollTo(0, 0); } })) return;
-  if(st.bereich === "rutenwand" && kleinteileKlick(e, toast)){ renderListe(); return; }
+  if(st.bereich === "koeder" && koederKlick(e, { neu: render, toast, zuSetup: key => { st.ansicht = "setups"; schreibeText("neu_rw_ansicht", "setups"); st.filter = "alle"; geheZu("rutenwand", key); window.scrollTo(0, 0); } })) return;
+  if(["rutenwand", "koeder"].includes(st.bereich) && kleinteileKlick(e, toast)){ renderListe(); return; }
   if(st.bereich === "heute" && e.target.closest("[data-kt-stand],[data-kt-check-fertig]") && kleinteileKlick(e, toast)){ render(); return; }
   const zb = e.target.closest("[data-zu-box]");
   if(zb){ e.preventDefault(); st.filter = "alle"; st.suche = ""; geheZu("rutenwand"); setTimeout(() => { const k = document.getElementById("kleinteile"); if(k) k.scrollIntoView(); }, 400); return; }
@@ -613,8 +616,9 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   if(karteAenderung(e)){ toast("Notiz gespeichert"); return; }
   if(e.target.id === "h-ort"){ hst.ort = e.target.value; merkeHeute(); render(); return; }
-  if(liveAenderung(e)){ render(); return; }
-  if(kleinteileAenderung(e, toast, st.ansicht === "koeder" ? render : renderListe)) return;
+  /* Köderfeld: nicht neu zeichnen, sonst geht der Tipp verloren, der das Feld verlassen hat */
+  if(liveAenderung(e)){ if(!e.target.matches("[data-live-koeder]")) render(); return; }
+  if(kleinteileAenderung(e, toast, st.bereich === "koeder" ? render : renderListe)) return;
   if(ausgabenAenderung(e)){ toast("Gespeichert"); render(); return; }
   if(e.target.matches("[data-kk-see]")){ kuesteSeeAendern(e.target.value); render(); return; }
   const pk = e.target.closest("[data-pack]");
@@ -734,4 +738,5 @@ beiScheinAenderung(() => { if(["gewaesser", "heute"].includes(st.bereich)) rende
 beiAusflugAenderung(() => { if(["fangbuch", "rutenwand", "heute"].includes(st.bereich)) render(); });
 leseHash();
 render();
+starteWaechter({ live, toast });
 startSync();

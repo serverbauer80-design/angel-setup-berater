@@ -1,5 +1,5 @@
 /* ============================================================
-   Köder: Berater · Meine Köder · Rigs (Reiter in der Rutenwand)
+   Köder: Berater · Meine Köder · Rigs (eigener Bereich #koeder)
    Der Berater braucht nichts Erfasstes: Art, Länge und Gewicht ergeben
    die Anforderung, ../berater.js bewertet damit deine AKTUELLEN Kombis.
    „Meine Köder“: Startliste aus koederwissen.js, darüber deine

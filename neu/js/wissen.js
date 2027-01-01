@@ -10,6 +10,8 @@ import { knotenUebersichtHTML, knotenDetailHTML, knotenLinks, knotenIn } from ".
 import { bestimmenUebersichtHTML, bestimmenDetailHTML } from "./bestimmen.js";
 import { jahresplanHTML } from "./jahresplan.js";
 import { versorgenUebersichtHTML, versorgenDetailHTML, kuecheDetailHTML } from "./versorgen.js";
+import { notfallHTML, notfallKarteHTML } from "./sicherheit.js";
+import { uebungenHTML, uebungHTML, uebungenKarteHTML } from "./uebungen.js";
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const STATUS = { machbar: ["g", "Passt"], bedingt: ["y", "Geht mit Abstrichen"], wunsch: ["w", "Wunschliste"] };
@@ -39,6 +41,9 @@ export function wissenHTML(id){
   if(id === "jahr") return jahresplanHTML();
   if(id === "bestimmen") return `<section class="wissen"><a class="zurueck sichtbar" href="#wissen">‹ Wissen</a><p class="eyebrow">Wissen</p><h2>Fische bestimmen</h2>
     <p class="lead-klein">Arten, die man leicht verwechselt – und bei denen es rechtlich darauf ankommt.</p>${bestimmenUebersichtHTML()}</section>`;
+  if(id === "notfall") return notfallHTML();
+  if(id === "ueben") return uebungenHTML();
+  if(id && id.startsWith("ueben-")) return uebungHTML(id.slice(6));
   if(id && id.startsWith("bestimmen-")) return bestimmenDetailHTML(id.slice(10));
   if(id && id.startsWith("versorgen-")) return versorgenDetailHTML(id.slice(10));
   if(id && id.startsWith("kueche-")) return kuecheDetailHTML(id.slice(7));
@@ -57,6 +62,8 @@ function montagenMit(k){
 function uebersichtHTML(){
   return `<section class="wissen">
     <p class="eyebrow">Wissen</p>
+    ${notfallKarteHTML()}
+    ${uebungenKarteHTML()}
     <h2>Angelarten</h2>
     <p class="lead-klein">Wie jede Methode funktioniert, welche Montage du brauchst, aus welchen Teilen sie besteht – und welches deiner Setups dafür passt.</p>
     ${GRUPPEN.map(g => {
@@ -152,7 +159,7 @@ function detailHTML(art){
         <div><dt>Schnur</dt><dd>${esc(art.geraet.schnur)}</dd></div></dl></div>
     </div>
     ${setupsHTML(art)}
-    ${art.id === "dropshot" || art.id === "faulenzen" ? `<p><a href="#rutenwand/rig-${art.id === "dropshot" ? "dropshot" : "cheburashka"}">${art.id === "dropshot" ? "Dropshot-Rig mit Bildern" : "Beweglicher statt starr: Cheburashka-Rig"} ›</a></p>` : ""}
+    ${art.id === "dropshot" || art.id === "faulenzen" ? `<p><a href="#koeder/rig-${art.id === "dropshot" ? "dropshot" : "cheburashka"}">${art.id === "dropshot" ? "Dropshot-Rig mit Bildern" : "Beweglicher statt starr: Cheburashka-Rig"} ›</a></p>` : ""}
     <h3 class="w-zwischen">Montage${art.montagen.length > 1 ? "n" : ""}</h3>
     ${art.montagen.map(m => montageHTML(m, liste)).join("")}
     <div class="w-zwei">

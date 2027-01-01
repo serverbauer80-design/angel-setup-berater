@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .sync-chip[data-status="laedt"]::before{background:var(--warn)}
 
 /* ---------- Untere Leiste (Handy) ---------- */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);
   background:var(--surface);border-top:1px solid var(--line);
   padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
 .tab{min-height:56px;display:grid;justify-items:center;align-content:center;gap:2px;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:600;border-radius:10px;min-width:0}
@@ -1297,7 +1297,7 @@ body.druck-fm .fm-druck .fm-titel{display:block}
 }
 
 /* Köder: Berater, Meine Köder, Rigs */
-.rw-ansicht{grid-template-columns:repeat(5,auto)}
+.rw-ansicht{grid-template-columns:repeat(4,auto)}
 .koeder{display:grid;gap:14px;padding-bottom:24px}
 .koeder>*{min-width:0;margin:0}
 .koeder h2{font-size:28px}
@@ -1394,3 +1394,51 @@ body.druck-fm .fm-druck .fm-titel{display:block}
 .rb-datum{margin:10px 0 4px;font-weight:700}
 .rb-wo{margin:0 0 10px;color:var(--muted)}
 .rb-verlauf{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;padding:10px 14px;cursor:pointer}
+
+/* ---------- Sicherheit ---------- */
+.h-kopf-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.si-knopf{border-color:var(--bad);color:var(--bad);text-decoration:none}
+.live-kopf .si-knopf{margin-left:auto}
+.live-warnung{display:grid;gap:8px}
+.live-warnung:empty{display:none}
+.si-warn{display:grid;gap:3px;border-radius:10px;padding:10px 12px;font-size:15px}
+.si-warn b{font-size:16px}
+.si-warn.rot{background:var(--bad-soft)} .si-warn.rot b{color:var(--bad)}
+.si-warn.gelb{background:var(--warn-soft)} .si-warn.gelb b{color:var(--warn)}
+.si-112{min-height:64px;font-size:24px;font-weight:700;background:var(--bad);border-color:var(--bad);color:var(--surface);text-decoration:none}
+.si-standort{display:grid;gap:8px}
+.si-koord{margin:0;display:grid;gap:4px}
+.si-koord div{display:flex;align-items:baseline;gap:12px}
+.si-koord dt{min-width:52px;color:var(--muted)}
+.si-koord dd{margin:0;font-family:var(--f-mono);font-size:26px;font-weight:600}
+.si-fehler{color:var(--bad);font-weight:600}
+.si-liste{display:grid;gap:8px}
+.si-hilfe{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.si-hilfe summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:17px;cursor:pointer;list-style:none}
+.si-hilfe summary::-webkit-details-marker{display:none}
+.si-hilfe summary::after{content:"+";font-size:22px;color:var(--muted)}
+.si-hilfe[open] summary::after{content:"–"}
+.si-hilfe.sofort summary{color:var(--bad)}
+.si-hilfe ol{font-size:16px;gap:8px}
+.si-achtung{background:var(--bad-soft);border-radius:10px;padding:10px 12px;margin:10px 0 14px;font-weight:600}
+/* ---------- Bisse ---------- */
+.bi-liste{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.bi-zeile{display:grid;gap:6px}
+.bi-zeile small{color:var(--muted);font-size:13.5px}
+.bi-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bi-kopf b{min-width:0;overflow-wrap:anywhere}
+.bi-balken{display:flex;gap:2px;height:12px;border-radius:4px;overflow:hidden}
+.bi-balken .fehl{background:var(--warn)} .bi-balken .fang{background:var(--water)}
+.bi-tipps{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:15px}
+.bi-tipps ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}
+.bi-live{background:var(--warn-soft);border-radius:10px;padding:10px 12px;font-size:15px}
+/* ---------- Übungen ---------- */
+.ue-stand{display:grid;gap:5px;padding-top:4px}
+.ue-stand>span{font-size:14px;color:var(--muted)}
+.w-karte .pill{justify-self:start;font-size:12.5px}
+/* .frei ist auch der Abschnitt „Freie Rollen“ – dessen Abstand gehört nicht ins Schildchen */
+.pill.frei{display:inline-flex;padding:5px 8px}
+.w-karte .pill.frei{color:var(--ok)}
+.w-box .ue-setups{list-style:none;padding:0;gap:10px}
+.ue-setups li{display:grid}
+.ue-setups small{color:var(--muted)}

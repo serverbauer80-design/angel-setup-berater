@@ -12,6 +12,7 @@ import { koederBilanzHTML } from "./koederbilanz.js";
 import { zieleHTML, zieleKlick } from "./ziele.js";
 import { ausgabenHTML, ausgabenKlick } from "./ausgaben.js";
 import { musterHTML } from "./muster.js";
+import { bisseHTML } from "./bisse.js";
 import { fangTeilen } from "./teilen.js";
 import { ausfluege, ausfluegeGeladen, ladeAusfluege, speichereAusflug, loescheAusflug } from "./tagebuch.js";
 import { rechtFuer, ladeWetter, tagesLage, windRichtung, orteListe } from "./lage.js";
@@ -495,8 +496,8 @@ function statistikHTML(alle){
 }
 
 /* Reiter des Fangbuchs */
-const FB_TABS = [["verlauf", "Verlauf"], ["statistik", "Was funktioniert?"], ["koeder", "Köder"], ["ziele", "Ziele"], ["saison", "Saison"], ["kosten", "Kosten"]];
-const FB_ANSICHT = { verlauf: a => verlaufHTML(a), statistik: a => statistikHTML(a), koeder: () => koederBilanzHTML(), ziele: () => zieleHTML(), kosten: () => ausgabenHTML(), saison: () => saisonHTML() };
+const FB_TABS = [["verlauf", "Verlauf"], ["statistik", "Was funktioniert?"], ["koeder", "Köder"], ["bisse", "Bisse"], ["ziele", "Ziele"], ["saison", "Saison"], ["kosten", "Kosten"]];
+const FB_ANSICHT = { verlauf: a => verlaufHTML(a), statistik: a => statistikHTML(a), koeder: () => koederBilanzHTML(), bisse: () => bisseHTML(), ziele: () => zieleHTML(), kosten: () => ausgabenHTML(), saison: () => saisonHTML() };
 
 export function fangbuchHTML(){
   setupsNeu();
